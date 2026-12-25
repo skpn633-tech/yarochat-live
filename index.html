@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -9,8 +9,9 @@
   <meta name="theme-color" content="#156B3B" />
   <style>
     :root { --bg:#EFEAE2; --card:#FFF; --text:#16201A; --muted:#475569; --border:#DCE7DF; --mine:#D9FDD3; --hdr:linear-gradient(90deg,#156B3B,#1D8348); --sheet:#FFFFFF; }
+    body.theme-dim { --bg:#1B242B; --card:#24303A; --text:#E6EDF3; --muted:#9FB0C0; --border:#334350; --mine:#1F4E3A; --hdr:linear-gradient(90deg,#104C2B,#17663B); --sheet:#24303A; }
     body.theme-dark { --bg:#0B141A; --card:#1F2C34; --text:#E9EDEF; --muted:#8696A0; --border:#2A3942; --mine:#005C4B; --hdr:linear-gradient(90deg,#0B3D22,#125431); --sheet:#1F2C34; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     html, body { margin: 0; width: 100%; height: 100%; background: var(--bg); color: var(--text); }
     .wrap { max-width: 560px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; background: var(--bg); position: relative; overflow: hidden; }
     header { background: var(--hdr); color: #FFF; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; z-index: 20; }
@@ -20,20 +21,23 @@
     header small { display: flex; align-items: center; gap: 5px; color: #DFF7C2; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #EF4444; display: inline-block; }
     .dot.live { background: #22C55E; }
-    .qr-hdr-btn { border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.18); color: #FFF; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    #v-menu { display: none; position: fixed; top: 56px; right: 12px; width: 220px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.28); z-index: 90; padding: 6px 0; }
+    #v-menu { display: none; position: fixed; top: 56px; right: 12px; width: 255px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.28); z-index: 90; padding: 6px 0; max-height: 75vh; overflow-y: auto; }
     #v-menu.open { display: block; }
     #v-menu button { width: 100%; border: none; background: transparent; color: inherit; padding: 10px 14px; text-align: left; font-size: 13px; cursor: pointer; }
+    #v-menu button:hover { background: rgba(21,107,59,0.12); }
+    .menu-sep { height: 1px; background: var(--border); margin: 4px 0; }
     #setup-box { padding: 10px 12px; background: var(--card); border-bottom: 1px solid var(--border); display: none; flex-direction: column; gap: 8px; }
     #setup-box.open { display: flex; }
     .grid3 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
-    input { border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; font-size: 13px; background: var(--card); color: var(--text); min-width: 0; }
+    input, select { border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; font-size: 13px; background: var(--card); color: var(--text); min-width: 0; }
     .btn-g { border: none; border-radius: 9px; background: #156B3B; color: #FFF; padding: 8px 12px; font-weight: 600; cursor: pointer; }
+    #search-bar { display: none; padding: 6px 12px; background: var(--card); border-bottom: 1px solid var(--border); gap: 6px; }
+    #search-bar.open { display: flex; }
     #banner { display: none; padding: 5px 12px; font-size: 12px; font-weight: 600; text-align: center; }
     #banner.ok { display: block; background: #DCFCE7; color: #14532D; }
     #banner.warn { display: block; background: #FEF3C7; color: #92400E; }
     #messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
-    .welcome-card { background: var(--card); border-radius: 14px; padding: 11px 13px; border-left: 4px solid #156B3B; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .welcome-card { background: var(--card); border-radius: 14px; padding: 12px 14px; border-left: 4px solid #156B3B; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
     .opt-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .opt-btn { border: 1px solid #93C5FD; background: rgba(59,130,246,0.12); color: inherit; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .msg { max-width: 82%; padding: 8px 11px; border-radius: 12px; font-size: 14px; word-break: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
@@ -42,135 +46,104 @@
     .msg img.media-img { width: 220px; max-width: 100%; border-radius: 8px; margin-top: 5px; display: block; }
     .file-link { display: inline-block; margin-top: 5px; padding: 6px 10px; border-radius: 8px; background: rgba(21,107,59,0.12); color: inherit; text-decoration: none; font-size: 12px; font-weight: 600; }
     .meta-row { display: flex; justify-content: flex-end; gap: 5px; opacity: 0.7; font-size: 10px; margin-top: 3px; }
-
-    /* आड़ा अटैचमेंट ग्रिड (WhatsApp जैसा) */
-    #attach-sheet {
-      display: none;
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 66px;
-      background: var(--sheet);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 12px 14px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
-      z-index: 60;
-    }
+    #attach-sheet { display: none; position: absolute; left: 10px; right: 10px; bottom: 68px; background: var(--sheet); border: 1px solid var(--border); border-radius: 18px; padding: 16px 12px 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.28); z-index: 60; }
     #attach-sheet.open { display: block; }
-    .attach-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px 8px;
-      text-align: center;
-    }
+    .attach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; text-align: center; }
     .att-item { border: none; background: transparent; color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px; font-size: 12px; font-weight: 500; }
-    .att-icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 24px; color: #FFF; box-shadow: 0 4px 10px rgba(0,0,0,0.18); }
+    .att-icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #FFF; box-shadow: 0 4px 10px rgba(0,0,0,0.18); }
     .ic-doc { background: linear-gradient(135deg, #6366F1, #4F46E5); }
     .ic-photo { background: linear-gradient(135deg, #EC4899, #DB2777); }
     .ic-cam { background: linear-gradient(135deg, #0EA5E9, #0284C7); }
     .ic-loc { background: linear-gradient(135deg, #10B981, #059669); }
     .ic-scan { background: linear-gradient(135deg, #F59E0B, #D97706); }
     .ic-qr { background: linear-gradient(135deg, #0D9488, #0F766E); }
-
-    /* प्रीव्यू बार */
     #preview-bar { display: none; align-items: center; gap: 8px; padding: 6px 12px; background: var(--card); border-top: 1px solid var(--border); font-size: 12px; }
-
-    /* नया इनपुट बार (तीसरी इमेज जैसा गोल पिल + पिन + माइक/सेंड) */
     .input-bar { display: flex; align-items: center; gap: 6px; padding: 8px 8px 10px; background: transparent; flex-shrink: 0; }
-    .pill-box { flex: 1; display: flex; align-items: center; gap: 4px; background: var(--card); border-radius: 26px; padding: 4px 8px 4px 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); min-width: 0; }
+    .pill-box { flex: 1; display: flex; align-items: center; gap: 2px; background: var(--card); border-radius: 26px; padding: 4px 6px 4px 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); min-width: 0; }
     .pill-box input[type="text"] { flex: 1; border: none; outline: none; background: transparent; padding: 8px 4px; font-size: 15px; color: var(--text); }
-    .pill-icon { border: none; background: transparent; color: var(--muted); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 19px; display: grid; place-items: center; flex-shrink: 0; }
-    .pill-icon:active { background: rgba(0,0,0,0.08); }
-    .action-circle { border: none; background: #156B3B; color: #FFF; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; font-size: 20px; display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 3px 8px rgba(0,0,0,0.22); }
+    .pill-icon { border: none; background: transparent; color: var(--muted); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; }
+    .pill-icon svg, .action-circle svg { width: 21px; height: 21px; fill: currentColor; }
+    .action-circle { border: none; background: #156B3B; color: #FFF; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 3px 8px rgba(0,0,0,0.22); }
     .action-circle.listening { background: #DC2626; animation: pulse 1s infinite; }
     @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-
-    /* QR पॉपअप */
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
     .modal.open { display: flex; }
-    .modal-card { background: var(--card); color: var(--text); border-radius: 18px; padding: 18px; width: 100%; max-width: 340px; text-align: center; box-shadow: 0 14px 34px rgba(0,0,0,0.35); }
+    .modal-card { background: var(--card); color: var(--text); border-radius: 18px; padding: 18px; width: 100%; max-width: 360px; text-align: center; box-shadow: 0 14px 34px rgba(0,0,0,0.35); max-height: 85vh; overflow-y: auto; }
     #qr-video { width: 100%; border-radius: 12px; background: #000; max-height: 260px; object-fit: cover; }
+    .autofill-item { width: 100%; text-align: left; border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: 10px; padding: 9px 11px; margin-top: 6px; cursor: pointer; font-size: 13px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div class="hdr-left">
-        <button id="back-btn" class="back-btn" type="button" title="वापस">←</button>
+        <button id="back-btn" class="back-btn" type="button" title="Back">&#8592;</button>
         <img src="./yarochat-192.png" alt="YaroChat" />
         <div style="min-width:0;">
-          <strong id="hdr-title" style="display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">YaroChat</strong>
-          <small><span id="status-dot" class="dot"></span><span id="status-text">yeskpn.in • ऑफ़लाइन</span></small>
+          <strong id="hdr-title" style="display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">YaroChat Support</strong>
+          <small><span id="status-dot" class="dot"></span><span id="status-text">yeskpn.in &bull; Offline</span></small>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <button id="open-qr-hdr" class="qr-hdr-btn" type="button">💳 QR / Pay</button>
-        <button id="v-menu-btn" class="menu-btn" type="button" title="मेनू">⋮</button>
-      </div>
+      <button id="v-menu-btn" class="menu-btn" type="button" title="Menu">&#8942;</button>
     </header>
 
     <div id="v-menu">
-      <button data-act="profile" type="button">👤 प्रोफ़ाइल / नंबर बदलें</button>
-      <button data-act="lang-hi" type="button">🎤 माइक भाषा: हिन्दी</button>
-      <button data-act="lang-en" type="button">🎤 माइक भाषा: English</button>
-      <button data-act="theme-light" type="button">☀️ Theme: Light</button>
-      <button data-act="theme-dark" type="button">🌙 Theme: Dark</button>
+      <button data-act="profile" type="button">Profile / Contact Info</button>
+      <button data-act="autofill" type="button">Auto-Fill Messages</button>
+      <button data-act="search" type="button">Search Messages</button>
+      <button data-act="qr" type="button">UPI QR / Pay</button>
+      <div class="menu-sep"></div>
+      <button data-act="lang-en" type="button">Mic Language: English</button>
+      <button data-act="lang-hi" type="button">Mic Language: Hindi</button>
+      <button data-act="theme-light" type="button">Theme: White</button>
+      <button data-act="theme-dim" type="button">Theme: Dim</button>
+      <button data-act="theme-dark" type="button">Theme: Black</button>
+      <div class="menu-sep"></div>
+      <button data-act="retention" type="button">Auto-Delete (7 / 15 / 30 days)</button>
+      <button data-act="backup" type="button">Export Backup (Save Chat)</button>
+      <button data-act="keep-req" type="button">Request Permanent Keep</button>
+      <button data-act="clear" type="button">Clear Local Chat</button>
     </div>
 
     <div id="setup-box">
       <div class="grid3">
-        <input id="v-name" type="text" placeholder="आपका नाम" />
-        <input id="v-phone" type="tel" inputmode="numeric" placeholder="10 अंक का नंबर" />
-        <button id="save-profile" class="btn-g" type="button">सेव</button>
+        <input id="v-name" type="text" placeholder="Your name" />
+        <input id="v-phone" type="tel" inputmode="numeric" placeholder="10-digit phone" />
+        <button id="save-profile" class="btn-g" type="button">Save</button>
       </div>
+    </div>
+
+    <div id="search-bar">
+      <input id="search-input" type="text" placeholder="Search messages..." style="flex:1;" />
+      <button id="close-search" type="button" style="border:1px solid var(--border);background:transparent;color:var(--text);border-radius:8px;padding:6px 10px;">X</button>
     </div>
 
     <div id="banner"></div>
 
     <div id="messages">
       <div class="welcome-card">
-        <strong>हाय! आपका स्वागत है 👋</strong>
-        <p style="margin:3px 0 6px;font-size:12.5px;color:var(--muted);">मैसेज लिखें, बोलें या 📎 से फ़ोटो / फ़ाइल / QR भेजें।</p>
+        <strong>Hi! Welcome to YaroChat</strong>
+        <p id="retention-note" style="margin:4px 0 8px;font-size:12.5px;color:var(--muted);">Leave a message if no immediate reply; auto-delete in 7 days. Export backup or ask admin to keep permanently.</p>
         <div class="opt-grid" id="top-options"></div>
       </div>
       <div id="msg-stream" style="display:flex;flex-direction:column;gap:9px;"></div>
     </div>
 
-    <!-- आड़ा अटैचमेंट ग्रिड (Contact & Poll हटाए गए, QR Scan + UPI QR जोड़े गए) -->
     <div id="attach-sheet">
       <div class="attach-grid">
-        <button class="att-item" id="att-doc" type="button">
-          <div class="att-icon ic-doc">📄</div>
-          <span>Document</span>
-        </button>
-        <button class="att-item" id="att-photo" type="button">
-          <div class="att-icon ic-photo">🖼️</div>
-          <span>Photos</span>
-        </button>
-        <button class="att-item" id="att-cam" type="button">
-          <div class="att-icon ic-cam">📷</div>
-          <span>Camera</span>
-        </button>
-        <button class="att-item" id="att-loc" type="button">
-          <div class="att-icon ic-loc">📍</div>
-          <span>Location</span>
-        </button>
-        <button class="att-item" id="att-scan" type="button">
-          <div class="att-icon ic-scan">🔍</div>
-          <span>Scan QR</span>
-        </button>
-        <button class="att-item" id="att-qr" type="button">
-          <div class="att-icon ic-qr">💳</div>
-          <span>UPI QR / Pay</span>
-        </button>
+        <button class="att-item" id="att-doc" type="button"><div class="att-icon ic-doc">DOC</div><span>Document</span></button>
+        <button class="att-item" id="att-photo" type="button"><div class="att-icon ic-photo">IMG</div><span>Photos</span></button>
+        <button class="att-item" id="att-cam" type="button"><div class="att-icon ic-cam">CAM</div><span>Camera</span></button>
+        <button class="att-item" id="att-loc" type="button"><div class="att-icon ic-loc">GPS</div><span>Location</span></button>
+        <button class="att-item" id="att-scan" type="button"><div class="att-icon ic-scan">QR</div><span>Scan QR</span></button>
+        <button class="att-item" id="att-qr" type="button"><div class="att-icon ic-qr">UPI</div><span>UPI QR / Pay</span></button>
       </div>
     </div>
 
     <div id="preview-bar">
       <img id="preview-thumb" style="width:34px;height:34px;object-fit:cover;border-radius:6px;display:none;" />
-      <span id="preview-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">फ़ाइल तैयार</span>
-      <button id="clear-media" type="button" style="margin-left:auto;border:none;background:#DC2626;color:#FFF;border-radius:6px;padding:4px 9px;">हटाएँ</button>
+      <span id="preview-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">File ready</span>
+      <button id="clear-media" type="button" style="margin-left:auto;border:none;background:#DC2626;color:#FFF;border-radius:6px;padding:4px 9px;">Remove</button>
     </div>
 
     <form id="chat-form" class="input-bar">
@@ -178,46 +151,59 @@
       <input id="cam-input" type="file" accept="image/*" capture="environment" style="display:none;" />
       <input id="file-input" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,.zip" style="display:none;" />
       <div class="pill-box">
-        <input id="msg-input" type="text" placeholder="मैसेज लिखें..." autocomplete="off" />
-        <button id="pin-btn" class="pill-icon" type="button" title="अटैचमेंट (फ़ाइल, फोटो, QR)">📎</button>
-        <button id="cam-btn" class="pill-icon" type="button" title="कैमरा">📷</button>
+        <input id="msg-input" type="text" placeholder="Type a message..." autocomplete="off" />
+        <button id="pin-btn" class="pill-icon" type="button" title="Attach">
+          <svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5z"/></svg>
+        </button>
+        <button id="cam-btn" class="pill-icon" type="button" title="Camera">
+          <svg viewBox="0 0 24 24"><path d="M9 4l-1.8 2H5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3h-2.2L15 4H9zm3 5.5A4 4 0 1 1 8 13.5a4 4 0 0 1 4-4z"/></svg>
+        </button>
       </div>
-      <button id="action-btn" class="action-circle" type="button" title="बोलकर टाइप करें">🎤</button>
+      <button id="action-btn" class="action-circle" type="button" title="Voice input">
+        <svg id="action-svg" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg>
+      </button>
     </form>
   </div>
 
-  <!-- UPI QR पेमेंट पॉपअप -->
+  <div id="autofill-modal" class="modal">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px;">Auto-Fill Messages</h3>
+      <div id="autofill-list"></div>
+      <div style="display:flex;gap:6px;margin-top:10px;">
+        <input id="new-autofill" type="text" placeholder="Add quick message..." style="flex:1;" />
+        <button id="add-autofill-btn" class="btn-g" type="button">Add</button>
+      </div>
+      <button id="close-autofill" type="button" style="margin-top:10px;width:100%;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:9px;padding:8px;">Close</button>
+    </div>
+  </div>
+
   <div id="qr-pay-modal" class="modal">
     <div class="modal-card">
-      <h3 style="margin:0 0 6px;">💳 पेमेंट QR कोड</h3>
-      <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">स्कैन करके पेमेंट करें और स्क्रीनशॉट भेज दें।</p>
+      <h3 style="margin:0 0 6px;">Payment QR Code</h3>
       <img id="pay-qr-img" src="" alt="Payment QR" style="width:210px;height:210px;object-fit:contain;border:1px solid var(--border);border-radius:12px;background:#FFF;padding:6px;" />
-      <div style="margin-top:8px;font-size:12px;font-weight:600;" id="pay-upi-text"></div>
+      <div style="margin-top:8px;font-size:13px;font-weight:700;" id="pay-upi-text"></div>
       <div style="display:flex;gap:8px;margin-top:12px;">
-        <button id="send-qr-btn" class="btn-g" type="button" style="flex:1;">चैट में QR भेजें</button>
-        <button id="close-qr-pay" type="button" style="flex:1;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:9px;padding:8px;cursor:pointer;">बंद करें</button>
+        <button id="send-qr-btn" class="btn-g" type="button" style="flex:1;">Send QR</button>
+        <button id="close-qr-pay" type="button" style="flex:1;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:9px;padding:8px;">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- QR स्कैनर पॉपअप -->
   <div id="qr-scan-modal" class="modal">
     <div class="modal-card">
-      <h3 style="margin:0 0 6px;">🔍 QR कोड स्कैन करें</h3>
+      <h3 style="margin:0 0 6px;">Scan QR Code</h3>
       <video id="qr-video" playsinline muted></video>
-      <p id="scan-status" style="margin:8px 0 0;font-size:12px;color:var(--muted);">कैमरा QR कोड के सामने रखें...</p>
-      <button id="close-qr-scan" type="button" style="margin-top:12px;width:100%;border:none;background:#DC2626;color:#FFF;border-radius:9px;padding:9px;font-weight:600;cursor:pointer;">बंद करें</button>
+      <p id="scan-status" style="margin:8px 0 0;font-size:12px;color:var(--muted);">Hold QR code in front of camera...</p>
+      <button id="close-qr-scan" type="button" style="margin-top:12px;width:100%;border:none;background:#DC2626;color:#FFF;border-radius:9px;padding:9px;font-weight:600;">Close</button>
     </div>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
-    // यहाँ अपना असली UPI ID और QR इमेज लिंक (यदि हो) डालें
     const UPI_ID = "kpndubey43@axl";
     const UPI_NAME = "YesKPN";
-    const QR_IMAGE_URL = ""; // यदि आपकी अपनी QR PNG हो तो उसका https:// लिंक यहाँ डालें
-
+    const QR_IMAGE_URL = "";
     const DB_ROOT = "chats_yarochat_web";
     const firebaseConfig = {
       apiKey: "AIzaSyC0b8RFDm-F1yAUjBSW1fJZgWD-YAWm3zk",
@@ -228,52 +214,96 @@
       messagingSenderId: "79872821389",
       appId: "1:79872821389:web:3d6a4eb421bc5b7f3fbac4"
     };
-    firebase.initializeApp(firebaseConfig);
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    const STORE_KEY = "yc_visitor_store_v5";
-    const store = JSON.parse(localStorage.getItem(STORE_KEY) || '{"name":"","phone":"","anonId":"","theme":"light","lang":"hi-IN"}');
-    if (!store.anonId) { store.anonId = "g_" + Math.random().toString(36).slice(2, 7); localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
-    const applyTheme = (t) => { store.theme = t; document.body.classList.toggle("theme-dark", t === "dark"); localStorage.setItem(STORE_KEY, JSON.stringify(store)); };
+    const STORE_KEY = "yc_visitor_store_v7";
+    const store = JSON.parse(localStorage.getItem(STORE_KEY) || '{"name":"","phone":"","anonId":"","theme":"light","lang":"en-IN","days":7,"templates":["Hi, I need support.","Please share today\'s offers.","Delivery status update please.","Payment screenshot attached."]}');
+    if (!store.anonId) store.anonId = "g_" + Math.random().toString(36).slice(2, 7);
+    const saveStore = () => localStorage.setItem(STORE_KEY, JSON.stringify(store));
+
+    const applyTheme = (t) => { store.theme = t || "light"; document.body.classList.remove("theme-dim","theme-dark"); if (t==="dim") document.body.classList.add("theme-dim"); if (t==="dark") document.body.classList.add("theme-dark"); saveStore(); };
     applyTheme(store.theme);
 
-    const banner = document.getElementById("banner");
-    const setBanner = (m, c = "ok") => { banner.textContent = m; banner.className = c; };
     const normPhone = (p) => String(p || "").replace(/\D/g, "").slice(-10);
     const getRoomId = () => normPhone(store.phone).length >= 10 ? `visitor_${normPhone(store.phone)}` : `visitor_${store.anonId}`;
-    document.getElementById("hdr-title").textContent = store.name || "YaroChat";
+    const banner = document.getElementById("banner");
+    const setBanner = (m, c = "ok") => { banner.textContent = m; banner.className = c; };
+    const updateHdr = () => { document.getElementById("hdr-title").textContent = store.name ? `${store.name}${store.phone ? ` (${store.phone})` : ""}` : "YaroChat Support"; };
+    const updateRetentionNote = () => { document.getElementById("retention-note").textContent = `Leave a message if no immediate reply; auto-delete in ${store.days} days. Save backup or ask admin to keep permanently.`; };
+    updateHdr(); updateRetentionNote();
     document.getElementById("back-btn").onclick = () => history.length > 1 ? history.back() : (location.href = "https://www.yeskpn.in");
 
-    // मेनू
-    const vMenu = document.getElementById("v-menu"), setupBox = document.getElementById("setup-box");
+    let adminOnline = false, autoReplyEnabled = true;
+    db.ref("chatsConfig/presence").on("value", (s) => {
+      adminOnline = s.val()?.status === "live";
+      document.getElementById("status-dot").classList.toggle("live", adminOnline);
+      document.getElementById("status-text").textContent = adminOnline ? "yeskpn.in • Online" : "yeskpn.in • Offline";
+    });
+    db.ref("chatsConfig/autoReplyEnabled").on("value", (s) => { if (s.val() !== null) autoReplyEnabled = Boolean(s.val()); });
+
+    const FAQS = [
+      { q: "Plans & Subscriptions", a: "Plan request logged. Our team will share details." },
+      { q: "Today's Offers", a: "Offer request logged." },
+      { q: "QR Code / Payment", a: "Open Menu -> UPI QR / Pay to view QR." }
+    ];
+    const topOpt = document.getElementById("top-options");
+    FAQS.forEach((f) => { const b = document.createElement("button"); b.type = "button"; b.className = "opt-btn"; b.textContent = f.q; b.onclick = () => sendMsg({ text: f.q, autoReply: f.a }); topOpt.appendChild(b); });
+
+    const vMenu = document.getElementById("v-menu"), setupBox = document.getElementById("setup-box"), searchBar = document.getElementById("search-bar");
     document.getElementById("v-menu-btn").onclick = (e) => { e.stopPropagation(); vMenu.classList.toggle("open"); };
+    const afModal = document.getElementById("autofill-modal");
+    const renderAutofill = () => {
+      const box = document.getElementById("autofill-list"); box.innerHTML = "";
+      store.templates.forEach((t) => { const b = document.createElement("button"); b.type = "button"; b.className = "autofill-item"; b.textContent = t; b.onclick = () => { msgInp.value = t; updateActionBtn(); afModal.classList.remove("open"); }; box.appendChild(b); });
+    };
+    document.getElementById("add-autofill-btn").onclick = () => { const v = document.getElementById("new-autofill").value.trim(); if (!v) return; store.templates.push(v); saveStore(); document.getElementById("new-autofill").value = ""; renderAutofill(); };
+    document.getElementById("close-autofill").onclick = () => afModal.classList.remove("open");
+
     vMenu.querySelectorAll("[data-act]").forEach((b) => {
       b.onclick = () => {
         vMenu.classList.remove("open");
         const a = b.dataset.act;
         if (a === "profile") { document.getElementById("v-name").value = store.name; document.getElementById("v-phone").value = store.phone; setupBox.classList.toggle("open"); }
-        else if (a === "lang-hi") { store.lang = "hi-IN"; localStorage.setItem(STORE_KEY, JSON.stringify(store)); setBanner("माइक भाषा: हिन्दी", "ok"); }
-        else if (a === "lang-en") { store.lang = "en-IN"; localStorage.setItem(STORE_KEY, JSON.stringify(store)); setBanner("Mic language: English", "ok"); }
+        else if (a === "autofill") { renderAutofill(); afModal.classList.add("open"); }
+        else if (a === "search") { searchBar.classList.toggle("open"); document.getElementById("search-input").focus(); }
+        else if (a === "qr") openPayQr();
+        else if (a === "lang-en") { store.lang = "en-IN"; saveStore(); setBanner("Mic: English"); }
+        else if (a === "lang-hi") { store.lang = "hi-IN"; saveStore(); setBanner("Mic: Hindi"); }
         else if (a === "theme-light") applyTheme("light");
+        else if (a === "theme-dim") applyTheme("dim");
         else if (a === "theme-dark") applyTheme("dark");
+        else if (a === "retention") { store.days = store.days === 7 ? 15 : (store.days === 15 ? 30 : 7); saveStore(); updateRetentionNote(); setBanner(`Auto-delete set to ${store.days} days`); }
+        else if (a === "backup") {
+          const rows = [...document.querySelectorAll("#msg-stream .msg")].map((el) => el.innerText);
+          const blob = new Blob([JSON.stringify({ room: getRoomId(), name: store.name, phone: store.phone, messages: rows }, null, 2)], { type: "application/json" });
+          const u = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = u; link.download = `${getRoomId()}-backup.json`; link.click(); URL.revokeObjectURL(u);
+          setBanner("Backup downloaded");
+        }
+        else if (a === "keep-req") sendMsg({ text: "Request: Please keep my chat permanently (no auto-delete)." });
+        else if (a === "clear") { document.getElementById("msg-stream").innerHTML = ""; setBanner("Local chat cleared"); }
       };
     });
-    document.getElementById("save-profile").onclick = () => {
+
+    document.getElementById("save-profile").onclick = async () => {
       store.name = document.getElementById("v-name").value.trim();
       store.phone = normPhone(document.getElementById("v-phone").value);
-      localStorage.setItem(STORE_KEY, JSON.stringify(store));
-      document.getElementById("hdr-title").textContent = store.name || "YaroChat";
-      setupBox.classList.remove("open");
-      attachRoom();
-      setBanner("✓ प्रोफ़ाइल सेव", "ok");
+      saveStore(); updateHdr(); setupBox.classList.remove("open"); attachRoom();
+      await db.ref(`${DB_ROOT}/${getRoomId()}/meta`).update({ roomId: getRoomId(), visitorName: store.name, visitorPhone: store.phone, updatedAt: Date.now() });
+      setBanner("Profile saved");
     };
 
-    // आड़ा अटैचमेंट शीट
+    document.getElementById("search-input").oninput = (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll("#msg-stream .msg").forEach((el) => { el.style.display = !q || el.innerText.toLowerCase().includes(q) ? "" : "none"; });
+    };
+    document.getElementById("close-search").onclick = () => { document.getElementById("search-input").value = ""; searchBar.classList.remove("open"); document.querySelectorAll("#msg-stream .msg").forEach((el) => el.style.display = ""); };
+
     const sheet = document.getElementById("attach-sheet");
     document.getElementById("pin-btn").onclick = (e) => { e.stopPropagation(); sheet.classList.toggle("open"); };
     document.addEventListener("click", (e) => {
       if (!vMenu.contains(e.target) && e.target.id !== "v-menu-btn") vMenu.classList.remove("open");
-      if (!sheet.contains(e.target) && e.target.id !== "pin-btn") sheet.classList.remove("open");
+      if (!sheet.contains(e.target) && !e.target.closest("#pin-btn")) sheet.classList.remove("open");
     });
 
     const imgInput = document.getElementById("img-input"), camInput = document.getElementById("cam-input"), fileInput = document.getElementById("file-input");
@@ -284,69 +314,35 @@
     document.getElementById("att-photo").onclick = () => { sheet.classList.remove("open"); imgInput.click(); };
     document.getElementById("att-cam").onclick = () => { sheet.classList.remove("open"); camInput.click(); };
     document.getElementById("cam-btn").onclick = () => camInput.click();
-    document.getElementById("att-loc").onclick = () => {
-      sheet.classList.remove("open");
-      navigator.geolocation?.getCurrentPosition((p) => sendMsg({ lat: p.coords.latitude.toFixed(6), lng: p.coords.longitude.toFixed(6), text: "📍 Location shared" }));
-    };
+    document.getElementById("att-loc").onclick = () => { sheet.classList.remove("open"); navigator.geolocation?.getCurrentPosition((p) => sendMsg({ lat: p.coords.latitude.toFixed(6), lng: p.coords.longitude.toFixed(6), text: "Location shared" })); };
 
-    // UPI QR पेमेंट पॉपअप
     const qrPayModal = document.getElementById("qr-pay-modal");
     const getQrUrl = () => QR_IMAGE_URL || `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(`upi://pay?pa=${UPI_ID}&pn=${UPI_NAME}&cu=INR`)}`;
-    const openPayQr = () => {
-      sheet.classList.remove("open");
-      document.getElementById("pay-qr-img").src = getQrUrl();
-      document.getElementById("pay-upi-text").textContent = UPI_ID;
-      qrPayModal.classList.add("open");
-    };
-    document.getElementById("open-qr-hdr").onclick = openPayQr;
-    document.getElementById("att-qr").onclick = openPayQr;
+    const openPayQr = () => { document.getElementById("pay-qr-img").src = getQrUrl(); document.getElementById("pay-upi-text").textContent = UPI_ID; qrPayModal.classList.add("open"); };
+    document.getElementById("att-qr").onclick = () => { sheet.classList.remove("open"); openPayQr(); };
     document.getElementById("close-qr-pay").onclick = () => qrPayModal.classList.remove("open");
-    document.getElementById("send-qr-btn").onclick = () => {
-      qrPayModal.classList.remove("open");
-      sendMsg({ text: `💳 पेमेंट QR कोड (${UPI_ID})`, imageUrl: getQrUrl() });
-    };
+    document.getElementById("send-qr-btn").onclick = () => { qrPayModal.classList.remove("open"); sendMsg({ text: `Payment QR (${UPI_ID})`, imageUrl: getQrUrl() }); };
 
-    // QR स्कैनर (कैमरा)
     const scanModal = document.getElementById("qr-scan-modal"), video = document.getElementById("qr-video"), scanStatus = document.getElementById("scan-status");
     let scanStream = null, scanTimer = null;
-    const stopScan = () => {
-      clearInterval(scanTimer);
-      scanStream?.getTracks().forEach((t) => t.stop());
-      scanStream = null;
-      scanModal.classList.remove("open");
-    };
+    const stopScan = () => { clearInterval(scanTimer); scanStream?.getTracks().forEach((t) => t.stop()); scanStream = null; scanModal.classList.remove("open"); };
     document.getElementById("close-qr-scan").onclick = stopScan;
     document.getElementById("att-scan").onclick = async () => {
       sheet.classList.remove("open");
+      if (location.protocol === "file:") return setBanner("Open https:// link for camera QR scan.", "warn");
       scanModal.classList.add("open");
-      scanStatus.textContent = "कैमरा खुल रहा है...";
       try {
         scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-        video.srcObject = scanStream;
-        await video.play();
+        video.srcObject = scanStream; await video.play();
         if ("BarcodeDetector" in window) {
-          const detector = new BarcodeDetector({ formats: ["qr_code"] });
-          scanStatus.textContent = "QR कोड के सामने कैमरा रखें...";
+          const det = new BarcodeDetector({ formats: ["qr_code"] });
           scanTimer = setInterval(async () => {
-            try {
-              const codes = await detector.detect(video);
-              if (codes.length && codes[0].rawValue) {
-                msgInp.value = codes[0].rawValue;
-                updateActionBtn();
-                stopScan();
-                setBanner("✓ QR स्कैन हो गया — ➤ से भेजें", "ok");
-              }
-            } catch {}
+            try { const codes = await det.detect(video); if (codes[0]?.rawValue) { msgInp.value = codes[0].rawValue; updateActionBtn(); stopScan(); setBanner("QR scanned"); } } catch {}
           }, 450);
-        } else {
-          scanStatus.textContent = "इस ब्राउज़र में ऑटो-स्कैन नहीं है — 📷 से QR की फ़ोटो भेजें।";
-        }
-      } catch {
-        scanStatus.textContent = "कैमरा अनुमति (Allow) नहीं मिली।";
-      }
+        } else scanStatus.textContent = "Use Camera to send QR photo.";
+      } catch { scanStatus.textContent = "Camera permission denied."; }
     };
 
-    // मीडिया प्रोसेसिंग
     const handleImage = (f) => {
       if (!f) return;
       const r = new FileReader();
@@ -354,11 +350,9 @@
         const im = new Image();
         im.onload = () => {
           const s = im.width > 800 ? 800 / im.width : 1, c = document.createElement("canvas");
-          c.width = im.width * s; c.height = im.height * s;
-          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          c.width = im.width * s; c.height = im.height * s; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
           pendingImg = c.toDataURL("image/jpeg", 0.72); pendingFile = null;
-          pThumb.src = pendingImg; pThumb.style.display = "block"; pName.textContent = f.name; pBar.style.display = "flex";
-          updateActionBtn();
+          pThumb.src = pendingImg; pThumb.style.display = "block"; pName.textContent = f.name; pBar.style.display = "flex"; updateActionBtn();
         };
         im.src = ev.target.result;
       };
@@ -368,94 +362,75 @@
     camInput.onchange = (e) => handleImage(e.target.files?.[0]);
     fileInput.onchange = (e) => {
       const f = e.target.files?.[0]; if (!f) return;
-      if (f.size > 900 * 1024) { fileInput.value = ""; return setBanner("फ़ाइल 900 KB से छोटी रखें।", "warn"); }
+      if (f.size > 900 * 1024) { fileInput.value = ""; return setBanner("Keep file under 900 KB.", "warn"); }
       const r = new FileReader();
-      r.onload = () => { pendingFile = { name: f.name, data: r.result }; pendingImg = null; pThumb.style.display = "none"; pName.textContent = "📄 " + f.name; pBar.style.display = "flex"; updateActionBtn(); };
+      r.onload = () => { pendingFile = { name: f.name, data: r.result }; pendingImg = null; pThumb.style.display = "none"; pName.textContent = f.name; pBar.style.display = "flex"; updateActionBtn(); };
       r.readAsDataURL(f);
     };
     document.getElementById("clear-media").onclick = () => { pendingImg = null; pendingFile = null; imgInput.value = camInput.value = fileInput.value = ""; pThumb.style.display = pBar.style.display = "none"; updateActionBtn(); };
 
-    // स्मार्ट माइक / सेंड बटन (तीसरी इमेज जैसा)
-    const msgInp = document.getElementById("msg-input"), actionBtn = document.getElementById("action-btn");
+    const msgInp = document.getElementById("msg-input"), actionBtn = document.getElementById("action-btn"), actionSvg = document.getElementById("action-svg");
+    const MIC_PATH = "M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z";
+    const SEND_PATH = "M2.01 21L23 12 2.01 3 2 10l15 2-15 2z";
     const hasContent = () => msgInp.value.trim().length > 0 || pendingImg || pendingFile;
-    const updateActionBtn = () => { actionBtn.textContent = hasContent() ? "➤" : "🎤"; };
+    const updateActionBtn = () => { actionSvg.innerHTML = `<path d="${hasContent() ? SEND_PATH : MIC_PATH}"/>`; };
     msgInp.addEventListener("input", updateActionBtn);
 
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     let rec = null, listening = false;
     if (SpeechRec) {
-      rec = new SpeechRec();
-      rec.interimResults = false;
-      rec.onresult = (ev) => {
-        const spoken = ev.results?.[0]?.[0]?.transcript || "";
-        if (spoken) msgInp.value = (msgInp.value ? msgInp.value + " " : "") + spoken;
-        updateActionBtn();
-        setBanner("✓ बोलकर लिखा गया", "ok");
-      };
-      rec.onerror = () => setBanner("माइक परमिशन (Allow) चेक करें।", "warn");
+      rec = new SpeechRec(); rec.interimResults = false;
+      rec.onresult = (ev) => { const sp = ev.results?.[0]?.[0]?.transcript || ""; if (sp) msgInp.value = (msgInp.value ? msgInp.value + " " : "") + sp; updateActionBtn(); setBanner("Voice captured"); };
+      rec.onerror = () => setBanner("Mic permission denied.", "warn");
       rec.onend = () => { listening = false; actionBtn.classList.remove("listening"); updateActionBtn(); };
     }
     actionBtn.onclick = () => {
-      if (hasContent()) { sendMsg(); return; }
-      if (!rec) return setBanner("इस ब्राउज़र में Voice Typing नहीं है।", "warn");
-      if (listening) { rec.stop(); return; }
-      rec.lang = store.lang || "hi-IN";
-      listening = true;
-      actionBtn.classList.add("listening");
-      setBanner(rec.lang === "hi-IN" ? "बोलिए (हिन्दी)..." : "Speak now (English)...", "ok");
+      if (hasContent()) return sendMsg();
+      if (location.protocol === "file:") return setBanner("Open https:// link for mic.", "warn");
+      if (!rec) return setBanner("Voice typing not supported.", "warn");
+      if (listening) return rec.stop();
+      rec.lang = store.lang || "en-IN"; listening = true; actionBtn.classList.add("listening");
+      setBanner(rec.lang === "hi-IN" ? "Speak now (Hindi)..." : "Speak now (English)...");
       rec.start();
     };
-
-    // FAQ और Firebase
-    const FAQS = [{ q: "प्लान और ऑफ़र?", a: "आपका अनुरोध दर्ज हो गया है।" }, { q: "QR कोड / पेमेंट कैसे मिलेगा?", a: "ऊपर '💳 QR / Pay' या 📎 मेन्यू से QR देखें।" }];
-    const top = document.getElementById("top-options");
-    FAQS.forEach((f) => { const b = document.createElement("button"); b.type = "button"; b.className = "opt-btn"; b.textContent = f.q; b.onclick = () => sendMsg({ text: f.q, autoReply: f.a }); top.appendChild(b); });
-
-    db.ref("chatsConfig/presence").on("value", (s) => {
-      const live = s.val()?.status === "live";
-      document.getElementById("status-dot").classList.toggle("live", live);
-      document.getElementById("status-text").textContent = live ? "yeskpn.in • ऑनलाइन" : "yeskpn.in • ऑफ़लाइन";
-    });
 
     function attachRoom() {
       if (msgsRef) msgsRef.off();
       const stream = document.getElementById("msg-stream"); stream.innerHTML = "";
+      const cutoff = Date.now() - (store.days * 86400000);
       msgsRef = db.ref(`${DB_ROOT}/${getRoomId()}/messages`).limitToLast(100);
       msgsRef.on("child_added", (s) => {
-        const m = s.val(); if (!m) return;
+        const m = s.val(); if (!m || (m.createdAt && m.createdAt < cutoff)) return;
         const d = document.createElement("div"); d.className = `msg ${m.senderRole === "admin" ? "admin" : "visitor"}`;
         if (m.text) d.innerHTML += `<div>${m.text}</div>`;
         if (m.imageUrl) d.innerHTML += `<img class="media-img" src="${m.imageUrl}" />`;
-        if (m.fileData && m.fileName) d.innerHTML += `<a class="file-link" href="${m.fileData}" download="${m.fileName}">📄 ${m.fileName}</a>`;
-        if (m.lat) d.innerHTML += `<a class="file-link" target="_blank" href="https://maps.google.com/?q=${m.lat},${m.lng}">📍 Maps</a>`;
+        if (m.fileData && m.fileName) d.innerHTML += `<a class="file-link" href="${m.fileData}" download="${m.fileName}">${m.fileName}</a>`;
+        if (m.lat) d.innerHTML += `<a class="file-link" target="_blank" href="https://maps.google.com/?q=${m.lat},${m.lng}">Maps Location</a>`;
         d.innerHTML += `<div class="meta-row"><span>${m.senderRole === "admin" ? "yeskpn.in" : (store.name || "Visitor")}</span></div>`;
-        stream.appendChild(d);
-        document.getElementById("messages").scrollTop = 1e9;
+        stream.appendChild(d); document.getElementById("messages").scrollTop = 1e9;
       });
     }
 
     async function sendMsg(extra = {}) {
-      const now = Date.now();
-      if (now - lastSent < 1200) return;
+      const now = Date.now(); if (now - lastSent < 1000) return;
       const text = (extra.text ?? msgInp.value).trim();
       const img = extra.imageUrl || pendingImg || "";
       if (!text && !img && !pendingFile && !extra.lat) return;
       lastSent = now;
       await db.ref(`${DB_ROOT}/${getRoomId()}/messages`).push({
         type: img ? "image" : (pendingFile ? "file" : (extra.lat ? "location" : "text")),
-        text, imageUrl: img,
-        fileName: pendingFile ? pendingFile.name : "",
-        fileData: pendingFile ? pendingFile.data : "",
-        lat: extra.lat || "", lng: extra.lng || "",
-        visitorName: store.name || "", visitorPhone: normPhone(store.phone),
+        text, imageUrl: img, fileName: pendingFile ? pendingFile.name : "", fileData: pendingFile ? pendingFile.data : "",
+        lat: extra.lat || "", lng: extra.lng || "", visitorName: store.name || "", visitorPhone: normPhone(store.phone),
         senderRole: "visitor", createdAt: now
       });
-      await db.ref(`${DB_ROOT}/${getRoomId()}/meta`).update({ lastMessage: text || "Media", updatedAt: now });
-      if (extra.autoReply) { const d = document.createElement("div"); d.className = "msg bot"; d.innerHTML = `<div>${extra.autoReply}</div>`; document.getElementById("msg-stream").appendChild(d); }
+      await db.ref(`${DB_ROOT}/${getRoomId()}/meta`).update({ roomId: getRoomId(), visitorName: store.name || "", visitorPhone: normPhone(store.phone), lastMessage: text || "Media", updatedAt: now });
+      const lower = text.toLowerCase();
+      const greetReply = (lower === "hi" || lower === "hello" || lower === "हाय") ? "Welcome to YaroChat! How can we help you?" : "";
+      const replyText = extra.autoReply || (autoReplyEnabled ? greetReply : "");
+      if (replyText) { const d = document.createElement("div"); d.className = "msg bot"; d.innerHTML = `<div>${replyText}</div>`; document.getElementById("msg-stream").appendChild(d); }
       if (!extra.text) msgInp.value = "";
       pendingImg = null; pendingFile = null; imgInput.value = camInput.value = fileInput.value = "";
-      pThumb.style.display = pBar.style.display = "none";
-      updateActionBtn();
+      pThumb.style.display = pBar.style.display = "none"; updateActionBtn();
     }
     document.getElementById("chat-form").onsubmit = (e) => { e.preventDefault(); sendMsg(); };
     attachRoom();
