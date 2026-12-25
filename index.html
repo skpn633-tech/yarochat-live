@@ -21,15 +21,16 @@
     header small { display: flex; align-items: center; gap: 5px; color: #DFF7C2; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #EF4444; display: inline-block; }
     .dot.live { background: #22C55E; }
-    #v-menu { display: none; position: fixed; top: 56px; right: 12px; width: 255px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.28); z-index: 90; padding: 6px 0; max-height: 75vh; overflow-y: auto; }
+    #v-menu { display: none; position: fixed; top: 56px; right: 12px; width: 270px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.28); z-index: 90; padding: 6px 0; max-height: 78vh; overflow-y: auto; }
     #v-menu.open { display: block; }
-    #v-menu button { width: 100%; border: none; background: transparent; color: inherit; padding: 10px 14px; text-align: left; font-size: 13px; cursor: pointer; }
-    #v-menu button:hover { background: rgba(21,107,59,0.12); }
+    #v-menu button { width: 100%; border: none; background: transparent; color: inherit; padding: 9px 14px; text-align: left; font-size: 13px; cursor: pointer; }
+    #v-menu button:hover, #v-menu button.active { background: rgba(21,107,59,0.16); font-weight: 600; }
+    .menu-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; font-size: 13px; gap: 8px; }
     .menu-sep { height: 1px; background: var(--border); margin: 4px 0; }
     #setup-box { padding: 10px 12px; background: var(--card); border-bottom: 1px solid var(--border); display: none; flex-direction: column; gap: 8px; }
     #setup-box.open { display: flex; }
     .grid3 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
-    input { border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; font-size: 13px; background: var(--card); color: var(--text); min-width: 0; }
+    input, select { border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; font-size: 13px; background: var(--card); color: var(--text); min-width: 0; }
     .btn-g { border: none; border-radius: 9px; background: #156B3B; color: #FFF; padding: 8px 12px; font-weight: 600; cursor: pointer; }
     #search-bar { display: none; padding: 6px 12px; background: var(--card); border-bottom: 1px solid var(--border); gap: 6px; }
     #search-bar.open { display: flex; }
@@ -89,22 +90,31 @@
     </header>
 
     <div id="v-menu">
-      <button data-act="profile" type="button">Profile / Contact Info</button>
-      <button data-act="autofill" type="button">Auto-Fill Messages</button>
-      <button data-act="search" type="button">Search Messages</button>
-      <button data-act="qr" type="button">UPI QR / Pay</button>
+      <button id="m-profile" type="button">Profile / Contact Info</button>
+      <button id="m-autofill" type="button">Auto-Fill Messages</button>
+      <button id="m-search" type="button">Search Messages</button>
+      <button id="m-qr" type="button">UPI QR / Pay</button>
       <div class="menu-sep"></div>
-      <button data-act="lang-en" type="button">Language: English</button>
-      <button data-act="lang-hi" type="button">Language: Hindi</button>
-      <button data-act="lang-mr" type="button">Language: Marathi</button>
-      <button data-act="theme-light" type="button">Theme: White</button>
-      <button data-act="theme-dim" type="button">Theme: Dim</button>
-      <button data-act="theme-dark" type="button">Theme: Black</button>
+      <button data-lang="en-IN" type="button">English</button>
+      <button data-lang="hi-IN" type="button">हिन्दी</button>
+      <button data-lang="mr-IN" type="button">मराठी</button>
       <div class="menu-sep"></div>
-      <button data-act="retention" type="button">Auto-Delete (7 / 15 / 30 days)</button>
-      <button data-act="backup" type="button">Export Backup (Save Chat)</button>
-      <button data-act="keep-req" type="button">Request Permanent Keep</button>
-      <button data-act="clear-all" type="button">Clear All Chat</button>
+      <button data-theme="light" type="button">Theme: White</button>
+      <button data-theme="dim" type="button">Theme: Dim</button>
+      <button data-theme="dark" type="button">Theme: Black</button>
+      <div class="menu-sep"></div>
+      <div class="menu-row">
+        <span id="m-ret-lbl">Auto-Delete</span>
+        <select id="ret-select">
+          <option value="7">7 days</option>
+          <option value="15">15 days</option>
+          <option value="30">30 days</option>
+        </select>
+      </div>
+      <button id="m-backup" type="button">Export Backup</button>
+      <button id="m-keep" type="button">Request Permanent Keep</button>
+      <button id="m-clear" type="button">Clear All Chat</button>
+      <button id="m-site" type="button">Open yeskpn.in</button>
     </div>
 
     <div id="setup-box">
@@ -116,7 +126,7 @@
     </div>
 
     <div id="search-bar">
-      <input id="search-input" type="text" placeholder="Search messages..." style="flex:1;" />
+      <input id="search-input" type="text" placeholder="Search..." style="flex:1;" />
       <button id="close-search" type="button" style="border:1px solid var(--border);background:transparent;color:var(--text);border-radius:8px;padding:6px 10px;">X</button>
     </div>
 
@@ -124,33 +134,33 @@
 
     <div id="messages">
       <div class="welcome-card">
-        <strong>Hi! Welcome to YaroChat</strong>
-        <p id="retention-note" style="margin:4px 0 0;font-size:12.5px;color:var(--muted);">Type Hi to start. Auto-delete in 7 days; save backup or ask admin to keep permanently.</p>
+        <strong id="welcome-title">Welcome to YaroChat</strong>
+        <p id="welcome-sub" style="margin:4px 0 0;font-size:12.5px;color:var(--muted);">Type Hi to start.</p>
       </div>
       <div id="msg-stream" style="display:flex;flex-direction:column;gap:9px;"></div>
     </div>
 
     <div id="rec-bar">
-      <span>Recording audio... <strong id="rec-timer">00:00</strong></span>
+      <span id="rec-lbl">Recording... <strong id="rec-timer">00:00</strong></span>
       <button id="stop-rec-btn" type="button" style="margin-left:auto;border:none;background:#156B3B;color:#FFF;border-radius:6px;padding:4px 10px;">Attach</button>
       <button id="cancel-rec-btn" type="button" style="border:none;background:#475569;color:#FFF;border-radius:6px;padding:4px 10px;">Delete</button>
     </div>
 
     <div id="attach-sheet">
       <div class="attach-grid">
-        <button class="att-item" id="att-doc" type="button"><div class="att-icon ic-doc">DOC</div><span>Document</span></button>
-        <button class="att-item" id="att-photo" type="button"><div class="att-icon ic-photo">IMG</div><span>Photos</span></button>
-        <button class="att-item" id="att-cam" type="button"><div class="att-icon ic-cam">CAM</div><span>Camera</span></button>
-        <button class="att-item" id="att-loc" type="button"><div class="att-icon ic-loc">GPS</div><span>Location</span></button>
-        <button class="att-item" id="att-scan" type="button"><div class="att-icon ic-scan">QR</div><span>Scan QR</span></button>
-        <button class="att-item" id="att-qr" type="button"><div class="att-icon ic-qr">UPI</div><span>UPI QR / Pay</span></button>
+        <button class="att-item" id="att-doc" type="button"><div class="att-icon ic-doc">DOC</div><span id="l-doc">Document</span></button>
+        <button class="att-item" id="att-photo" type="button"><div class="att-icon ic-photo">IMG</div><span id="l-photo">Photos</span></button>
+        <button class="att-item" id="att-cam" type="button"><div class="att-icon ic-cam">CAM</div><span id="l-cam">Camera</span></button>
+        <button class="att-item" id="att-loc" type="button"><div class="att-icon ic-loc">GPS</div><span id="l-loc">Location</span></button>
+        <button class="att-item" id="att-scan" type="button"><div class="att-icon ic-scan">QR</div><span id="l-scan">Scan QR</span></button>
+        <button class="att-item" id="att-qr" type="button"><div class="att-icon ic-qr">UPI</div><span id="l-qr">UPI QR / Pay</span></button>
       </div>
     </div>
 
     <div id="preview-bar">
       <img id="preview-thumb" style="width:34px;height:34px;object-fit:cover;border-radius:6px;display:none;" />
       <audio id="preview-audio" controls style="height:32px;max-width:210px;display:none;"></audio>
-      <span id="preview-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">File ready</span>
+      <span id="preview-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">File</span>
       <button id="clear-media" type="button" style="margin-left:auto;border:none;background:#DC2626;color:#FFF;border-radius:6px;padding:4px 9px;">Delete</button>
     </div>
 
@@ -167,8 +177,8 @@
           <svg viewBox="0 0 24 24"><path d="M9 4l-1.8 2H5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3h-2.2L15 4H9zm3 5.5A4 4 0 1 1 8 13.5a4 4 0 0 1 4-4z"/></svg>
         </button>
       </div>
-      <button id="action-btn" class="action-circle" type="submit" title="Record audio / Send">
-        <svg id="action-svg" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg>
+      <button id="action-btn" class="action-circle" type="submit" title="Send / Audio">
+        <svg id="action-svg" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
       </button>
     </form>
   </div>
@@ -178,7 +188,7 @@
       <h3 style="margin:0 0 8px;">Auto-Fill Messages</h3>
       <div id="autofill-list"></div>
       <div style="display:flex;gap:6px;margin-top:10px;">
-        <input id="new-autofill" type="text" placeholder="Add quick message..." style="flex:1;" />
+        <input id="new-autofill" type="text" placeholder="Add message..." style="flex:1;" />
         <button id="add-autofill-btn" class="btn-g" type="button">Add</button>
       </div>
       <button id="close-autofill" type="button" style="margin-top:10px;width:100%;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:9px;padding:8px;">Close</button>
@@ -187,8 +197,8 @@
 
   <div id="qr-pay-modal" class="modal">
     <div class="modal-card">
-      <h3 style="margin:0 0 6px;">Payment QR Code</h3>
-      <img id="pay-qr-img" src="" alt="Payment QR" style="width:210px;height:210px;object-fit:contain;border:1px solid var(--border);border-radius:12px;background:#FFF;padding:6px;" />
+      <h3 style="margin:0 0 6px;">Payment QR</h3>
+      <img id="pay-qr-img" src="" alt="QR" style="width:210px;height:210px;object-fit:contain;border:1px solid var(--border);border-radius:12px;background:#FFF;padding:6px;" />
       <div style="margin-top:8px;font-size:13px;font-weight:700;" id="pay-upi-text"></div>
       <div style="display:flex;gap:8px;margin-top:12px;">
         <button id="send-qr-btn" class="btn-g" type="button" style="flex:1;">Send QR</button>
@@ -199,9 +209,9 @@
 
   <div id="qr-scan-modal" class="modal">
     <div class="modal-card">
-      <h3 style="margin:0 0 6px;">Scan QR Code</h3>
+      <h3 style="margin:0 0 6px;">Scan QR</h3>
       <video id="qr-video" playsinline muted></video>
-      <p id="scan-status" style="margin:8px 0 0;font-size:12px;color:var(--muted);">Hold QR code in front of camera...</p>
+      <p id="scan-status" style="margin:8px 0 0;font-size:12px;color:var(--muted);"></p>
       <button id="close-qr-scan" type="button" style="margin-top:12px;width:100%;border:none;background:#DC2626;color:#FFF;border-radius:9px;padding:9px;font-weight:600;">Close</button>
     </div>
   </div>
@@ -225,36 +235,81 @@
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    const STORE_KEY = "yc_visitor_store_v8";
+    const I18N = {
+      "en-IN": { title:"YaroChat Support", online:"Online", offline:"Offline", welcome:"Welcome to YaroChat", sub:"Type Hi to start.", ph:"Type a message...", profile:"Profile / Contact Info", autofill:"Auto-Fill Messages", search:"Search Messages", qr:"UPI QR / Pay", ret:"Auto-Delete", backup:"Export Backup", keep:"Request Permanent Keep", clear:"Clear All Chat", site:"Open yeskpn.in", doc:"Document", photo:"Photos", cam:"Camera", loc:"Location", scan:"Scan QR", greet:"Welcome to YaroChat! How can we help?" },
+      "hi-IN": { title:"यारोचैट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचैट में स्वागत है", sub:"शुरू करने के लिए Hi लिखें।", ph:"मैसेज लिखें...", profile:"प्रोफ़ाइल / संपर्क", autofill:"ऑटो-फ़िल मैसेज", search:"मैसेज खोजें", qr:"UPI QR / पेमेंट", ret:"ऑटो-डिलीट", backup:"बैकअप सेव करें", keep:"स्थायी सेव अनुरोध", clear:"पूरी चैट साफ़ करें", site:"yeskpn.in खोलें", doc:"डॉक्यूमेंट", photo:"फ़ोटो", cam:"कैमरा", loc:"लोकेशन", scan:"QR स्कैन", greet:"यारोचैट में स्वागत है! हम क्या मदद कर सकते हैं?" },
+      "mr-IN": { title:"यारोचॅट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचॅटमध्ये स्वागत आहे", sub:"सुरू करण्यासाठी Hi लिहा.", ph:"मेसेज लिहा...", profile:"प्रोफाइल / संपर्क", autofill:"ऑटो-फिल मेसेज", search:"मेसेज शोधा", qr:"UPI QR / पेमेंट", ret:"ऑटो-डिलीट", backup:"बॅकअप जतन करा", keep:"कायमस्वरूपी विनंती", clear:"सर्व चॅट हटवा", site:"yeskpn.in उघडा", doc:"दस्तऐवज", photo:"फोटो", cam:"कॅमेरा", loc:"लोकेशन", scan:"QR स्कॅन", greet:"यारोचॅटमध्ये स्वागत आहे! आम्ही कशी मदत करू?" }
+    };
+
+    const STORE_KEY = "yc_visitor_store_v9";
     const store = JSON.parse(localStorage.getItem(STORE_KEY) || '{"name":"","phone":"","anonId":"","theme":"light","lang":"en-IN","days":7,"templates":["Hi, I need support.","Please share today\'s offers.","Delivery status update please.","Payment screenshot attached."]}');
     if (!store.anonId) store.anonId = "g_" + Math.random().toString(36).slice(2, 7);
     const saveStore = () => localStorage.setItem(STORE_KEY, JSON.stringify(store));
-
-    const applyTheme = (t) => { store.theme = t || "light"; document.body.classList.remove("theme-dim","theme-dark"); if (t==="dim") document.body.classList.add("theme-dim"); if (t==="dark") document.body.classList.add("theme-dark"); saveStore(); };
-    applyTheme(store.theme);
 
     const normPhone = (p) => String(p || "").replace(/\D/g, "").slice(-10);
     const getRoomId = () => normPhone(store.phone).length === 10 ? `visitor_${normPhone(store.phone)}` : `visitor_${store.anonId}`;
     const banner = document.getElementById("banner");
     const setBanner = (m, c = "ok") => { banner.textContent = m; banner.className = c; };
-    const updateHdr = () => { document.getElementById("hdr-title").textContent = store.name ? `${store.name}${store.phone ? ` (${store.phone})` : ""}` : "YaroChat Support"; };
-    const updateRetentionNote = () => { document.getElementById("retention-note").textContent = `Type Hi to start. Auto-delete in ${store.days} days; save backup or ask admin to keep permanently.`; };
-    updateHdr(); updateRetentionNote();
-    document.getElementById("back-btn").onclick = () => history.length > 1 ? history.back() : (location.href = "https://www.yeskpn.in");
+
+    let adminOnline = false, autoReplyEnabled = true;
+    const applyLang = () => {
+      const t = I18N[store.lang] || I18N["en-IN"];
+      document.getElementById("hdr-title").textContent = store.name ? `${store.name}${store.phone ? ` (${store.phone})` : ""}` : t.title;
+      document.getElementById("status-text").textContent = `yeskpn.in • ${adminOnline ? t.online : t.offline}`;
+      document.getElementById("welcome-title").textContent = t.welcome;
+      document.getElementById("welcome-sub").textContent = t.sub;
+      msgInp.placeholder = t.ph;
+      document.getElementById("m-profile").textContent = t.profile;
+      document.getElementById("m-autofill").textContent = t.autofill;
+      document.getElementById("m-search").textContent = t.search;
+      document.getElementById("m-qr").textContent = t.qr;
+      document.getElementById("m-ret-lbl").textContent = t.ret;
+      document.getElementById("m-backup").textContent = t.backup;
+      document.getElementById("m-keep").textContent = t.keep;
+      document.getElementById("m-clear").textContent = t.clear;
+      document.getElementById("m-site").textContent = t.site;
+      document.getElementById("l-doc").textContent = t.doc;
+      document.getElementById("l-photo").textContent = t.photo;
+      document.getElementById("l-cam").textContent = t.cam;
+      document.getElementById("l-loc").textContent = t.loc;
+      document.getElementById("l-scan").textContent = t.scan;
+      document.getElementById("l-qr").textContent = t.qr;
+      document.querySelectorAll("#v-menu [data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === store.lang));
+    };
+
+    const applyTheme = (t) => { store.theme = t || "light"; document.body.classList.remove("theme-dim","theme-dark"); if (t==="dim") document.body.classList.add("theme-dim"); if (t==="dark") document.body.classList.add("theme-dark"); saveStore(); };
+    applyTheme(store.theme);
+
+    const retSelect = document.getElementById("ret-select");
+    retSelect.value = String(store.days || 7);
+    retSelect.onchange = () => { store.days = Number(retSelect.value) || 7; saveStore(); attachRoom(); setBanner(`${store.days} days`); };
+
+    const msgInp = document.getElementById("msg-input"), actionBtn = document.getElementById("action-btn"), actionSvg = document.getElementById("action-svg");
+    const MIC_PATH = "M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z";
+    const SEND_PATH = "M2.01 21L23 12 2.01 3 2 10l15 2-15 2z";
+    let pendingImg = null, pendingFile = null, pendingAudio = null, msgsRef = null, lastSent = 0;
+    const hasContent = () => msgInp.value.trim().length > 0 || pendingImg || pendingFile || pendingAudio;
+    const updateActionBtn = () => { actionSvg.innerHTML = `<path d="${hasContent() ? SEND_PATH : MIC_PATH}"/>`; };
+    msgInp.addEventListener("input", updateActionBtn);
+    applyLang();
+
+    document.getElementById("back-btn").onclick = () => { if (window.history.length > 1) window.history.back(); };
 
     const phoneInp = document.getElementById("v-phone");
     phoneInp.addEventListener("input", () => { phoneInp.value = normPhone(phoneInp.value); });
 
-    let autoReplyEnabled = true;
     db.ref("chatsConfig/presence").on("value", (s) => {
-      const live = s.val()?.status === "live";
-      document.getElementById("status-dot").classList.toggle("live", live);
-      document.getElementById("status-text").textContent = live ? "yeskpn.in • Online" : "yeskpn.in • Offline";
+      adminOnline = s.val()?.status === "live";
+      document.getElementById("status-dot").classList.toggle("live", adminOnline);
+      applyLang();
     });
     db.ref("chatsConfig/autoReplyEnabled").on("value", (s) => { if (s.val() !== null) autoReplyEnabled = Boolean(s.val()); });
 
     const vMenu = document.getElementById("v-menu"), setupBox = document.getElementById("setup-box"), searchBar = document.getElementById("search-bar");
     document.getElementById("v-menu-btn").onclick = (e) => { e.stopPropagation(); vMenu.classList.toggle("open"); };
+    vMenu.querySelectorAll("[data-lang]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); store.lang = b.dataset.lang; saveStore(); applyLang(); }; });
+    vMenu.querySelectorAll("[data-theme]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); applyTheme(b.dataset.theme); }; });
+
     const afModal = document.getElementById("autofill-modal");
     const renderAutofill = () => {
       const box = document.getElementById("autofill-list"); box.innerHTML = "";
@@ -263,77 +318,52 @@
     document.getElementById("add-autofill-btn").onclick = () => { const v = document.getElementById("new-autofill").value.trim(); if (!v) return; store.templates.push(v); saveStore(); document.getElementById("new-autofill").value = ""; renderAutofill(); };
     document.getElementById("close-autofill").onclick = () => afModal.classList.remove("open");
 
-    vMenu.querySelectorAll("[data-act]").forEach((b) => {
-      b.onclick = () => {
-        vMenu.classList.remove("open");
-        const a = b.dataset.act;
-        if (a === "profile") { document.getElementById("v-name").value = store.name; phoneInp.value = store.phone; setupBox.classList.toggle("open"); }
-        else if (a === "autofill") { renderAutofill(); afModal.classList.add("open"); }
-        else if (a === "search") { searchBar.classList.toggle("open"); document.getElementById("search-input").focus(); }
-        else if (a === "qr") openPayQr();
-        else if (a === "lang-en") { store.lang = "en-IN"; saveStore(); setBanner("Language: English"); }
-        else if (a === "lang-hi") { store.lang = "hi-IN"; saveStore(); setBanner("Language: Hindi"); }
-        else if (a === "lang-mr") { store.lang = "mr-IN"; saveStore(); setBanner("Language: Marathi"); }
-        else if (a === "theme-light") applyTheme("light");
-        else if (a === "theme-dim") applyTheme("dim");
-        else if (a === "theme-dark") applyTheme("dark");
-        else if (a === "retention") { store.days = store.days === 7 ? 15 : (store.days === 15 ? 30 : 7); saveStore(); updateRetentionNote(); setBanner(`Auto-delete: ${store.days} days`); }
-        else if (a === "backup") {
-          const rows = [...document.querySelectorAll("#msg-stream .msg")].map((el) => el.innerText);
-          const blob = new Blob([JSON.stringify({ room: getRoomId(), name: store.name, phone: store.phone, messages: rows }, null, 2)], { type: "application/json" });
-          const u = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = u; link.download = `${getRoomId()}-backup.json`; link.click(); URL.revokeObjectURL(u);
-          setBanner("Backup saved");
-        }
-        else if (a === "keep-req") sendMsg({ text: "Request: Keep chat permanently." });
-        else if (a === "clear-all") {
-          db.ref(`${DB_ROOT}/${getRoomId()}/messages`).remove().catch(() => {});
-          document.getElementById("msg-stream").innerHTML = "";
-          setBanner("All chat cleared");
-        }
-      };
-    });
+    document.getElementById("m-profile").onclick = () => { vMenu.classList.remove("open"); document.getElementById("v-name").value = store.name; phoneInp.value = store.phone; setupBox.classList.toggle("open"); };
+    document.getElementById("m-autofill").onclick = () => { vMenu.classList.remove("open"); renderAutofill(); afModal.classList.add("open"); };
+    document.getElementById("m-search").onclick = () => { vMenu.classList.remove("open"); searchBar.classList.toggle("open"); document.getElementById("search-input").focus(); };
+    document.getElementById("m-qr").onclick = () => { vMenu.classList.remove("open"); openPayQr(); };
+    document.getElementById("m-site").onclick = () => { vMenu.classList.remove("open"); window.open("https://www.yeskpn.in", "_blank", "noopener"); };
+    document.getElementById("m-backup").onclick = () => {
+      vMenu.classList.remove("open");
+      const rows = [...document.querySelectorAll("#msg-stream .msg")].map((el) => el.innerText);
+      const blob = new Blob([JSON.stringify({ room: getRoomId(), name: store.name, phone: store.phone, messages: rows }, null, 2)], { type: "application/json" });
+      const u = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = u; link.download = `${getRoomId()}-backup.json`; link.click(); URL.revokeObjectURL(u);
+    };
+    document.getElementById("m-keep").onclick = () => { vMenu.classList.remove("open"); sendMsg({ text: "Request: Keep chat permanently." }); };
+    document.getElementById("m-clear").onclick = async () => {
+      vMenu.classList.remove("open");
+      try { await db.ref(`${DB_ROOT}/${getRoomId()}/messages`).remove(); document.getElementById("msg-stream").innerHTML = ""; setBanner("Cleared"); }
+      catch (e) { setBanner("Clear error: " + e.message, "err"); }
+    };
 
     document.getElementById("save-profile").onclick = async () => {
       const p = normPhone(phoneInp.value);
-      if (p && p.length !== 10) return setBanner("Enter exact 10-digit phone number.", "warn");
-      store.name = document.getElementById("v-name").value.trim();
-      store.phone = p;
-      saveStore(); updateHdr(); setupBox.classList.remove("open"); attachRoom();
-      try {
-        await db.ref(`${DB_ROOT}/${getRoomId()}/meta`).update({ roomId: getRoomId(), visitorName: store.name, visitorPhone: store.phone, updatedAt: Date.now() });
-        setBanner("Profile saved");
-      } catch (e) { setBanner("Save failed: " + e.message, "err"); }
+      if (p && p.length !== 10) return setBanner("10-digit phone required.", "warn");
+      store.name = document.getElementById("v-name").value.trim(); store.phone = p;
+      saveStore(); applyLang(); setupBox.classList.remove("open"); attachRoom();
+      try { await db.ref(`${DB_ROOT}/${getRoomId()}/meta`).update({ roomId: getRoomId(), visitorName: store.name, visitorPhone: store.phone, updatedAt: Date.now() }); setBanner("Saved"); }
+      catch (e) { setBanner("Profile error: " + e.message, "err"); }
     };
 
-    document.getElementById("search-input").oninput = (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      document.querySelectorAll("#msg-stream .msg").forEach((el) => { el.style.display = !q || el.innerText.toLowerCase().includes(q) ? "" : "none"; });
-    };
+    document.getElementById("search-input").oninput = (e) => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#msg-stream .msg").forEach((el) => { el.style.display = !q || el.innerText.toLowerCase().includes(q) ? "" : "none"; }); };
     document.getElementById("close-search").onclick = () => { document.getElementById("search-input").value = ""; searchBar.classList.remove("open"); document.querySelectorAll("#msg-stream .msg").forEach((el) => el.style.display = ""); };
 
     const sheet = document.getElementById("attach-sheet");
     document.getElementById("pin-btn").onclick = (e) => { e.stopPropagation(); sheet.classList.toggle("open"); };
     document.addEventListener("click", (e) => {
-      if (!vMenu.contains(e.target) && e.target.id !== "v-menu-btn") vMenu.classList.remove("open");
+      if (!vMenu.contains(e.target) && !e.target.closest("#v-menu-btn")) vMenu.classList.remove("open");
       if (!sheet.contains(e.target) && !e.target.closest("#pin-btn")) sheet.classList.remove("open");
     });
 
     const imgInput = document.getElementById("img-input"), camInput = document.getElementById("cam-input"), fileInput = document.getElementById("file-input");
     const pBar = document.getElementById("preview-bar"), pThumb = document.getElementById("preview-thumb"), pAudio = document.getElementById("preview-audio"), pName = document.getElementById("preview-name");
-    let pendingImg = null, pendingFile = null, pendingAudio = null, msgsRef = null, lastSent = 0;
-
     document.getElementById("att-doc").onclick = () => { sheet.classList.remove("open"); fileInput.click(); };
     document.getElementById("att-photo").onclick = () => { sheet.classList.remove("open"); imgInput.click(); };
     document.getElementById("att-cam").onclick = () => { sheet.classList.remove("open"); camInput.click(); };
     document.getElementById("cam-btn").onclick = () => camInput.click();
     document.getElementById("att-loc").onclick = () => {
       sheet.classList.remove("open");
-      if (!navigator.geolocation) return setBanner("Location not supported.", "warn");
-      navigator.geolocation.getCurrentPosition(
-        (p) => sendMsg({ lat: p.coords.latitude.toFixed(6), lng: p.coords.longitude.toFixed(6), text: "Location shared" }),
-        () => setBanner("Allow location permission.", "warn"),
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
+      navigator.geolocation?.getCurrentPosition((p) => sendMsg({ lat: p.coords.latitude.toFixed(6), lng: p.coords.longitude.toFixed(6), text: "Location" }), () => setBanner("GPS denied", "warn"));
     };
 
     const qrPayModal = document.getElementById("qr-pay-modal");
@@ -341,105 +371,65 @@
     const openPayQr = () => { document.getElementById("pay-qr-img").src = getQrUrl(); document.getElementById("pay-upi-text").textContent = UPI_ID; qrPayModal.classList.add("open"); };
     document.getElementById("att-qr").onclick = () => { sheet.classList.remove("open"); openPayQr(); };
     document.getElementById("close-qr-pay").onclick = () => qrPayModal.classList.remove("open");
-    document.getElementById("send-qr-btn").onclick = () => { qrPayModal.classList.remove("open"); sendMsg({ text: `Payment QR (${UPI_ID})`, imageUrl: getQrUrl() }); };
+    document.getElementById("send-qr-btn").onclick = () => { qrPayModal.classList.remove("open"); sendMsg({ text: `QR (${UPI_ID})`, imageUrl: getQrUrl() }); };
 
     const scanModal = document.getElementById("qr-scan-modal"), video = document.getElementById("qr-video"), scanStatus = document.getElementById("scan-status");
     let scanStream = null, scanTimer = null;
     const stopScan = () => { clearInterval(scanTimer); scanStream?.getTracks().forEach((t) => t.stop()); scanStream = null; scanModal.classList.remove("open"); };
     document.getElementById("close-qr-scan").onclick = stopScan;
     document.getElementById("att-scan").onclick = async () => {
-      sheet.classList.remove("open");
-      if (location.protocol === "file:") return setBanner("Open https:// link for QR scan.", "warn");
-      scanModal.classList.add("open");
+      sheet.classList.remove("open"); scanModal.classList.add("open");
       try {
         scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
         video.srcObject = scanStream; await video.play();
         if ("BarcodeDetector" in window) {
           const det = new BarcodeDetector({ formats: ["qr_code"] });
-          scanTimer = setInterval(async () => {
-            try { const codes = await det.detect(video); if (codes[0]?.rawValue) { msgInp.value = codes[0].rawValue; updateActionBtn(); stopScan(); setBanner("QR scanned"); } } catch {}
-          }, 450);
-        } else scanStatus.textContent = "Use Camera to send QR photo.";
-      } catch { scanStatus.textContent = "Camera permission denied."; }
+          scanTimer = setInterval(async () => { try { const codes = await det.detect(video); if (codes[0]?.rawValue) { msgInp.value = codes[0].rawValue; updateActionBtn(); stopScan(); } } catch {} }, 450);
+        } else scanStatus.textContent = "Use Camera";
+      } catch { scanStatus.textContent = "Camera denied"; }
     };
 
-    const resetMedia = () => {
-      pendingImg = pendingFile = pendingAudio = null;
-      imgInput.value = camInput.value = fileInput.value = "";
-      pThumb.style.display = pAudio.style.display = pBar.style.display = "none";
-      pAudio.src = "";
-      updateActionBtn();
-    };
+    const resetMedia = () => { pendingImg = pendingFile = pendingAudio = null; imgInput.value = camInput.value = fileInput.value = ""; pThumb.style.display = pAudio.style.display = pBar.style.display = "none"; pAudio.src = ""; updateActionBtn(); };
     document.getElementById("clear-media").onclick = resetMedia;
 
     const handleImage = (f) => {
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = (ev) => {
-        const im = new Image();
-        im.onload = () => {
-          const s = im.width > 800 ? 800 / im.width : 1, c = document.createElement("canvas");
-          c.width = im.width * s; c.height = im.height * s; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-          pendingImg = c.toDataURL("image/jpeg", 0.72); pendingFile = pendingAudio = null;
-          pThumb.src = pendingImg; pThumb.style.display = "block"; pAudio.style.display = "none"; pName.textContent = f.name; pBar.style.display = "flex"; updateActionBtn();
-        };
-        im.src = ev.target.result;
-      };
+      if (!f) return; const r = new FileReader();
+      r.onload = (ev) => { const im = new Image(); im.onload = () => { const s = im.width > 800 ? 800 / im.width : 1, c = document.createElement("canvas"); c.width = im.width * s; c.height = im.height * s; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); pendingImg = c.toDataURL("image/jpeg", 0.72); pendingFile = pendingAudio = null; pThumb.src = pendingImg; pThumb.style.display = "block"; pAudio.style.display = "none"; pName.textContent = f.name; pBar.style.display = "flex"; updateActionBtn(); }; im.src = ev.target.result; };
       r.readAsDataURL(f);
     };
     imgInput.onchange = (e) => handleImage(e.target.files?.[0]);
     camInput.onchange = (e) => handleImage(e.target.files?.[0]);
     fileInput.onchange = (e) => {
       const f = e.target.files?.[0]; if (!f) return;
-      if (f.size > 900 * 1024) { fileInput.value = ""; return setBanner("Keep file under 900 KB.", "warn"); }
-      const r = new FileReader();
-      r.onload = () => { pendingFile = { name: f.name, data: r.result }; pendingImg = pendingAudio = null; pThumb.style.display = pAudio.style.display = "none"; pName.textContent = f.name; pBar.style.display = "flex"; updateActionBtn(); };
-      r.readAsDataURL(f);
+      if (f.size > 900 * 1024) { fileInput.value = ""; return setBanner("Max 900 KB", "warn"); }
+      const r = new FileReader(); r.onload = () => { pendingFile = { name: f.name, data: r.result }; pendingImg = pendingAudio = null; pThumb.style.display = pAudio.style.display = "none"; pName.textContent = f.name; pBar.style.display = "flex"; updateActionBtn(); }; r.readAsDataURL(f);
     };
 
-    // Audio Recording (माइक दबाने पर आवाज़ रिकॉर्ड होगी + टाइमर + डिलीट)
     let mediaRec = null, audioChunks = [], recSec = 0, recInt = null, recAction = "attach";
     const recBar = document.getElementById("rec-bar"), recTimer = document.getElementById("rec-timer");
     const fmtSec = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     async function startRecording() {
-      if (!navigator.mediaDevices?.getUserMedia) return setBanner("Audio recording not supported.", "warn");
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = []; recSec = 0; recAction = "attach";
-        mediaRec = new MediaRecorder(stream);
+        audioChunks = []; recSec = 0; recAction = "attach"; mediaRec = new MediaRecorder(stream);
         mediaRec.ondataavailable = (e) => { if (e.data.size) audioChunks.push(e.data); };
         mediaRec.onstop = () => {
-          stream.getTracks().forEach((t) => t.stop());
-          clearInterval(recInt); recBar.style.display = "none"; actionBtn.classList.remove("listening");
+          stream.getTracks().forEach((t) => t.stop()); clearInterval(recInt); recBar.style.display = "none"; actionBtn.classList.remove("listening");
           if (recAction !== "attach" || !audioChunks.length) return;
           const blob = new Blob(audioChunks, { type: "audio/webm" });
-          const reader = new FileReader();
-          reader.onload = () => {
-            pendingAudio = reader.result; pendingImg = pendingFile = null;
-            pThumb.style.display = "none"; pAudio.src = pendingAudio; pAudio.style.display = "block";
-            pName.textContent = `Voice (${fmtSec(recSec)})`; pBar.style.display = "flex"; updateActionBtn();
-          };
-          reader.readAsDataURL(blob);
+          const r = new FileReader(); r.onload = () => { pendingAudio = r.result; pendingImg = pendingFile = null; pThumb.style.display = "none"; pAudio.src = pendingAudio; pAudio.style.display = "block"; pName.textContent = `Voice (${fmtSec(recSec)})`; pBar.style.display = "flex"; updateActionBtn(); }; r.readAsDataURL(blob);
         };
-        mediaRec.start();
-        recBar.style.display = "flex"; recTimer.textContent = "00:00"; actionBtn.classList.add("listening");
+        mediaRec.start(); recBar.style.display = "flex"; recTimer.textContent = "00:00"; actionBtn.classList.add("listening");
         recInt = setInterval(() => { recSec++; recTimer.textContent = fmtSec(recSec); }, 1000);
-      } catch { setBanner("Microphone permission denied.", "err"); }
+      } catch { setBanner("Mic denied", "err"); }
     }
     document.getElementById("stop-rec-btn").onclick = () => { recAction = "attach"; mediaRec?.stop(); };
-    document.getElementById("cancel-rec-btn").onclick = () => { recAction = "cancel"; mediaRec?.stop(); resetMedia(); setBanner("Audio deleted"); };
-
-    const msgInp = document.getElementById("msg-input"), actionBtn = document.getElementById("action-btn"), actionSvg = document.getElementById("action-svg");
-    const MIC_PATH = "M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z";
-    const SEND_PATH = "M2.01 21L23 12 2.01 3 2 10l15 2-15 2z";
-    const hasContent = () => msgInp.value.trim().length > 0 || pendingImg || pendingFile || pendingAudio;
-    const updateActionBtn = () => { actionSvg.innerHTML = `<path d="${hasContent() ? SEND_PATH : MIC_PATH}"/>`; };
-    msgInp.addEventListener("input", updateActionBtn);
+    document.getElementById("cancel-rec-btn").onclick = () => { recAction = "cancel"; mediaRec?.stop(); resetMedia(); };
 
     function attachRoom() {
       if (msgsRef) msgsRef.off();
       const stream = document.getElementById("msg-stream"); stream.innerHTML = "";
-      const cutoff = Date.now() - (store.days * 86400000);
+      const cutoff = Date.now() - ((store.days || 7) * 86400000);
       const id = getRoomId();
       msgsRef = db.ref(`${DB_ROOT}/${id}/messages`).limitToLast(100);
       msgsRef.on("child_added", (s) => {
@@ -450,16 +440,10 @@
         if (m.imageUrl) d.innerHTML += `<img class="media-img" src="${m.imageUrl}" />`;
         if (m.audioData) d.innerHTML += `<audio controls src="${m.audioData}" style="max-width:220px;margin-top:5px;"></audio>`;
         if (m.fileData && m.fileName) d.innerHTML += `<a class="file-link" href="${m.fileData}" download="${m.fileName}">${m.fileName}</a>`;
-        if (m.lat) d.innerHTML += `<a class="file-link" target="_blank" href="https://maps.google.com/?q=${m.lat},${m.lng}">Maps Location</a>`;
+        if (m.lat) d.innerHTML += `<a class="file-link" target="_blank" href="https://maps.google.com/?q=${m.lat},${m.lng}">Maps</a>`;
         d.innerHTML += `<div class="meta-row"><span>${m.senderRole === "admin" ? "yeskpn.in" : (store.name || "Visitor")}</span></div>`;
         let pressTimer = null;
-        const askDel = () => {
-          d.classList.add("selected");
-          if (confirm("Delete this message?")) {
-            db.ref(`${DB_ROOT}/${id}/messages/${key}`).remove().catch(() => {});
-            d.remove();
-          } else d.classList.remove("selected");
-        };
+        const askDel = () => { d.classList.add("selected"); if (confirm("Delete?")) { db.ref(`${DB_ROOT}/${id}/messages/${key}`).remove().catch(() => {}); d.remove(); } else d.classList.remove("selected"); };
         d.addEventListener("touchstart", () => { pressTimer = setTimeout(askDel, 550); });
         d.addEventListener("touchend", () => clearTimeout(pressTimer));
         d.addEventListener("contextmenu", (e) => { e.preventDefault(); askDel(); });
@@ -468,32 +452,33 @@
     }
 
     async function sendMsg(extra = {}) {
-      const now = Date.now(); if (now - lastSent < 600) return;
+      const now = Date.now(); if (now - lastSent < 500) return;
       const text = (extra.text ?? msgInp.value).trim();
       const img = extra.imageUrl || pendingImg || "";
       const audio = pendingAudio || "";
       if (!text && !img && !pendingFile && !audio && !extra.lat) return;
       lastSent = now;
       const id = getRoomId();
+      const payload = {
+        type: audio ? "audio" : (img ? "image" : (pendingFile ? "file" : (extra.lat ? "location" : "text"))),
+        text, imageUrl: img, audioData: audio,
+        fileName: pendingFile ? pendingFile.name : "", fileData: pendingFile ? pendingFile.data : "",
+        lat: extra.lat || "", lng: extra.lng || "",
+        visitorName: store.name || "", visitorPhone: normPhone(store.phone),
+        senderRole: "visitor", createdAt: now
+      };
       try {
-        await db.ref(`${DB_ROOT}/${id}/messages`).push({
-          type: audio ? "audio" : (img ? "image" : (pendingFile ? "file" : (extra.lat ? "location" : "text"))),
-          text, imageUrl: img, audioData: audio,
-          fileName: pendingFile ? pendingFile.name : "", fileData: pendingFile ? pendingFile.data : "",
-          lat: extra.lat || "", lng: extra.lng || "",
-          visitorName: store.name || "", visitorPhone: normPhone(store.phone),
-          senderRole: "visitor", createdAt: now
-        });
-        await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId: id, visitorName: store.name || "", visitorPhone: normPhone(store.phone), lastMessage: text || (audio ? "Audio" : "Media"), updatedAt: now });
+        await db.ref(`${DB_ROOT}/${id}/messages`).push(payload);
+        db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId: id, visitorName: store.name || "", visitorPhone: normPhone(store.phone), lastMessage: text || (audio ? "Audio" : "Media"), updatedAt: now }).catch(() => {});
         const lower = text.toLowerCase();
-        const greet = (lower === "hi" || lower === "hello" || lower === "हाय") ? "Welcome to YaroChat! How can we help you?" : "";
-        const reply = extra.autoReply || (autoReplyEnabled ? greet : "");
+        const t = I18N[store.lang] || I18N["en-IN"];
+        const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : "");
         if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.innerHTML = `<div>${reply}</div>`; document.getElementById("msg-stream").appendChild(b); }
         if (!extra.text) msgInp.value = "";
         resetMedia();
         setBanner("Sent", "ok");
       } catch (e) {
-        setBanner("Send failed: " + e.message, "err");
+        setBanner("Error: " + e.message, "err");
       }
     }
 
