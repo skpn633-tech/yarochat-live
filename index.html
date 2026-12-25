@@ -8,51 +8,72 @@
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#156B3B" />
   <style>
-    :root { --bg:#EFEAE2; --card:#FFF; --text:#16201A; --muted:#475569; --border:#DCE7DF; --mine:#D9FDD3; --hdr:linear-gradient(90deg,#156B3B,#1D8348); --sheet:#FFFFFF; }
-    body.theme-dim { --bg:#1B242B; --card:#24303A; --text:#E6EDF3; --muted:#9FB0C0; --border:#334350; --mine:#1F4E3A; --hdr:linear-gradient(90deg,#104C2B,#17663B); --sheet:#24303A; }
-    body.theme-dark { --bg:#0B141A; --card:#1F2C34; --text:#E9EDEF; --muted:#8696A0; --border:#2A3942; --mine:#005C4B; --hdr:linear-gradient(90deg,#0B3D22,#125431); --sheet:#1F2C34; }
+    :root {
+      --bg:#EFEAE2; --card:#FFF; --text:#16201A; --muted:#475569;
+      --border:#DCE7DF; --mine:#D9FDD3; --hdr:linear-gradient(90deg,#156B3B,#1D8348);
+      --sheet:#FFFFFF; --accent:#156B3B; --danger:#DC2626;
+    }
+    body.theme-dim {
+      --bg:#1B242B; --card:#24303A; --text:#E6EDF3; --muted:#9FB0C0;
+      --border:#334350; --mine:#1F4E3A; --hdr:linear-gradient(90deg,#104C2B,#17663B);
+      --sheet:#24303A;
+    }
+    body.theme-dark {
+      --bg:#0B141A; --card:#1F2C34; --text:#E9EDEF; --muted:#8696A0;
+      --border:#2A3942; --mine:#005C4B; --hdr:linear-gradient(90deg,#0B3D22,#125431);
+      --sheet:#1F2C34;
+    }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     html, body { margin: 0; width: 100%; height: 100%; background: var(--bg); color: var(--text); }
-    .wrap { max-width: 560px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; background: var(--bg); position: relative; overflow: hidden; }
-    header { background: var(--hdr); color: #FFF; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; z-index: 20; }
+    .wrap { max-width: 560px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; background: var(--bg); position: relative; overflow: hidden; box-shadow: 0 12px 36px rgba(0,0,0,0.18); }
+
+    header { background: var(--hdr); color: #FFF; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; z-index: 25; }
     .hdr-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .back-btn, .menu-btn { border: none; background: rgba(255,255,255,0.16); color: #FFF; border-radius: 50%; width: 34px; height: 34px; font-size: 18px; cursor: pointer; flex-shrink: 0; display: grid; place-items: center; }
+    .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .back-btn, .menu-btn, .hdr-icon-btn { border: none; background: rgba(255,255,255,0.16); color: #FFF; border-radius: 50%; width: 34px; height: 34px; font-size: 16px; cursor: pointer; flex-shrink: 0; display: grid; place-items: center; }
     header img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #FFF; flex-shrink: 0; }
     header small { display: flex; align-items: center; gap: 5px; color: #DFF7C2; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #EF4444; display: inline-block; }
     .dot.live { background: #22C55E; }
-    #v-menu { display: none; position: fixed; top: 56px; right: 12px; width: 270px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.28); z-index: 90; padding: 6px 0; max-height: 78vh; overflow-y: auto; }
+
+    #v-menu { display: none; position: fixed; top: 56px; right: 12px; width: 280px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 12px 34px rgba(0,0,0,0.32); z-index: 95; padding: 6px 0; max-height: 80vh; overflow-y: auto; }
     #v-menu.open { display: block; }
     #v-menu button { width: 100%; border: none; background: transparent; color: inherit; padding: 9px 14px; text-align: left; font-size: 13px; cursor: pointer; }
     #v-menu button:hover, #v-menu button.active { background: rgba(21,107,59,0.16); font-weight: 600; }
     .menu-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; font-size: 13px; gap: 8px; }
     .menu-sep { height: 1px; background: var(--border); margin: 4px 0; }
+
     #setup-box { padding: 10px 12px; background: var(--card); border-bottom: 1px solid var(--border); display: none; flex-direction: column; gap: 8px; }
     #setup-box.open { display: flex; }
     .grid3 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
     input, select { border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; font-size: 13px; background: var(--card); color: var(--text); min-width: 0; }
-    .btn-g { border: none; border-radius: 9px; background: #156B3B; color: #FFF; padding: 8px 12px; font-weight: 600; cursor: pointer; }
+    .btn-g { border: none; border-radius: 9px; background: var(--accent); color: #FFF; padding: 8px 12px; font-weight: 600; cursor: pointer; }
+
     #search-bar { display: none; padding: 6px 12px; background: var(--card); border-bottom: 1px solid var(--border); gap: 6px; }
     #search-bar.open { display: flex; }
-    #banner { display: none; padding: 5px 12px; font-size: 12px; font-weight: 600; text-align: center; }
+
+    #banner { display: none; padding: 6px 12px; font-size: 12px; font-weight: 600; text-align: center; }
     #banner.ok { display: block; background: #DCFCE7; color: #14532D; }
     #banner.warn { display: block; background: #FEF3C7; color: #92400E; }
     #banner.err { display: block; background: #FEE2E2; color: #991B1B; }
+
     #messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
-    .welcome-card { position: relative; background: var(--card); border-radius: 14px; padding: 12px 36px 12px 14px; border-left: 4px solid #156B3B; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .welcome-card { position: relative; background: var(--card); border-radius: 14px; padding: 12px 36px 12px 14px; border-left: 4px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
     .close-welcome { position: absolute; top: 8px; right: 8px; border: none; background: transparent; color: var(--muted); font-size: 16px; cursor: pointer; }
     .opt-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .opt-btn { border: 1px solid #93C5FD; background: rgba(59,130,246,0.12); color: inherit; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
     #faq-box { display: none; margin-top: 8px; }
     #faq-box.open { display: block; }
     .faq-row { width: 100%; text-align: left; border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: 8px; padding: 7px 9px; font-size: 12px; margin-top: 5px; cursor: pointer; }
+
     .msg { max-width: 82%; padding: 8px 11px; border-radius: 12px; font-size: 14px; word-break: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.08); user-select: none; }
     .msg.visitor { align-self: flex-end; background: var(--mine); border-top-right-radius: 3px; }
     .msg.admin, .msg.bot { align-self: flex-start; background: var(--card); border-top-left-radius: 3px; }
-    .msg.selected { outline: 2px solid #DC2626; }
+    .msg.selected { outline: 2px solid var(--danger); }
     .msg img.media-img { width: 220px; max-width: 100%; border-radius: 8px; margin-top: 5px; display: block; }
     .file-link { display: inline-block; margin-top: 5px; padding: 6px 10px; border-radius: 8px; background: rgba(21,107,59,0.12); color: inherit; text-decoration: none; font-size: 12px; font-weight: 600; }
     .meta-row { display: flex; justify-content: flex-end; gap: 5px; opacity: 0.7; font-size: 10px; margin-top: 3px; }
+
     #attach-sheet { display: none; position: absolute; left: 10px; right: 10px; bottom: 68px; background: var(--sheet); border: 1px solid var(--border); border-radius: 18px; padding: 16px 12px 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.28); z-index: 60; }
     #attach-sheet.open { display: block; }
     .attach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; text-align: center; }
@@ -64,19 +85,22 @@
     .ic-loc { background: linear-gradient(135deg, #10B981, #059669); }
     .ic-scan { background: linear-gradient(135deg, #F59E0B, #D97706); }
     .ic-qr { background: linear-gradient(135deg, #0D9488, #0F766E); }
+
     #preview-bar { display: none; align-items: center; gap: 8px; padding: 6px 12px; background: var(--card); border-top: 1px solid var(--border); font-size: 12px; }
     #rec-bar { display: none; align-items: center; gap: 8px; padding: 7px 12px; background: #FEE2E2; color: #991B1B; font-size: 13px; font-weight: 600; }
+
     .input-bar { display: flex; align-items: center; gap: 6px; padding: 8px 8px 10px; background: transparent; flex-shrink: 0; }
     .pill-box { flex: 1; display: flex; align-items: center; gap: 2px; background: var(--card); border-radius: 26px; padding: 4px 6px 4px 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); min-width: 0; }
     .pill-box input[type="text"] { flex: 1; border: none; outline: none; background: transparent; padding: 8px 4px; font-size: 15px; color: var(--text); }
     .pill-icon { border: none; background: transparent; color: var(--muted); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; }
-    .pill-icon.listening { color: #DC2626; background: rgba(220,38,38,0.12); }
+    .pill-icon.listening { color: var(--danger); background: rgba(220,38,38,0.12); }
     .pill-icon svg, .action-circle svg { width: 20px; height: 20px; fill: currentColor; }
-    .action-circle { border: none; background: #156B3B; color: #FFF; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 3px 8px rgba(0,0,0,0.22); }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+    .action-circle { border: none; background: var(--accent); color: #FFF; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 3px 8px rgba(0,0,0,0.22); }
+
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 110; align-items: center; justify-content: center; padding: 16px; }
     .modal.open { display: flex; }
-    .modal-card { background: var(--card); color: var(--text); border-radius: 18px; padding: 18px; width: 100%; max-width: 360px; text-align: center; box-shadow: 0 14px 34px rgba(0,0,0,0.35); max-height: 85vh; overflow-y: auto; }
-    #qr-video { width: 100%; border-radius: 12px; background: #000; max-height: 260px; object-fit: cover; }
+    .modal-card { background: var(--card); color: var(--text); border-radius: 18px; padding: 18px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 14px 34px rgba(0,0,0,0.35); max-height: 85vh; overflow-y: auto; }
+    #qr-video, #call-video { width: 100%; border-radius: 12px; background: #000; max-height: 260px; object-fit: cover; }
     .autofill-item { width: 100%; text-align: left; border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: 10px; padding: 9px 11px; margin-top: 6px; cursor: pointer; font-size: 13px; }
   </style>
 </head>
@@ -91,14 +115,21 @@
           <small><span id="status-dot" class="dot"></span><span id="status-text">yeskpn.in &bull; Offline</span></small>
         </div>
       </div>
-      <button id="v-menu-btn" class="menu-btn" type="button" title="Menu">&#8942;</button>
+      <div class="hdr-actions">
+        <button id="hdr-video-btn" class="hdr-icon-btn" type="button" title="Video Call">🎥</button>
+        <button id="hdr-phone-btn" class="hdr-icon-btn" type="button" title="Voice Call (Upcoming)">📞</button>
+        <button id="v-menu-btn" class="menu-btn" type="button" title="Menu">&#8942;</button>
+      </div>
     </header>
 
     <div id="v-menu">
       <button id="m-profile" type="button">Profile / Contact Info</button>
+      <button id="m-group" type="button">Group Chat (Upcoming)</button>
       <button id="m-autofill" type="button">Auto-Fill Messages</button>
       <button id="m-search" type="button">Search Messages</button>
       <button id="m-qr" type="button">UPI QR / Pay</button>
+      <div class="menu-sep"></div>
+      <button id="m-settings" type="button">Settings (Group / Live / Video Call)</button>
       <div class="menu-sep"></div>
       <button data-lang="en-IN" type="button">English</button>
       <button data-lang="hi-IN" type="button">हिन्दी</button>
@@ -128,6 +159,7 @@
         <input id="v-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit phone" />
         <button id="save-profile" class="btn-g" type="button">Save</button>
       </div>
+      <div id="profile-summary" style="font-size:12px;color:var(--muted);"></div>
     </div>
 
     <div id="search-bar">
@@ -141,7 +173,7 @@
       <div id="welcome-card" class="welcome-card">
         <button id="close-welcome" class="close-welcome" type="button" title="Close">&#10005;</button>
         <strong id="welcome-title">Welcome to YaroChat</strong>
-        <p id="welcome-sub" style="margin:4px 0 6px;font-size:12.5px;color:var(--muted);">Welcome to YaroChat Support. You can send text, voice notes, photos, documents, location, or request QR payment.</p>
+        <p id="welcome-sub" style="margin:4px 0 6px;font-size:12.5px;color:var(--muted);">Welcome to YaroChat Support. Send text, voice notes, photos, files, location, or QR payment.</p>
         <div class="opt-grid" id="faq-opts"></div>
         <div id="faq-box"><input id="faq-q" type="text" placeholder="Search question..." style="width:100%;margin-top:6px;" /><div id="faq-list"></div></div>
       </div>
@@ -194,6 +226,36 @@
     </form>
   </div>
 
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal">
+    <div class="modal-card" style="text-align:left;">
+      <h3 style="margin:0 0 10px;text-align:center;">Settings</h3>
+      <label style="font-size:12px;font-weight:600;">Group / Custom Room ID</label>
+      <div style="display:flex;gap:6px;margin:4px 0 12px;">
+        <input id="group-room-inp" type="text" placeholder="group_yeskpn" style="flex:1;" />
+        <button id="join-group-btn" class="btn-g" type="button">Join</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <button id="toggle-live-btn" class="btn-g" type="button" style="flex:1;">Toggle Live Status</button>
+        <button id="start-video-btn" class="btn-g" type="button" style="flex:1;background:#0284C7;">Video Call</button>
+      </div>
+      <button id="close-settings" type="button" style="width:100%;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:9px;padding:8px;">Close</button>
+    </div>
+  </div>
+
+  <!-- Video Call Modal (Front/Back Camera + Permissions) -->
+  <div id="call-modal" class="modal">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px;">Live Video Call</h3>
+      <video id="call-video" playsinline autoplay muted></video>
+      <p id="call-status" style="margin:8px 0 10px;font-size:12px;color:var(--muted);">Permission: Pending</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <button id="switch-cam-btn" class="btn-g" type="button" style="flex:1;background:#0284C7;">Switch Camera (Front/Back)</button>
+      </div>
+      <button id="end-call-btn" type="button" style="width:100%;border:none;background:#DC2626;color:#FFF;border-radius:10px;padding:10px;font-weight:600;">End Call</button>
+    </div>
+  </div>
+
   <div id="autofill-modal" class="modal">
     <div class="modal-card">
       <h3 style="margin:0 0 8px;">Auto-Fill Messages</h3>
@@ -227,9 +289,10 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     const UPI_ID = "kpndubey43@axl";
-    const UPI_NAME = "YesKPN";
+    const UPI_NAME = "Kamlesh Dubey";
     const QR_IMAGE_URL = "";
     const DB_ROOT = "chats_yarochat_web";
+    const CALL_ROOT = "calls_yarochat_web";
     const firebaseConfig = {
       apiKey: "AIzaSyC0b8RFDm-F1yAUjBSW1fJZgWD-YAWm3zk",
       authDomain: "yarochat-a5794.firebaseapp.com",
@@ -243,13 +306,13 @@
     const db = firebase.database();
 
     const I18N = {
-      "en-IN": { title:"YaroChat Support", online:"Online", offline:"Offline", welcome:"Welcome to YaroChat", sub:"Welcome to YaroChat Support. Send text, voice notes, photos, files, location, or QR payment.", ph:"Type a message...", profile:"Profile / Contact Info", autofill:"Auto-Fill Messages", search:"Search Messages", qr:"UPI QR / Pay", ret:"Auto-Delete", backup:"Export Backup", keep:"Request Permanent Keep", clear:"Clear All Chat", site:"Open yeskpn.in", doc:"Document", photo:"Photos", cam:"Camera", loc:"Location", scan:"Scan QR", other:"Other", greet:"Welcome to YaroChat! How can we help?" },
-      "hi-IN": { title:"यारोचैट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचैट में स्वागत है", sub:"यारोचैट सपोर्ट में आपका स्वागत है। मैसेज, वॉइस नोट, फ़ोटो, फ़ाइल, लोकेशन या QR भेजें।", ph:"मैसेज लिखें...", profile:"प्रोफ़ाइल / संपर्क", autofill:"ऑटो-फ़िल मैसेज", search:"मैसेज खोजें", qr:"UPI QR / पेमेंट", ret:"ऑटो-डिलीट", backup:"बैकअप सेव करें", keep:"स्थायी सेव अनुरोध", clear:"पूरी चैट साफ़ करें", site:"yeskpn.in खोलें", doc:"डॉक्यूमेंट", photo:"फ़ोटो", cam:"कैमरा", loc:"लोकेशन", scan:"QR स्कैन", other:"अन्य", greet:"यारोचैट में स्वागत है! हम क्या मदद कर सकते हैं?" },
-      "mr-IN": { title:"यारोचॅट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचॅटमध्ये स्वागत आहे", sub:"यारोचॅट सपोर्टमध्ये आपले स्वागत आहे. मेसेज, व्हॉइस नोट, फोटो, फाइल, लोकेशन किंवा QR पाठवा.", ph:"मेसेज लिहा...", profile:"प्रोफाइल / संपर्क", autofill:"ऑटो-फिल मेसेज", search:"मेसेज शोधा", qr:"UPI QR / पेमेंट", ret:"ऑटो-डिलीट", backup:"बॅकअप जतन करा", keep:"कायमस्वरूपी विनंती", clear:"सर्व चॅट हटवा", site:"yeskpn.in उघडा", doc:"दस्तऐवज", photo:"फोटो", cam:"कॅमेरा", loc:"लोकेशन", scan:"QR स्कॅन", other:"इतर", greet:"यारोचॅटमध्ये स्वागत आहे! आम्ही कशी मदत करू?" }
+      "en-IN": { title:"YaroChat Support", online:"Online", offline:"Offline", welcome:"Welcome to YaroChat", sub:"Send text, voice notes, photos, files, location, or QR payment.", ph:"Type a message...", profile:"Profile / Contact Info", group:"Group Chat (Upcoming)", autofill:"Auto-Fill Messages", search:"Search Messages", qr:"UPI QR / Pay", settings:"Settings (Group / Live / Video Call)", ret:"Auto-Delete", backup:"Export Backup", keep:"Request Permanent Keep", clear:"Clear All Chat", site:"Open yeskpn.in", doc:"Document", photo:"Photos", cam:"Camera", loc:"Location", scan:"Scan QR", other:"Other", greet:"Welcome to YaroChat! How can we help?" },
+      "hi-IN": { title:"यारोचैट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचैट में स्वागत है", sub:"मैसेज, वॉइस नोट, फ़ोटो, फ़ाइल, लोकेशन या QR भेजें।", ph:"मैसेज लिखें...", profile:"प्रोफ़ाइल / संपर्क", group:"ग्रुप चैट (आगामी)", autofill:"ऑटो-फ़िल मैसेज", search:"मैसेज खोजें", qr:"UPI QR / पेमेंट", settings:"सेटिंग्स (ग्रुप / लाइव / वीडियो कॉल)", ret:"ऑटो-डिलीट", backup:"बैकअप सेव करें", keep:"स्थायी सेव अनुरोध", clear:"पूरी चैट साफ़ करें", site:"yeskpn.in खोलें", doc:"डॉक्यूमेंट", photo:"फ़ोटो", cam:"कैमरा", loc:"लोकेशन", scan:"QR स्कैन", other:"अन्य", greet:"यारोचैट में स्वागत है! हम क्या मदद कर सकते हैं?" },
+      "mr-IN": { title:"यारोचॅट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचॅटमध्ये स्वागत आहे", sub:"मेसेज, व्हॉइस नोट, फोटो, फाइल, लोकेशन किंवा QR पाठवा.", ph:"मेसेज लिहा...", profile:"प्रोफाइल / संपर्क", group:"ग्रुप चॅट (आगामी)", autofill:"ऑटो-फिल मेसेज", search:"मेसेज शोधा", qr:"UPI QR / पेमेंट", settings:"सेटिंग्ज (ग्रुप / लाइव्ह / व्हिडिओ कॉल)", ret:"ऑटो-डिलीट", backup:"बॅकअप जतन करा", keep:"कायमस्वरूपी विनंती", clear:"सर्व चॅट हटवा", site:"yeskpn.in उघडा", doc:"दस्तऐवज", photo:"फोटो", cam:"कॅमेरा", loc:"लोकेशन", scan:"QR स्कॅन", other:"इतर", greet:"यारोचॅटमध्ये स्वागत आहे! आम्ही कशी मदत करू?" }
     };
 
-    const STORE_KEY = "yc_visitor_store_v10";
-    const store = JSON.parse(localStorage.getItem(STORE_KEY) || '{"name":"","phone":"","anonId":"","theme":"light","lang":"en-IN","days":7}');
+    const STORE_KEY = "yc_visitor_store_v13";
+    const store = JSON.parse(localStorage.getItem(STORE_KEY) || '{"name":"","phone":"","anonId":"","customRoom":"","theme":"light","lang":"en-IN","days":7}');
     if (!store.anonId) store.anonId = "g_" + Math.random().toString(36).slice(2, 7);
     const saveStore = () => localStorage.setItem(STORE_KEY, JSON.stringify(store));
 
@@ -263,7 +326,7 @@
     db.ref("chatsConfig/faqs").on("value", (s) => { if (Array.isArray(s.val()) && s.val().length) { faqs = s.val(); renderFaqs(); } });
 
     const normPhone = (p) => String(p || "").replace(/\D/g, "").slice(-10);
-    const getRoomId = () => normPhone(store.phone).length === 10 ? `visitor_${normPhone(store.phone)}` : `visitor_${store.anonId}`;
+    const getRoomId = () => store.customRoom ? store.customRoom : (normPhone(store.phone).length === 10 ? `visitor_${normPhone(store.phone)}` : `visitor_${store.anonId}`);
     const banner = document.getElementById("banner");
     const setBanner = (m, c = "ok") => { banner.textContent = m; banner.className = c; };
     const msgInp = document.getElementById("msg-input");
@@ -271,15 +334,18 @@
     let adminOnline = false, autoReplyEnabled = true;
     const applyLang = () => {
       const t = I18N[store.lang] || I18N["en-IN"];
-      document.getElementById("hdr-title").textContent = store.name ? `${store.name}${store.phone ? ` (${store.phone})` : ""}` : t.title;
+      document.getElementById("hdr-title").textContent = store.name || t.title;
+      document.getElementById("profile-summary").textContent = store.phone ? `Saved Phone: ${store.phone}` : "Phone not saved yet";
       document.getElementById("status-text").textContent = `yeskpn.in • ${adminOnline ? t.online : t.offline}`;
       document.getElementById("welcome-title").textContent = t.welcome;
       document.getElementById("welcome-sub").textContent = t.sub;
       msgInp.placeholder = t.ph;
       document.getElementById("m-profile").textContent = t.profile;
+      document.getElementById("m-group").textContent = t.group;
       document.getElementById("m-autofill").textContent = t.autofill;
       document.getElementById("m-search").textContent = t.search;
       document.getElementById("m-qr").textContent = t.qr;
+      document.getElementById("m-settings").textContent = t.settings;
       document.getElementById("m-ret-lbl").textContent = t.ret;
       document.getElementById("m-backup").textContent = t.backup;
       document.getElementById("m-keep").textContent = t.keep;
@@ -328,6 +394,47 @@
     vMenu.querySelectorAll("[data-lang]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); store.lang = b.dataset.lang; saveStore(); applyLang(); }; });
     vMenu.querySelectorAll("[data-theme]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); applyTheme(b.dataset.theme); }; });
 
+    const settingsModal = document.getElementById("settings-modal");
+    const openSettings = () => { vMenu.classList.remove("open"); document.getElementById("group-room-inp").value = store.customRoom || ""; settingsModal.classList.add("open"); };
+    document.getElementById("m-settings").onclick = openSettings;
+    document.getElementById("m-group").onclick = openSettings;
+    document.getElementById("close-settings").onclick = () => settingsModal.classList.remove("open");
+    document.getElementById("join-group-btn").onclick = () => {
+      const val = document.getElementById("group-room-inp").value.trim().replace(/\s+/g, "_");
+      store.customRoom = val; saveStore(); applyLang(); attachRoom(); settingsModal.classList.remove("open");
+      setBanner(val ? `Room: ${val}` : "Personal room restored");
+    };
+    document.getElementById("toggle-live-btn").onclick = async () => {
+      const next = adminOnline ? "offline" : "live";
+      try { await db.ref("chatsConfig/presence").set({ status: next, updatedAt: Date.now() }); setBanner(`Status: ${next}`); }
+      catch (e) { setBanner("Error: " + e.message, "err"); }
+    };
+
+    const callModal = document.getElementById("call-modal"), callVideo = document.getElementById("call-video"), callStatus = document.getElementById("call-status");
+    let callStream = null, facingMode = "user";
+    async function startVideoCall(mode = "user") {
+      facingMode = mode;
+      callStream?.getTracks().forEach((t) => t.stop());
+      callModal.classList.add("open");
+      callStatus.textContent = "Requesting camera & mic permission...";
+      try {
+        callStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode }, audio: true });
+        callVideo.srcObject = callStream;
+        db.ref(`${CALL_ROOT}/${getRoomId()}`).set({ status: "ringing", facingMode, updatedAt: Date.now() }).catch(() => {});
+        callStatus.textContent = `Allowed (${facingMode === "user" ? "Front Camera" : "Back Camera"})`;
+      } catch (e) {
+        callStatus.textContent = "Permission denied: " + e.message;
+      }
+    }
+    document.getElementById("hdr-video-btn").onclick = () => startVideoCall(facingMode);
+    document.getElementById("start-video-btn").onclick = () => { settingsModal.classList.remove("open"); startVideoCall(facingMode); };
+    document.getElementById("switch-cam-btn").onclick = () => startVideoCall(facingMode === "user" ? "environment" : "user");
+    document.getElementById("hdr-phone-btn").onclick = () => setBanner("Voice call will be available in the next update.", "warn");
+    document.getElementById("end-call-btn").onclick = () => {
+      callStream?.getTracks().forEach((t) => t.stop()); callStream = null; callModal.classList.remove("open");
+      db.ref(`${CALL_ROOT}/${getRoomId()}`).set({ status: "ended", updatedAt: Date.now() }).catch(() => {});
+    };
+
     const afModal = document.getElementById("autofill-modal");
     document.getElementById("m-autofill").onclick = () => {
       vMenu.classList.remove("open");
@@ -357,7 +464,7 @@
     document.getElementById("save-profile").onclick = async () => {
       const p = normPhone(phoneInp.value);
       if (p && p.length !== 10) return setBanner("10-digit phone required.", "warn");
-      store.name = document.getElementById("v-name").value.trim(); store.phone = p;
+      store.name = document.getElementById("v-name").value.trim(); store.phone = p; store.customRoom = "";
       saveStore(); applyLang(); setupBox.classList.remove("open"); attachRoom();
       try { await db.ref(`${DB_ROOT}/${getRoomId()}/meta`).update({ roomId: getRoomId(), visitorName: store.name, visitorPhone: store.phone, updatedAt: Date.now() }); setBanner("Saved"); }
       catch (e) { setBanner("Error: " + e.message, "err"); }
@@ -384,7 +491,7 @@
     document.getElementById("att-loc").onclick = () => { sheet.classList.remove("open"); navigator.geolocation?.getCurrentPosition((p) => sendMsg({ lat: p.coords.latitude.toFixed(6), lng: p.coords.longitude.toFixed(6), text: "Location" }), () => setBanner("GPS denied", "warn")); };
 
     const qrPayModal = document.getElementById("qr-pay-modal");
-    const getQrUrl = () => QR_IMAGE_URL || `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(`upi://pay?pa=${UPI_ID}&pn=${UPI_NAME}&cu=INR`)}`;
+    const getQrUrl = () => QR_IMAGE_URL || `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(`upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&cu=INR`)}`;
     const openPayQr = () => { document.getElementById("pay-qr-img").src = getQrUrl(); document.getElementById("pay-upi-text").textContent = UPI_ID; qrPayModal.classList.add("open"); };
     document.getElementById("att-qr").onclick = () => { sheet.classList.remove("open"); openPayQr(); };
     document.getElementById("close-qr-pay").onclick = () => qrPayModal.classList.remove("open");
