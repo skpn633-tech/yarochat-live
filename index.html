@@ -98,8 +98,11 @@
     .reg-secondary-btn { border:1px solid #156B3B; background:#FFF; color:#156B3B; border-radius:10px; padding:8px 12px; font-size:12.5px; font-weight:700; cursor:pointer; }
     .reg-form-view { display:none; }
     .reg-form-view.active { display:block; }
-    .reg-top-bar { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .reg-top-bar { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
     .reg-back { border:none; background:#F1F5F9; color:#0F172A; border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .reg-lang-bar { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; }
+    .reg-lang-btn { border:1.5px solid #CBD5E1; background:#F8FAFC; color:#0F172A; border-radius:10px; padding:7px 8px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .reg-lang-btn.active { border-color:#156B3B; background:#DCFCE7; color:#14532D; }
     .reg-field { margin-bottom:11px; text-align:left; }
     .reg-field label { display:block; font-size:12.5px; font-weight:700; color:#1E293B; margin-bottom:4px; }
     .req-star { color:#DC2626; }
@@ -125,53 +128,60 @@
       <div id="reg-welcome-view" class="reg-welcome-view">
         <img class="reg-logo" src="./yarochat-192.png" alt="YaroChat" />
         <div class="reg-chip">YaroChat • yeskpn.in</div>
-        <h1 class="reg-title">YaroChat में आपका स्वागत है</h1>
-        <p class="reg-sub">सपोर्ट, सवाल या जानकारी के लिए पहले अपना रजिस्ट्रेशन पूरा करें। सुरक्षा के लिए आपकी जानकारी और लोकेशन दर्ज की जाती है।</p>
-        <button id="open-reg-form-btn" class="reg-primary-btn" type="button">रजिस्ट्रेशन करें</button>
-        <div class="reg-footer-note">
-          यहाँ कोई गलत नहीं है — आपको कोई सवाल, सहायता या जानकारी पूछनी हो तो आप पूछ सकते हैं। पहले रजिस्ट्रेशन पूरा करें, फिर चैट शुरू करें।
+        <h1 class="reg-title" id="rw-title">Welcome to YaroChat</h1>
+        <p class="reg-sub" id="rw-sub">For support, questions, or information, please complete your registration first. Your details and location may be recorded for safety.</p>
+        <button id="open-reg-form-btn" class="reg-primary-btn" type="button">Register Now</button>
+        <div class="reg-footer-note" id="rw-note">
+          You are welcome to ask any question or request help here. Please register first to start chatting.
         </div>
       </div>
 
       <form id="reg-form-view" class="reg-form-view" novalidate>
         <div class="reg-top-bar">
-          <button id="back-to-welcome-btn" class="reg-back" type="button">&#8592; वापस</button>
-          <span style="font-size:12.5px;font-weight:700;color:#156B3B;">सुरक्षित रजिस्ट्रेशन</span>
+          <button id="back-to-welcome-btn" class="reg-back" type="button">&#8592; Back</button>
+          <span id="rf-badge" style="font-size:12.5px;font-weight:700;color:#156B3B;">Secure Registration</span>
+        </div>
+
+        <!-- Language Selector (appears after clicking Register Now) -->
+        <div class="reg-lang-bar" role="group" aria-label="Select Language">
+          <button type="button" class="reg-lang-btn active" data-reg-lang="en-IN">English</button>
+          <button type="button" class="reg-lang-btn" data-reg-lang="hi-IN">हिन्दी</button>
+          <button type="button" class="reg-lang-btn" data-reg-lang="mr-IN">मराठी</button>
         </div>
 
         <div class="reg-field">
-          <label for="reg-name">पूरा नाम <span class="req-star">*</span></label>
-          <input id="reg-name" class="reg-input" type="text" required placeholder="अपना सही नाम लिखें" />
+          <label for="reg-name"><span id="lbl-reg-name">Full Name</span> <span class="req-star">*</span></label>
+          <input id="reg-name" class="reg-input" type="text" required placeholder="Enter your full name" />
         </div>
 
         <div class="reg-field">
-          <label for="reg-phone">मोबाइल नंबर <span class="req-star">*</span></label>
+          <label for="reg-phone"><span id="lbl-reg-phone">Mobile Number</span> <span class="req-star">*</span></label>
           <div class="reg-phone-box">
             <span class="reg-prefix">+91</span>
-            <input id="reg-phone" type="tel" inputmode="numeric" maxlength="10" required placeholder="10 अंकों का नंबर" />
+            <input id="reg-phone" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number" />
           </div>
           <div id="reg-sms-otp-slot" class="reg-otp-slot">
-            <input id="reg-sms-otp" class="reg-input" type="text" inputmode="numeric" maxlength="6" placeholder="SMS OTP (बाद के लिए)" />
+            <input id="reg-sms-otp" class="reg-input" type="text" inputmode="numeric" maxlength="6" placeholder="SMS OTP (for later)" />
             <button id="reg-send-sms-otp" class="reg-secondary-btn" type="button">SMS OTP</button>
           </div>
         </div>
 
         <div class="reg-field">
-          <label for="reg-email">ईमेल आईडी (वैकल्पिक / बाद में OTP के लिए तैयार)</label>
+          <label for="reg-email" id="lbl-reg-email">Email ID (Optional / Ready for OTP later)</label>
           <input id="reg-email" class="reg-input" type="email" placeholder="name@example.com" />
           <div id="reg-email-otp-slot" class="reg-otp-slot">
-            <input id="reg-email-otp" class="reg-input" type="text" inputmode="numeric" maxlength="6" placeholder="Email OTP (बाद के लिए)" />
+            <input id="reg-email-otp" class="reg-input" type="text" inputmode="numeric" maxlength="6" placeholder="Email OTP (for later)" />
             <button id="reg-send-email-otp" class="reg-secondary-btn" type="button">Email OTP</button>
           </div>
         </div>
 
         <div class="reg-field">
-          <label for="reg-address">पता / शहर (वैकल्पिक)</label>
-          <input id="reg-address" class="reg-input" type="text" placeholder="शहर, मोहल्ला या पता" />
+          <label for="reg-address" id="lbl-reg-address">Address / City (Optional)</label>
+          <input id="reg-address" class="reg-input" type="text" placeholder="City, area, or address" />
         </div>
 
         <div class="reg-field">
-          <label>प्रोफ़ाइल / पहचान इमेज (वैकल्पिक)</label>
+          <label id="lbl-reg-avatar">Profile / ID Image (Optional)</label>
           <div class="reg-avatar-row">
             <img id="reg-avatar-prev" class="reg-avatar-prev" src="./yarochat-192.png" alt="Preview" />
             <input id="reg-avatar-file" type="file" accept="image/*" style="font-size:12px;max-width:100%;" />
@@ -179,24 +189,24 @@
         </div>
 
         <div class="reg-field">
-          <label>लोकेशन (अपने-आप दर्ज)</label>
+          <label id="lbl-reg-loc">Location (Auto-detected)</label>
           <div class="reg-loc-card">
-            <span id="reg-loc-text">लोकेशन जांची जा रही है...</span>
-            <button id="reg-retry-loc" class="reg-secondary-btn" type="button">दोबारा लें</button>
+            <span id="reg-loc-text">Checking location...</span>
+            <button id="reg-retry-loc" class="reg-secondary-btn" type="button">Retry</button>
           </div>
         </div>
 
         <div class="reg-checks">
-          <label><input id="reg-chk-truth" type="checkbox" required /> मैं पुष्टि करता/करती हूँ कि मेरा नाम और मोबाइल नंबर सही है।</label>
-          <label><input id="reg-chk-rules" type="checkbox" required /> मैं कोई गलत कमेंट, गाली या स्पैम जानकारी नहीं दूँगा/दूँगी।</label>
-          <label><input id="reg-chk-log" type="checkbox" required /> सुरक्षा के लिए मेरी चैट, लोकेशन और संपर्क विवरण रिकॉर्ड हो सकते हैं।</label>
+          <label><input id="reg-chk-truth" type="checkbox" required /> <span id="lbl-chk-truth">I confirm that my name and mobile number are accurate.</span></label>
+          <label><input id="reg-chk-rules" type="checkbox" required /> <span id="lbl-chk-rules">I will not send fake, abusive, or spam messages.</span></label>
+          <label><input id="reg-chk-log" type="checkbox" required /> <span id="lbl-chk-log">For safety, my chat, location, and contact details may be recorded.</span></label>
         </div>
 
         <div id="reg-err" class="reg-err"></div>
-        <button class="reg-primary-btn" type="submit">रजिस्टर करें और चैट शुरू करें</button>
+        <button id="reg-submit-btn" class="reg-primary-btn" type="submit">Register &amp; Start Chat</button>
 
-        <div class="reg-footer-note">
-          यहाँ कोई गलत नहीं है — आपको कोई सवाल, सहायता या जानकारी पूछनी हो तो आप पूछ सकते हैं। आप इसमें रजिस्टर कर सकते हैं।
+        <div class="reg-footer-note" id="rf-note">
+          You are welcome to ask any question or request help here. Please register first to start chatting.
         </div>
       </form>
     </div>
@@ -348,6 +358,67 @@
       "hi-IN": { title:"यारोचैट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचैट में स्वागत है", sub:"मैसेज, वॉइस नोट, फ़ोटो, फ़ाइल, लोकेशन या QR भेजें।", ph:"मैसेज लिखें...", profile:"प्रोफ़ाइल / संपर्क", group:"ग्रुप चैट (आगामी)", autofill:"ऑटो-फ़िल मैसेज", search:"मैसेज खोजें", qr:"UPI QR / पेमेंट", settings:"सेटिंग्स (ग्रुप / लाइव / वीडियो कॉल)", ret:"ऑटो-डिलीट", backup:"बैकअप सेव करें", keep:"स्थायी सेव अनुरोध", clear:"पूरी चैट साफ़ करें", site:"yeskpn.in खोलें", doc:"डॉक्यूमेंट", photo:"फ़ोटो", cam:"कैमरा", loc:"लोकेशन", scan:"QR स्कैन", ring:"इनकमिंग वीडियो कॉल", greet:"यारोचैट में स्वागत है! हम क्या मदद कर सकते हैं?" },
       "mr-IN": { title:"यारोचॅट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचॅटमध्ये स्वागत आहे", sub:"मेसेज, व्हॉइस नोट, फोटो, फाइल, लोकेशन किंवा QR पाठवा.", ph:"मेसेज लिहा...", profile:"प्रोफाइल / संपर्क", group:"ग्रुप चॅट (आगामी)", autofill:"ऑटो-फिल मेसेज", search:"मेसेज शोधा", qr:"UPI QR / पेमेंट", settings:"सेटिंग्ज (ग्रुप / लाइव्ह / व्हिडिओ कॉल)", ret:"ऑटो-डिलीट", backup:"बॅकअप जतन करा", keep:"कायमस्वरूपी विनंती", clear:"सर्व चॅट हटवा", site:"yeskpn.in उघडा", doc:"दस्तऐवज", photo:"फोटो", cam:"कॅमेरा", loc:"लोकेशन", scan:"QR स्कॅन", ring:"इनकमिंग व्हिडिओ कॉल", greet:"यारोचॅटमध्ये स्वागत आहे! आम्ही कशी मदत करू?" }
     };
+
+    const REG_I18N = {
+      "en-IN": {
+        back: "← Back", badge: "Secure Registration",
+        nameLbl: "Full Name", namePh: "Enter your full name",
+        phoneLbl: "Mobile Number", phonePh: "10-digit mobile number",
+        emailLbl: "Email ID (Optional / Ready for OTP later)", emailPh: "name@example.com",
+        addrLbl: "Address / City (Optional)", addrPh: "City, area, or address",
+        avatarLbl: "Profile / ID Image (Optional)",
+        locLbl: "Location (Auto-detected)", locChecking: "Checking location...", locApprox: "Approx:", locDenied: "Location permission/network unavailable", retry: "Retry",
+        chkTruth: "I confirm that my name and mobile number are accurate.",
+        chkRules: "I will not send fake, abusive, or spam messages.",
+        chkLog: "For safety, my chat, location, and contact details may be recorded.",
+        submit: "Register & Start Chat",
+        note: "You are welcome to ask any question or request help here. Please register first to start chatting.",
+        errName: "Please enter your valid full name.",
+        errPhone: "Please enter a valid 10-digit mobile number with +91.",
+        errEmail: "Please enter a valid email address.",
+        errChecks: "Please tick all safety checkboxes.",
+        done: "Registration completed."
+      },
+      "hi-IN": {
+        back: "← वापस", badge: "सुरक्षित रजिस्ट्रेशन",
+        nameLbl: "पूरा नाम", namePh: "अपना सही नाम लिखें",
+        phoneLbl: "मोबाइल नंबर", phonePh: "10 अंकों का नंबर",
+        emailLbl: "ईमेल आईडी (वैकल्पिक / बाद में OTP के लिए तैयार)", emailPh: "name@example.com",
+        addrLbl: "पता / शहर (वैकल्पिक)", addrPh: "शहर, मोहल्ला या पता",
+        avatarLbl: "प्रोफ़ाइल / पहचान इमेज (वैकल्पिक)",
+        locLbl: "लोकेशन (अपने-आप दर्ज)", locChecking: "लोकेशन जांची जा रही है...", locApprox: "अनुमानित:", locDenied: "लोकेशन अनुमति/नेटवर्क नहीं मिला", retry: "दोबारा लें",
+        chkTruth: "मैं पुष्टि करता/करती हूँ कि मेरा नाम और मोबाइल नंबर सही है।",
+        chkRules: "मैं कोई गलत कमेंट, गाली या स्पैम जानकारी नहीं दूँगा/दूँगी।",
+        chkLog: "सुरक्षा के लिए मेरी चैट, लोकेशन और संपर्क विवरण रिकॉर्ड हो सकते हैं।",
+        submit: "रजिस्टर करें और चैट शुरू करें",
+        note: "यहाँ कोई गलत नहीं है — आपको कोई सवाल, सहायता या जानकारी पूछनी हो तो आप पूछ सकते हैं। आप इसमें रजिस्टर कर सकते हैं।",
+        errName: "कृपया अपना सही नाम लिखें।",
+        errPhone: "कृपया +91 के साथ 10 अंकों का सही मोबाइल नंबर डालें।",
+        errEmail: "ईमेल डाल रहे हैं तो सही फ़ॉर्मेट में लिखें।",
+        errChecks: "कृपया सभी सुरक्षा चेकबॉक्स टिक करें।",
+        done: "रजिस्ट्रेशन पूरा हो गया।"
+      },
+      "mr-IN": {
+        back: "← मागे", badge: "सुरक्षित नोंदणी",
+        nameLbl: "पूर्ण नाव", namePh: "तुमचे खरे नाव लिहा",
+        phoneLbl: "मोबाईल नंबर", phonePh: "10 अंकी मोबाईल नंबर",
+        emailLbl: "ईमेल आयडी (ऐच्छिक / नंतर OTP साठी तयार)", emailPh: "name@example.com",
+        addrLbl: "पत्ता / शहर (ऐच्छिक)", addrPh: "शहर, परिसर किंवा पत्ता",
+        avatarLbl: "प्रोफाइल / ओळख इमेज (ऐच्छिक)",
+        locLbl: "लोकेशन (आपोआप नोंदवलेले)", locChecking: "लोकेशन तपासत आहे...", locApprox: "अंदाजे:", locDenied: "लोकेशन परवानगी/नेटवर्क नाही", retry: "पुन्हा प्रयत्न",
+        chkTruth: "माझे नाव आणि मोबाईल नंबर बरोबर असल्याची मी पुष्टी करतो/करते.",
+        chkRules: "मी कोणतीही खोटी, अपमानास्पद किंवा स्पॅम माहिती पाठवणार नाही.",
+        chkLog: "सुरक्षिततेसाठी माझी चॅट, लोकेशन आणि संपर्क माहिती नोंदवली जाऊ शकते.",
+        submit: "नोंदणी करा आणि चॅट सुरू करा",
+        note: "येथे कोणताही प्रश्न किंवा मदत तुम्ही मोकळेपणाने विचारू शकता. चॅट सुरू करण्यासाठी प्रथम नोंदणी पूर्ण करा.",
+        errName: "कृपया तुमचे योग्य पूर्ण नाव लिहा.",
+        errPhone: "कृपया +91 सह 10 अंकी योग्य मोबाईल नंबर टाका.",
+        errEmail: "ईमेल टाकत असल्यास योग्य स्वरूपात लिहा.",
+        errChecks: "कृपया सर्व सुरक्षा चेकबॉक्स निवडा.",
+        done: "नोंदणी पूर्ण झाली."
+      }
+    };
+
     function applyLang() {
       const t = I18N[store.lang] || I18N["en-IN"];
       document.documentElement.lang = store.lang;
@@ -363,7 +434,7 @@
     const applyTheme = (t) => { store.theme = t || "light"; document.body.classList.remove("theme-dim","theme-dark"); if (t==="dim") document.body.classList.add("theme-dim"); if (t==="dark") document.body.classList.add("theme-dark"); saveStore(); };
     applyTheme(store.theme); applyLang();
 
-    // Registration Gate logic (future OTP flags kept ready)
+    // Registration Gate logic (English default + language selector on form page)
     (() => {
       const YC_OTP_CONFIG = {
         REQUIRE_EMAIL_OTP: false,
@@ -378,10 +449,49 @@
       const locText = document.getElementById("reg-loc-text");
       const avatarPrev = document.getElementById("reg-avatar-prev");
       let regAvatar = store.avatar || "";
-      let regLoc = store.location || { source: "pending", label: "जांची जा रही है" };
+      let regLoc = store.location || { source: "pending", label: "Checking" };
+      let regLang = "en-IN";
 
       if (YC_OTP_CONFIG.REQUIRE_EMAIL_OTP) document.getElementById("reg-email-otp-slot").classList.add("active");
       if (YC_OTP_CONFIG.REQUIRE_SMS_OTP) document.getElementById("reg-sms-otp-slot").classList.add("active");
+
+      function applyRegLang(lang) {
+        regLang = REG_I18N[lang] ? lang : "en-IN";
+        const r = REG_I18N[regLang];
+        document.getElementById("back-to-welcome-btn").textContent = r.back;
+        document.getElementById("rf-badge").textContent = r.badge;
+        document.getElementById("lbl-reg-name").textContent = r.nameLbl;
+        document.getElementById("reg-name").placeholder = r.namePh;
+        document.getElementById("lbl-reg-phone").textContent = r.phoneLbl;
+        document.getElementById("reg-phone").placeholder = r.phonePh;
+        document.getElementById("lbl-reg-email").textContent = r.emailLbl;
+        document.getElementById("reg-email").placeholder = r.emailPh;
+        document.getElementById("lbl-reg-address").textContent = r.addrLbl;
+        document.getElementById("reg-address").placeholder = r.addrPh;
+        document.getElementById("lbl-reg-avatar").textContent = r.avatarLbl;
+        document.getElementById("lbl-reg-loc").textContent = r.locLbl;
+        document.getElementById("reg-retry-loc").textContent = r.retry;
+        document.getElementById("lbl-chk-truth").textContent = r.chkTruth;
+        document.getElementById("lbl-chk-rules").textContent = r.chkRules;
+        document.getElementById("lbl-chk-log").textContent = r.chkLog;
+        document.getElementById("reg-submit-btn").textContent = r.submit;
+        document.getElementById("rf-note").textContent = r.note;
+        if (regLoc.source === "ip") locText.textContent = `${r.locApprox} ${regLoc.label}`;
+        else if (regLoc.source === "gps") locText.textContent = `GPS: ${regLoc.label}`;
+        else if (regLoc.source === "unavailable") locText.textContent = r.locDenied;
+        else locText.textContent = r.locChecking;
+        document.querySelectorAll(".reg-lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.regLang === regLang));
+      }
+
+      document.querySelectorAll(".reg-lang-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const lang = btn.dataset.regLang;
+          store.lang = lang;
+          saveStore();
+          applyLang();
+          applyRegLang(lang);
+        };
+      });
 
       const updateSummary = () => {
         const s = document.getElementById("profile-summary");
@@ -391,18 +501,19 @@
       };
 
       async function detectLocation() {
-        locText.textContent = "लोकेशन जांची जा रही है...";
+        const r = REG_I18N[regLang] || REG_I18N["en-IN"];
+        locText.textContent = r.locChecking;
         const ipFallback = async () => {
           try {
             const res = await fetch("https://ipapi.co/json/", { cache: "no-store" });
             if (!res.ok) throw new Error("ip");
             const j = await res.json();
-            const label = [j.city, j.region, j.country_name].filter(Boolean).join(", ") || "अनुमानित क्षेत्र";
+            const label = [j.city, j.region, j.country_name].filter(Boolean).join(", ") || "Approximate area";
             regLoc = { source: "ip", label, city: j.city || "", region: j.region || "" };
-            locText.textContent = `अनुमानित: ${label}`;
+            locText.textContent = `${r.locApprox} ${label}`;
           } catch {
-            regLoc = { source: "unavailable", label: "उपलब्ध नहीं" };
-            locText.textContent = "लोकेशन अनुमति/नेटवर्क नहीं मिला";
+            regLoc = { source: "unavailable", label: "Unavailable" };
+            locText.textContent = r.locDenied;
           }
         };
         if (!navigator.geolocation) return ipFallback();
@@ -424,12 +535,14 @@
         updateSummary();
       } else {
         gate.classList.remove("hidden");
+        applyRegLang("en-IN");
         detectLocation();
       }
 
       document.getElementById("open-reg-form-btn").onclick = () => {
         welcomeView.style.display = "none";
         formView.classList.add("active");
+        applyRegLang(store.lang || "en-IN");
         detectLocation();
       };
       document.getElementById("back-to-welcome-btn").onclick = () => {
@@ -460,6 +573,7 @@
 
       formView.onsubmit = async (e) => {
         e.preventDefault();
+        const r = REG_I18N[regLang] || REG_I18N["en-IN"];
         const name = document.getElementById("reg-name").value.trim();
         const phone = normPhone(document.getElementById("reg-phone").value);
         const email = document.getElementById("reg-email").value.trim();
@@ -468,10 +582,10 @@
         const okRules = document.getElementById("reg-chk-rules").checked;
         const okLog = document.getElementById("reg-chk-log").checked;
 
-        if (name.length < 2) return (errEl.textContent = "कृपया अपना सही नाम लिखें।");
-        if (phone.length !== 10) return (errEl.textContent = "कृपया +91 के साथ 10 अंकों का सही मोबाइल नंबर डालें।");
-        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (errEl.textContent = "ईमेल डाल रहे हैं तो सही फ़ॉर्मेट में लिखें।");
-        if (!okTruth || !okRules || !okLog) return (errEl.textContent = "कृपया सभी सुरक्षा चेकबॉक्स टिक करें।");
+        if (name.length < 2) return (errEl.textContent = r.errName);
+        if (phone.length !== 10) return (errEl.textContent = r.errPhone);
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (errEl.textContent = r.errEmail);
+        if (!okTruth || !okRules || !okLog) return (errEl.textContent = r.errChecks);
 
         errEl.textContent = "";
         store.name = name;
@@ -480,6 +594,7 @@
         store.address = address;
         store.avatar = regAvatar;
         store.location = regLoc;
+        store.lang = regLang;
         store.customRoom = "";
         store.registeredAt = Date.now();
         saveStore();
@@ -497,6 +612,7 @@
           visitorAvatar: regAvatar,
           location: regLoc,
           locationLabel: regLoc?.label || "",
+          preferredLang: regLang,
           consentAccepted: true,
           sourceName: "yeskpn.in",
           sourceType: "website",
@@ -505,7 +621,7 @@
         }).catch(() => {});
 
         gate.classList.add("hidden");
-        setBanner("रजिस्ट्रेशन पूरा हो गया।", "ok");
+        setBanner(r.done, "ok");
       };
     })();
 
