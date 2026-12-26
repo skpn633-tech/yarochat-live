@@ -84,9 +84,124 @@
     .modal-card { background:var(--card); color:var(--text); border-radius:18px; padding:18px; width:100%; max-width:380px; text-align:center; max-height:85vh; overflow-y:auto; }
     #qr-video { width:100%; border-radius:12px; background:#000; max-height:260px; }
     .autofill-item { width:100%; text-align:left; border:1px solid var(--border); background:transparent; color:var(--text); border-radius:10px; padding:9px 11px; margin-top:6px; cursor:pointer; font-size:13px; }
+
+    /* WhatsApp-style Registration Gate */
+    #reg-gate { position:fixed; inset:0; z-index:300; background:linear-gradient(180deg,#0F5132 0%,#156B3B 36%,#EFEAE2 36%,#EFEAE2 100%); display:flex; align-items:center; justify-content:center; padding:16px; overflow-y:auto; }
+    #reg-gate.hidden { display:none; }
+    .reg-shell { width:100%; max-width:440px; background:#FFF; color:#16201A; border-radius:22px; padding:22px 20px; box-shadow:0 20px 50px rgba(0,0,0,0.28); border:1px solid #DCE7DF; }
+    .reg-welcome-view { text-align:center; padding:8px 2px; }
+    .reg-logo { width:78px; height:78px; border-radius:50%; object-fit:cover; border:3px solid #156B3B; margin:0 auto 12px; display:block; background:#F1F5F9; }
+    .reg-chip { display:inline-block; background:#DCFCE7; color:#14532D; font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+    .reg-title { margin:0 0 6px; font-size:22px; font-weight:800; color:#111827; }
+    .reg-sub { margin:0 0 16px; font-size:13.5px; color:#475569; line-height:1.5; }
+    .reg-primary-btn { width:100%; border:none; border-radius:12px; background:#156B3B; color:#FFF; padding:13px 16px; font-size:15px; font-weight:700; cursor:pointer; box-shadow:0 6px 16px rgba(21,107,59,0.28); }
+    .reg-secondary-btn { border:1px solid #156B3B; background:#FFF; color:#156B3B; border-radius:10px; padding:8px 12px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .reg-form-view { display:none; }
+    .reg-form-view.active { display:block; }
+    .reg-top-bar { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .reg-back { border:none; background:#F1F5F9; color:#0F172A; border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .reg-field { margin-bottom:11px; text-align:left; }
+    .reg-field label { display:block; font-size:12.5px; font-weight:700; color:#1E293B; margin-bottom:4px; }
+    .req-star { color:#DC2626; }
+    .reg-input { width:100%; border:1.5px solid #CBD5E1; border-radius:11px; padding:10px 12px; font-size:14px; background:#FFF; color:#0F172A; }
+    .reg-phone-box { display:flex; align-items:center; border:1.5px solid #CBD5E1; border-radius:11px; overflow:hidden; background:#FFF; }
+    .reg-prefix { padding:10px 12px; background:#F1F5F9; color:#0F172A; font-weight:800; font-size:14px; border-right:1px solid #CBD5E1; }
+    .reg-phone-box input { flex:1; border:none; outline:none; padding:10px 12px; font-size:14px; background:transparent; color:#0F172A; }
+    .reg-otp-slot { display:none; gap:6px; margin-top:6px; }
+    .reg-otp-slot.active { display:flex; }
+    .reg-avatar-row { display:flex; align-items:center; gap:12px; }
+    .reg-avatar-prev { width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid #156B3B; background:#F1F5F9; }
+    .reg-loc-card { background:#F8FAFC; border:1px solid #CBD5E1; border-radius:12px; padding:10px 12px; font-size:12.5px; color:#334155; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .reg-checks { display:grid; gap:7px; margin:12px 0; font-size:12.5px; color:#1E293B; text-align:left; }
+    .reg-checks label { display:flex; align-items:flex-start; gap:8px; cursor:pointer; line-height:1.35; }
+    .reg-err { color:#B91C1C; font-size:12.5px; min-height:18px; margin-bottom:6px; text-align:left; font-weight:600; }
+    .reg-footer-note { margin-top:14px; padding-top:11px; border-top:1px dashed #CBD5E1; font-size:12px; color:#475569; line-height:1.5; text-align:left; }
   </style>
 </head>
 <body>
+  <!-- WhatsApp-style Registration Gate -->
+  <div id="reg-gate" aria-modal="true" role="dialog">
+    <div class="reg-shell">
+      <div id="reg-welcome-view" class="reg-welcome-view">
+        <img class="reg-logo" src="./yarochat-192.png" alt="YaroChat" />
+        <div class="reg-chip">YaroChat • yeskpn.in</div>
+        <h1 class="reg-title">YaroChat में आपका स्वागत है</h1>
+        <p class="reg-sub">सपोर्ट, सवाल या जानकारी के लिए पहले अपना रजिस्ट्रेशन पूरा करें। सुरक्षा के लिए आपकी जानकारी और लोकेशन दर्ज की जाती है।</p>
+        <button id="open-reg-form-btn" class="reg-primary-btn" type="button">रजिस्ट्रेशन करें</button>
+        <div class="reg-footer-note">
+          यहाँ कोई गलत नहीं है — आपको कोई सवाल, सहायता या जानकारी पूछनी हो तो आप पूछ सकते हैं। पहले रजिस्ट्रेशन पूरा करें, फिर चैट शुरू करें।
+        </div>
+      </div>
+
+      <form id="reg-form-view" class="reg-form-view" novalidate>
+        <div class="reg-top-bar">
+          <button id="back-to-welcome-btn" class="reg-back" type="button">&#8592; वापस</button>
+          <span style="font-size:12.5px;font-weight:700;color:#156B3B;">सुरक्षित रजिस्ट्रेशन</span>
+        </div>
+
+        <div class="reg-field">
+          <label for="reg-name">पूरा नाम <span class="req-star">*</span></label>
+          <input id="reg-name" class="reg-input" type="text" required placeholder="अपना सही नाम लिखें" />
+        </div>
+
+        <div class="reg-field">
+          <label for="reg-phone">मोबाइल नंबर <span class="req-star">*</span></label>
+          <div class="reg-phone-box">
+            <span class="reg-prefix">+91</span>
+            <input id="reg-phone" type="tel" inputmode="numeric" maxlength="10" required placeholder="10 अंकों का नंबर" />
+          </div>
+          <div id="reg-sms-otp-slot" class="reg-otp-slot">
+            <input id="reg-sms-otp" class="reg-input" type="text" inputmode="numeric" maxlength="6" placeholder="SMS OTP (बाद के लिए)" />
+            <button id="reg-send-sms-otp" class="reg-secondary-btn" type="button">SMS OTP</button>
+          </div>
+        </div>
+
+        <div class="reg-field">
+          <label for="reg-email">ईमेल आईडी (वैकल्पिक / बाद में OTP के लिए तैयार)</label>
+          <input id="reg-email" class="reg-input" type="email" placeholder="name@example.com" />
+          <div id="reg-email-otp-slot" class="reg-otp-slot">
+            <input id="reg-email-otp" class="reg-input" type="text" inputmode="numeric" maxlength="6" placeholder="Email OTP (बाद के लिए)" />
+            <button id="reg-send-email-otp" class="reg-secondary-btn" type="button">Email OTP</button>
+          </div>
+        </div>
+
+        <div class="reg-field">
+          <label for="reg-address">पता / शहर (वैकल्पिक)</label>
+          <input id="reg-address" class="reg-input" type="text" placeholder="शहर, मोहल्ला या पता" />
+        </div>
+
+        <div class="reg-field">
+          <label>प्रोफ़ाइल / पहचान इमेज (वैकल्पिक)</label>
+          <div class="reg-avatar-row">
+            <img id="reg-avatar-prev" class="reg-avatar-prev" src="./yarochat-192.png" alt="Preview" />
+            <input id="reg-avatar-file" type="file" accept="image/*" style="font-size:12px;max-width:100%;" />
+          </div>
+        </div>
+
+        <div class="reg-field">
+          <label>लोकेशन (अपने-आप दर्ज)</label>
+          <div class="reg-loc-card">
+            <span id="reg-loc-text">लोकेशन जांची जा रही है...</span>
+            <button id="reg-retry-loc" class="reg-secondary-btn" type="button">दोबारा लें</button>
+          </div>
+        </div>
+
+        <div class="reg-checks">
+          <label><input id="reg-chk-truth" type="checkbox" required /> मैं पुष्टि करता/करती हूँ कि मेरा नाम और मोबाइल नंबर सही है।</label>
+          <label><input id="reg-chk-rules" type="checkbox" required /> मैं कोई गलत कमेंट, गाली या स्पैम जानकारी नहीं दूँगा/दूँगी।</label>
+          <label><input id="reg-chk-log" type="checkbox" required /> सुरक्षा के लिए मेरी चैट, लोकेशन और संपर्क विवरण रिकॉर्ड हो सकते हैं।</label>
+        </div>
+
+        <div id="reg-err" class="reg-err"></div>
+        <button class="reg-primary-btn" type="submit">रजिस्टर करें और चैट शुरू करें</button>
+
+        <div class="reg-footer-note">
+          यहाँ कोई गलत नहीं है — आपको कोई सवाल, सहायता या जानकारी पूछनी हो तो आप पूछ सकते हैं। आप इसमें रजिस्टर कर सकते हैं।
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="wrap">
     <header>
       <div class="hdr-left">
@@ -217,7 +332,7 @@
     const db = firebase.database();
 
     const STORE_KEY = "yc_visitor_store_v14";
-    const store = JSON.parse(localStorage.getItem(STORE_KEY) || '{"name":"","phone":"","anonId":"","customRoom":"","theme":"light","lang":"en-IN","days":7}');
+    const store = JSON.parse(localStorage.getItem(STORE_KEY) || '{"name":"","phone":"","email":"","address":"","avatar":"","location":null,"anonId":"","customRoom":"","theme":"light","lang":"en-IN","days":7}');
     if (!store.anonId) store.anonId = "g_" + Math.random().toString(36).slice(2,7);
     const saveStore = () => localStorage.setItem(STORE_KEY, JSON.stringify(store));
     const normPhone = (p) => String(p || "").replace(/\D/g,"").slice(-10);
@@ -248,6 +363,152 @@
     const applyTheme = (t) => { store.theme = t || "light"; document.body.classList.remove("theme-dim","theme-dark"); if (t==="dim") document.body.classList.add("theme-dim"); if (t==="dark") document.body.classList.add("theme-dark"); saveStore(); };
     applyTheme(store.theme); applyLang();
 
+    // Registration Gate logic (future OTP flags kept ready)
+    (() => {
+      const YC_OTP_CONFIG = {
+        REQUIRE_EMAIL_OTP: false,
+        REQUIRE_SMS_OTP: false,
+        onSendEmailOtp: null,
+        onSendSmsOtp: null
+      };
+      const gate = document.getElementById("reg-gate");
+      const welcomeView = document.getElementById("reg-welcome-view");
+      const formView = document.getElementById("reg-form-view");
+      const errEl = document.getElementById("reg-err");
+      const locText = document.getElementById("reg-loc-text");
+      const avatarPrev = document.getElementById("reg-avatar-prev");
+      let regAvatar = store.avatar || "";
+      let regLoc = store.location || { source: "pending", label: "जांची जा रही है" };
+
+      if (YC_OTP_CONFIG.REQUIRE_EMAIL_OTP) document.getElementById("reg-email-otp-slot").classList.add("active");
+      if (YC_OTP_CONFIG.REQUIRE_SMS_OTP) document.getElementById("reg-sms-otp-slot").classList.add("active");
+
+      const updateSummary = () => {
+        const s = document.getElementById("profile-summary");
+        if (!s) return;
+        const locLabel = store.location?.label ? ` • ${store.location.label}` : "";
+        s.textContent = `${store.name || "-"} • +91${store.phone || "-"}${locLabel}`;
+      };
+
+      async function detectLocation() {
+        locText.textContent = "लोकेशन जांची जा रही है...";
+        const ipFallback = async () => {
+          try {
+            const res = await fetch("https://ipapi.co/json/", { cache: "no-store" });
+            if (!res.ok) throw new Error("ip");
+            const j = await res.json();
+            const label = [j.city, j.region, j.country_name].filter(Boolean).join(", ") || "अनुमानित क्षेत्र";
+            regLoc = { source: "ip", label, city: j.city || "", region: j.region || "" };
+            locText.textContent = `अनुमानित: ${label}`;
+          } catch {
+            regLoc = { source: "unavailable", label: "उपलब्ध नहीं" };
+            locText.textContent = "लोकेशन अनुमति/नेटवर्क नहीं मिला";
+          }
+        };
+        if (!navigator.geolocation) return ipFallback();
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = Number(pos.coords.latitude.toFixed(5));
+            const lng = Number(pos.coords.longitude.toFixed(5));
+            regLoc = { source: "gps", lat, lng, accuracy: Math.round(pos.coords.accuracy), label: `${lat}, ${lng}` };
+            locText.textContent = `GPS: ${lat}, ${lng}`;
+          },
+          () => ipFallback(),
+          { enableHighAccuracy: true, timeout: 7000, maximumAge: 60000 }
+        );
+      }
+
+      const isRegistered = store.name && normPhone(store.phone).length === 10 && store.registeredAt;
+      if (isRegistered) {
+        gate.classList.add("hidden");
+        updateSummary();
+      } else {
+        gate.classList.remove("hidden");
+        detectLocation();
+      }
+
+      document.getElementById("open-reg-form-btn").onclick = () => {
+        welcomeView.style.display = "none";
+        formView.classList.add("active");
+        detectLocation();
+      };
+      document.getElementById("back-to-welcome-btn").onclick = () => {
+        formView.classList.remove("active");
+        welcomeView.style.display = "block";
+      };
+      document.getElementById("reg-retry-loc").onclick = detectLocation;
+
+      document.getElementById("reg-avatar-file").onchange = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          const im = new Image();
+          im.onload = () => {
+            const s = im.width > 300 ? 300 / im.width : 1;
+            const c = document.createElement("canvas");
+            c.width = im.width * s;
+            c.height = im.height * s;
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            regAvatar = c.toDataURL("image/jpeg", 0.72);
+            avatarPrev.src = regAvatar;
+          };
+          im.src = ev.target.result;
+        };
+        r.readAsDataURL(file);
+      };
+
+      formView.onsubmit = async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("reg-name").value.trim();
+        const phone = normPhone(document.getElementById("reg-phone").value);
+        const email = document.getElementById("reg-email").value.trim();
+        const address = document.getElementById("reg-address").value.trim();
+        const okTruth = document.getElementById("reg-chk-truth").checked;
+        const okRules = document.getElementById("reg-chk-rules").checked;
+        const okLog = document.getElementById("reg-chk-log").checked;
+
+        if (name.length < 2) return (errEl.textContent = "कृपया अपना सही नाम लिखें।");
+        if (phone.length !== 10) return (errEl.textContent = "कृपया +91 के साथ 10 अंकों का सही मोबाइल नंबर डालें।");
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (errEl.textContent = "ईमेल डाल रहे हैं तो सही फ़ॉर्मेट में लिखें।");
+        if (!okTruth || !okRules || !okLog) return (errEl.textContent = "कृपया सभी सुरक्षा चेकबॉक्स टिक करें।");
+
+        errEl.textContent = "";
+        store.name = name;
+        store.phone = phone;
+        store.email = email;
+        store.address = address;
+        store.avatar = regAvatar;
+        store.location = regLoc;
+        store.customRoom = "";
+        store.registeredAt = Date.now();
+        saveStore();
+        applyLang();
+        updateSummary();
+        attachRoom();
+
+        const roomId = getRoomId();
+        await db.ref(`${DB_ROOT}/${roomId}/meta`).update({
+          roomId,
+          visitorName: name,
+          visitorPhone: "+91" + phone,
+          visitorEmail: email,
+          visitorAddress: address,
+          visitorAvatar: regAvatar,
+          location: regLoc,
+          locationLabel: regLoc?.label || "",
+          consentAccepted: true,
+          sourceName: "yeskpn.in",
+          sourceType: "website",
+          registeredAt: store.registeredAt,
+          updatedAt: Date.now()
+        }).catch(() => {});
+
+        gate.classList.add("hidden");
+        setBanner("रजिस्ट्रेशन पूरा हो गया।", "ok");
+      };
+    })();
+
     const faqs = [{ q:"Plans & Subscriptions", a:"Plan request logged." }, { q:"Today's Offers", a:"Offer request logged." }, { q:"QR Code / Payment", a:"Open Menu -> UPI QR / Pay." }];
     function renderFaqs() { const box = document.getElementById("faq-opts"); box.innerHTML = ""; faqs.slice(0,3).forEach((f) => { const b = document.createElement("button"); b.type="button"; b.className="opt-btn"; b.textContent=f.q; b.onclick=()=>sendMsg({ text:f.q, autoReply:f.a }); box.appendChild(b); }); const ob = document.createElement("button"); ob.type="button"; ob.className="opt-btn"; ob.textContent="Other"; ob.onclick=()=>document.getElementById("faq-box").classList.toggle("open"); box.appendChild(ob); }
     renderFaqs();
@@ -262,7 +523,7 @@
     vMenu.querySelectorAll("[data-theme]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); applyTheme(b.dataset.theme); }; });
 
     document.getElementById("m-profile").onclick = () => { vMenu.classList.remove("open"); document.getElementById("v-name").value = store.name; document.getElementById("v-phone").value = store.phone; setupBox.classList.toggle("open"); };
-    document.getElementById("save-profile").onclick = async () => { const p = normPhone(document.getElementById("v-phone").value); store.name = document.getElementById("v-name").value.trim(); store.phone = p; store.customRoom = ""; saveStore(); applyLang(); setupBox.classList.remove("open"); attachRoom(); await db.ref(`${DB_ROOT}/${getRoomId()}/meta`).update({ roomId:getRoomId(), visitorName:store.name, visitorPhone:p, sourceName:"yeskpn.in", sourceType:"website", updatedAt:Date.now() }).catch(() => {}); };
+    document.getElementById("save-profile").onclick = async () => { const p = normPhone(document.getElementById("v-phone").value); store.name = document.getElementById("v-name").value.trim(); store.phone = p; store.customRoom = ""; saveStore(); applyLang(); setupBox.classList.remove("open"); attachRoom(); await db.ref(`${DB_ROOT}/${getRoomId()}/meta`).update({ roomId:getRoomId(), visitorName:store.name, visitorPhone:p, visitorEmail:store.email||"", visitorAddress:store.address||"", location:store.location||null, sourceName:"yeskpn.in", sourceType:"website", updatedAt:Date.now() }).catch(() => {}); };
     document.getElementById("m-search").onclick = () => { vMenu.classList.remove("open"); searchBar.classList.toggle("open"); };
     document.getElementById("search-input").oninput = (e) => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#msg-stream .msg").forEach((el) => { el.style.display = !q || el.innerText.toLowerCase().includes(q) ? "" : "none"; }); };
     document.getElementById("close-search").onclick = () => { searchBar.classList.remove("open"); document.querySelectorAll("#msg-stream .msg").forEach((el) => el.style.display = ""); };
@@ -270,7 +531,7 @@
     document.getElementById("close-settings").onclick = () => document.getElementById("settings-modal").classList.remove("open");
     document.getElementById("join-group-btn").onclick = () => { store.customRoom = document.getElementById("group-room-inp").value.trim().replace(/\s+/g,"_"); saveStore(); attachRoom(); document.getElementById("settings-modal").classList.remove("open"); };
     document.getElementById("m-clear").onclick = async () => { vMenu.classList.remove("open"); try { await db.ref(`${DB_ROOT}/${getRoomId()}/messages`).remove(); document.getElementById("msg-stream").innerHTML = ""; setBanner("Cleared", "ok"); } catch (e) { setBanner("Delete failed: " + e.message, "err"); } };
-    document.getElementById("m-backup").onclick = () => { vMenu.classList.remove("open"); const rows = [...document.querySelectorAll("#msg-stream .msg")].map((el) => el.innerText); const blob = new Blob([JSON.stringify({ room:getRoomId(), name:store.name, phone:store.phone, messages:rows }, null, 2)], { type:"application/json" }); const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = `${getRoomId()}-backup.json`; a.click(); URL.revokeObjectURL(u); };
+    document.getElementById("m-backup").onclick = () => { vMenu.classList.remove("open"); const rows = [...document.querySelectorAll("#msg-stream .msg")].map((el) => el.innerText); const blob = new Blob([JSON.stringify({ room:getRoomId(), name:store.name, phone:store.phone, email:store.email, address:store.address, location:store.location, messages:rows }, null, 2)], { type:"application/json" }); const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = `${getRoomId()}-backup.json`; a.click(); URL.revokeObjectURL(u); };
     document.getElementById("m-keep").onclick = () => { vMenu.classList.remove("open"); sendMsg({ text:"Request: Keep chat permanently." }); };
     document.getElementById("m-site").onclick = () => window.open("https://www.yeskpn.in", "_blank", "noopener");
     document.getElementById("m-autofill").onclick = () => { const box = document.getElementById("autofill-list"); box.innerHTML = ""; ["Hi, I need support.", "Please share today's offers.", "Payment screenshot attached."].forEach((t) => { const b = document.createElement("button"); b.type="button"; b.className="autofill-item"; b.textContent=t; b.onclick=()=>{ msgInp.value=t; document.getElementById("autofill-modal").classList.remove("open"); syncActionBtn(); }; box.appendChild(b); }); document.getElementById("autofill-modal").classList.add("open"); };
@@ -339,7 +600,7 @@
       const text = (extra.text ?? msgInp.value).trim(), img = extra.imageUrl || pendingImg || "", audio = pendingAudio || "";
       if (!text && !img && !pendingFile && !audio && !extra.lat) return;
       const now = Date.now(), id = getRoomId();
-      try { await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", senderRole:"visitor", createdAt:now }); await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", lastMessage:text||(audio?"Audio":"Media"), updatedAt:now }); const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"]; const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : ""); if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.innerHTML = `<div>${reply}</div>`; document.getElementById("msg-stream").appendChild(b); } if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok"); } catch (e) { setBanner("Send failed: " + e.message, "err"); }
+      try { await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", senderRole:"visitor", createdAt:now }); await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), visitorEmail:store.email||"", visitorAddress:store.address||"", location:store.location||null, locationLabel:store.location?.label||"", sourceName:"yeskpn.in", sourceType:"website", lastMessage:text||(audio?"Audio":"Media"), updatedAt:now }); const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"]; const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : ""); if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.innerHTML = `<div>${reply}</div>`; document.getElementById("msg-stream").appendChild(b); } if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok"); } catch (e) { setBanner("Send failed: " + e.message, "err"); }
     }
     document.getElementById("chat-form").onsubmit = (e) => { e.preventDefault(); sendMsg(); };
 
