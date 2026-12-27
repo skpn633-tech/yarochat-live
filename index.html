@@ -178,6 +178,65 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
 #adminMenu[open],#v-menu.open{animation:ycPanel .21s ease-out}
 #adminMenu[open]{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:18px 0 0 18px;max-width:min(360px,92vw)}
 @media(prefers-reduced-motion:reduce){#reg-welcome-view .reg-logo,#v-menu.open,#adminMenu[open]{animation:none}}
+body .ycHide,#v-menu .menu-sep,#hdr-qr-btn,#info-btn{display:none!important}
+body{--ycInk:#203839;--ycBg:#fff;--ycGreen:#00785c}
+body:is(.theme-dark,.theme-dim){--ycInk:#f1faf8;--ycBg:#1b2b31;--ycGreen:#08795d}
+body header:has(.hdr-left){background:var(--ycBg)!important;color:var(--ycInk)!important;padding:8px 6px!important;gap:3px;box-shadow:0 1px 6px #102d3014}
+.hdr-left,.hdr-actions{gap:3px!important;min-width:0}
+.hdr-left{flex:1}
+.hdr-actions{flex:none}
+.hdr-left :is(strong,small,button,.hdr-sub,#status-text,#hdr-sub-text),.hdr-actions button{color:var(--ycInk)!important}
+.hdr-actions button,.hdr-left button:not(#ycClock){background:transparent!important;border:0!important;width:clamp(34px,10vw,44px)!important;height:44px!important;padding:4px!important}
+.ycFace{position:relative;flex:none;margin-right:6px}
+.ycFace img{display:block;width:40px!important;height:40px!important;border-radius:50%;object-fit:contain}
+#ycClock{position:absolute;right:-4px;bottom:-2px;background:var(--ycBg);color:var(--ycInk)!important;width:20px;height:20px;padding:0;font-size:0;display:grid;place-items:center}
+#ycClock:after{content:'◷';font: bold 17px/18px sans-serif}
+#hdr-title{font-size:16px!important}
+.hdr-left small,.hdr-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.78}
+body svg.yci{width:23px!important;height:23px!important;fill:none!important;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+body .input-bar{padding:7px 7px max(7px,env(safe-area-inset-bottom))!important;gap:6px!important;background:transparent!important}
+body .pill-box{display:flex;align-items:center;flex:1;min-width:0;gap:0!important;padding:2px 4px!important;border-radius:30px!important;background:var(--ycBg)!important;box-shadow:0 2px 6px #142e321c}
+.pill-box button{flex:none;width:clamp(35px,10vw,44px)!important;height:42px!important;color:var(--ycInk)!important;background:transparent!important;border:none;padding:2px!important}
+.pill-box input{flex:1;width:0!important;min-width:0!important;padding:0 3px!important;font-size:16px!important;color:var(--ycInk)!important}
+#action-btn{background:var(--ycGreen)!important;width:48px;height:48px;flex:none;border-radius:50%}
+#v-menu{width:min(285px,89vw)!important;max-height:72dvh!important;border-radius:18px!important;background:var(--ycBg)!important;color:var(--ycInk)!important;padding:6px!important;box-shadow:0 6px 30px #09262336!important}
+#v-menu.open{animation:popIn .16s ease-out}
+@keyframes popIn{from{transform:translateY(-7px);opacity:.5}}
+#v-menu>button{color:inherit!important;border:0!important;font-size:15px!important;text-align:left!important;padding:11px 14px!important;width:100%;min-height:43px;background:transparent!important}
+#v-menu>button:hover{background:#05886612!important}
+#v-menu #ycExit{border-top:1px solid #8884!important;color:#cb5346!important}
+#rec-bar.recordNow{display:grid!important;grid-template-columns:48px 1fr 48px;gap:9px;background:var(--ycBg);color:var(--ycInk);padding:12px}
+.recordNow canvas{grid-column:2/4;width:100%;height:34px}
+.recordNow button{border:none;border-radius:30px;background:#81969024;color:inherit;height:46px;font-size:16px}
+.recordNow button:last-child{background:var(--ycGreen);color:white}
+body:has(.recordNow) .input-bar,body:has(#msg-input:focus) #welcome-card{display:none!important}
+#v-menu>.ycHide{display:none!important}
+.ycTray{background:var(--ycBg);text-align:center}
+.ycTray button{font-size:22px;padding:6px;background:transparent;border:none}
+#attach-sheet.open{background:var(--ycBg);color:var(--ycInk);border:0;left:3px;right:3px;border-radius:24px;animation:popIn .18s;max-height:55dvh;overflow:auto;padding:9px}
+#attach-sheet:before{content:'';display:block;background:#88999980;border-radius:8px;width:40px;height:4px;margin:1px auto 14px}
+#attach-sheet .attach-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 5px}
+#attach-sheet .attach-grid button{display:flex;flex-direction:column;align-items:center;background:transparent;color:inherit;gap:7px;border:none;font-size:12px;padding:0}
+#attach-sheet .attach-grid button>div{width:90%;border-radius:21px;height:40px;border:1px solid #85989945;display:grid;place-items:center;background:transparent}
+#attach-sheet #att-scan{display:none!important}
+.recTop{grid-column:1/-1;display:flex;align-items:center;gap:9px}
+.recTop canvas{flex:1;min-width:0}
+.recTop button{width:42px}
+.ycGallery{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.ycGallery button[data-num]{aspect-ratio:1;background-size:cover!important;background-position:center!important;text-align:right;padding:4px}
+.ycGallery button:after{content:attr(data-num);background:#123d32;color:white;padding:3px 6px;border-radius:20px}
+.ycGallery+input{font-size:16px;width:100%;padding:12px;border-radius:12px;border:1px solid #9995}
+.ycReact{position:fixed;z-index:240;left:50%;transform:translateX(-50%);width:min(375px,98vw);display:flex;padding:5px;background:var(--ycBg);border-radius:40px;box-shadow:0 4px 18px #0003}
+.ycReact button{font-size:clamp(19px,6vw,25px);height:40px;flex:1;padding:0;background:none;border:0;color:#ef4461}
+.msg.selected{outline:3px solid #12af86}
+.reactTag:not(:empty){width:fit-content;background:var(--ycBg);border-radius:18px;padding:3px 6px;margin:4px 0}
+#messages{background-image:radial-gradient(#8d86631a 1px,transparent 1.4px);background-size:15px 15px}
+.hasUpdate{position:relative}
+.hasUpdate:after{content:'↓';position:absolute;right:0;top:0;background:#00785c;color:white;border-radius:50%;font-size:13px;min-width:16px}
+#ycUpdate{font-weight:600}
+#ycBack{border-bottom:1px solid #8883!important;font-weight:600}
+#v-menu #ycBack{font-size:17px!important}
+body #att-scan.ycHide{display:none!important}
 </style>
 </head>
 <body>
@@ -483,7 +542,7 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
     function applyLang() {
       const t = I18N[store.lang] || I18N["en-IN"];
       document.documentElement.lang = store.lang;
-      document.getElementById("hdr-title").textContent = store.name || t.title;
+      document.getElementById("hdr-title").textContent = "YaroChat Live";
       document.getElementById("status-text").textContent = "yeskpn.in";
       document.getElementById("welcome-title").textContent = t.welcome; document.getElementById("welcome-sub").textContent = t.sub; msgInp.placeholder = t.ph;
       ["profile","group","autofill","search","qr","settings","backup","keep","clear","site"].forEach((k) => { const el = document.getElementById("m-"+k); if (el) el.textContent = t[k]; });
@@ -730,26 +789,23 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
     const pBar = document.getElementById("preview-bar"), pThumb = document.getElementById("preview-thumb"), pAudio = document.getElementById("preview-audio"), pName = document.getElementById("preview-name");
     const actionBtn = document.getElementById("action-btn"), micSvg = document.getElementById("mic-svg"), sendSvg = document.getElementById("send-svg");
     let pendingImg = null, pendingFile = null, pendingAudio = null, msgsRef = null, readRef = null, mediaRec = null, audioChunks = [], recSec = 0, recInt = null;
-    const syncActionBtn = () => { const hasContent = !access.audio || Boolean(msgInp.value.trim() || pendingImg || pendingFile || pendingAudio); micSvg.style.display = hasContent ? "none" : "block"; sendSvg.style.display = hasContent ? "block" : "none"; actionBtn.classList.toggle("rec", Boolean(mediaRec && mediaRec.state === "recording")); };
+    const syncActionBtn = () => { const hasContent = Boolean(msgInp.value.trim() || pendingImg || pendingFile || pendingAudio); micSvg.style.display = hasContent ? "none" : "block"; sendSvg.style.display = hasContent ? "block" : "none"; actionBtn.classList.toggle("rec", Boolean(mediaRec && mediaRec.state === "recording")); };
     msgInp.oninput = syncActionBtn;
     const resetMedia = () => { pendingImg = pendingFile = pendingAudio = null; pThumb.style.display = pAudio.style.display = pBar.style.display = "none"; syncActionBtn(); };
     document.getElementById("clear-media").onclick = resetMedia;
     document.getElementById("att-doc").onclick = () => { sheet.classList.remove("open"); fileInput.click(); };
     document.getElementById("att-photo").onclick = () => { sheet.classList.remove("open"); imgInput.click(); };
     document.getElementById("att-cam").onclick = () => { sheet.classList.remove("open"); camInput.click(); };
-    document.getElementById("cam-btn").onclick = () => camInput.click();
+    document.getElementById("cam-btn").onclick = () => !blocked && (access.photo?camInput.click():ui("requestAccess").click());
     document.getElementById("att-loc").onclick = () => { sheet.classList.remove("open"); navigator.geolocation?.getCurrentPosition((p) => sendMsg({ lat:p.coords.latitude.toFixed(6), lng:p.coords.longitude.toFixed(6), text:"Location" })); };
     const handleImage = (f) => { if (!f) return; const r = new FileReader(); r.onload = (ev) => { const im = new Image(); im.onload = () => { const s = im.width > 800 ? 800/im.width : 1, c = document.createElement("canvas"); c.width = im.width*s; c.height = im.height*s; c.getContext("2d").drawImage(im,0,0,c.width,c.height); pendingImg = c.toDataURL("image/jpeg",0.72); pThumb.src = pendingImg; pThumb.style.display = "block"; pName.textContent = f.name; pBar.style.display = "flex"; syncActionBtn(); }; im.src = ev.target.result; }; r.readAsDataURL(f); };
     imgInput.onchange = (e) => handleImage(e.target.files?.[0]); camInput.onchange = (e) => handleImage(e.target.files?.[0]);
     fileInput.onchange = (e) => { const f = e.target.files?.[0]; if (!f || f.size > 900*1024) return; const r = new FileReader(); r.onload = () => { pendingFile = { name:f.name, data:r.result }; pName.textContent = f.name; pBar.style.display = "flex"; syncActionBtn(); }; r.readAsDataURL(f); };
 
     const recBar = document.getElementById("rec-bar"), recTimer = document.getElementById("rec-timer");
-    async function toggleRecord() {
-      if (mediaRec && mediaRec.state === "recording") { mediaRec.stop(); return; }
-      try { const s = await navigator.mediaDevices.getUserMedia({ audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true} }); audioChunks = []; recSec = 0; mediaRec = new MediaRecorder(s); mediaRec.ondataavailable = (e) => e.data.size && audioChunks.push(e.data); mediaRec.onstop = () => { s.getTracks().forEach((t) => t.stop()); clearInterval(recInt); recBar.style.display = "none"; syncActionBtn(); if (!audioChunks.length) return; const r = new FileReader(); r.onload = () => { pendingAudio = r.result; pAudio.src = pendingAudio; pAudio.style.display = "block"; pName.textContent = "Voice"; pBar.style.display = "flex"; syncActionBtn(); }; r.readAsDataURL(new Blob(audioChunks, { type:"audio/webm" })); }; mediaRec.start(); recBar.style.display = "flex"; syncActionBtn(); recInt = setInterval(() => { recSec++; recTimer.textContent = `${String(Math.floor(recSec/60)).padStart(2,"0")}:${String(recSec%60).padStart(2,"0")}`; }, 1000); } catch { setBanner("Mic denied", "err"); }
-    }
-    actionBtn.onclick = () => { if (msgInp.value.trim() || pendingImg || pendingFile || pendingAudio) sendMsg(); else if(access.audio&&!blocked)toggleRecord(); };
-    document.getElementById("stop-rec-btn").onclick = () => mediaRec?.stop(); document.getElementById("cancel-rec-btn").onclick = () => { audioChunks = []; mediaRec?.stop(); resetMedia(); };
+    function toggleRecord(){window.recordNote()}
+    actionBtn.onclick = () => { if (msgInp.value.trim() || pendingImg || pendingFile || pendingAudio) sendMsg(); else if(access.audio&&!blocked)toggleRecord();else if(!blocked)ui("requestAccess").click(); };
+
 
     function refreshTicks() { document.querySelectorAll("#msg-stream .msg.visitor .tick").forEach((el) => { const ok = Number(el.dataset.ts || 0) <= adminReadAt; el.textContent = ok ? "✓✓" : "✓"; el.classList.toggle("read", ok); }); }
     let roomMetaRef,access={},blocked=false;
@@ -758,7 +814,7 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
     function applyAccess(meta){
       liveMeta=meta;clockLabel(meta);showAgent();
       access=meta.permissions||{};blocked=meta.banned===true;
-      const allow={photo:['cam-btn','att-photo','att-cam'],file:['att-doc'],location:['att-loc'],video:['hdr-video-btn']};
+      const allow={voice:['hdr-phone-btn'],photo:['att-photo','att-cam'],file:['att-doc'],location:['att-loc'],video:['hdr-video-btn']};
       for(const [key,ids] of Object.entries(allow))for(const id of ids)
         document.getElementById(id).style.setProperty('display',access[key]&&!blocked?(id.startsWith('att')?'flex':'grid'):'none','important');
       msgInp.disabled=blocked||access.text===false;
@@ -791,9 +847,13 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
         const tick = m.senderRole === "visitor" ? `<span class="tick ${(m.createdAt||0)<=adminReadAt?"read":""}" data-ts="${m.createdAt||0}">${(m.createdAt||0)<=adminReadAt?"✓✓":"✓"}</span>` : "";
         d.innerHTML += `<div class="meta-row"><span>${m.visitorName || esc(store.name) || "Visitor"}</span>${tick}</div>`;
         let pressTimer = null; const askDel = () => { d.classList.add("selected"); if (confirm("Delete?")) { db.ref(`${DB_ROOT}/${id}/messages/${key}`).remove().catch((e) => setBanner("Delete failed: " + e.message, "err")); } else d.classList.remove("selected"); };
-        d.addEventListener("touchstart", () => { pressTimer = setTimeout(askDel, 550); }); d.addEventListener("touchend", () => clearTimeout(pressTimer)); d.addEventListener("contextmenu", (e) => { e.preventDefault(); askDel(); });
+        const react=()=>window.reactMenu(d,id,key,askDel);
+        d.addEventListener("touchstart",()=>{pressTimer=setTimeout(react,500)});
+        for(const ev of ["touchmove","touchend","touchcancel"])d.addEventListener(ev,()=>clearTimeout(pressTimer));
+        d.oncontextmenu=e=>{e.preventDefault();clearTimeout(pressTimer);react()};window.paintReaction(d,m);
         msgNodes.set(key, d); stream.appendChild(d); document.getElementById("messages").scrollTop = 1e9;
       });
+      msgsRef.on("child_changed",s=>window.paintReaction(msgNodes.get(s.key),s.val()));
       msgsRef.on("child_removed", (s) => { msgNodes.get(s.key)?.remove(); msgNodes.delete(s.key); });
     }
 
@@ -807,7 +867,7 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
       }))return setBanner("Link blocked / लिंक की अनुमति नहीं है","err");
       if (!text && !img && !pendingFile && !audio && !extra.lat) return;
       const now = Date.now(), id = getRoomId();
-      try { await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", timed:true,senderRole:"visitor", createdAt:now }); await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), visitorEmail:store.email||"", visitorAddress:store.address||"", location:store.location||null, locationLabel:store.location?.label||"", sourceName:"yeskpn.in", sourceType:"website", lastMessage:text?"Message":(audio?"Audio":"Media"), updatedAt:now }); liveStats("chat_message_sent");helpDesk.sent(text);const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"]; const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : ""); if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.innerHTML = `<div>${reply}</div>`; document.getElementById("msg-stream").appendChild(b); } if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok"); } catch (e) { setBanner("Send failed: " + e.message, "err"); }
+      try { await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", timed:true,senderRole:"visitor", createdAt:now }); await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), visitorEmail:store.email||"", visitorAddress:store.address||"", location:store.location||null, locationLabel:store.location?.label||"", sourceName:"yeskpn.in", sourceType:"website", lastMessage:text?"Message":(audio?"Audio":"Media"), updatedAt:now }); liveStats("chat_message_sent");helpDesk.sent(text);const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"]; const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : ""); if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.innerHTML = `<div>${reply}</div>`; document.getElementById("msg-stream").appendChild(b); } if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok");return true; } catch (e) { setBanner("Send failed: " + e.message, "err"); }
     }
     document.getElementById("chat-form").onsubmit = (e) => { e.preventDefault(); sendMsg(); };
 
@@ -816,19 +876,20 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
       let vcPc = null, vcStream = null, vcMode = "user", vcTorch = false, vcSec = 0, vcTimer = null, vcActive = false, vcRef = null, vcCtx = null, vcIv = null;
       const fmt = (n) => `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
       function setRing(on) { if(on&&vcIv)return;clearInterval(vcIv);vcIv=null; if (!on) return; const tone = () => { try { vcCtx = vcCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = vcCtx.createOscillator(), g = vcCtx.createGain(); o.frequency.value = 587; g.gain.value = 0.06; o.connect(g); g.connect(vcCtx.destination); o.start(); setTimeout(() => { o.stop(); g.disconnect(); }, 950); } catch {} }; tone(); vcIv = setInterval(tone, 1400); }
-      async function openCam() { vcStream?.getTracks().forEach((t) => t.stop()); vcStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:vcMode }, audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true} }); document.getElementById("vc-local").srcObject = vcStream; return vcStream; }
-      async function runCall(incomingOffer = null) { if(vcActive||blocked||(!incomingOffer&&!access.video))return;
+      async function openCam(voiceOnly) { vcStream?.getTracks().forEach((t) => t.stop()); vcStream = await navigator.mediaDevices.getUserMedia({ video:voiceOnly?false:{ facingMode:vcMode }, audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true} }); document.getElementById("vc-local").srcObject = vcStream; return vcStream; }
+      async function runCall(incomingOffer = null,voiceOnly=false) {
+      for(const id of "vc-cam vc-flip vc-torch vc-local".split(" "))document.getElementById(id)?.classList.toggle("ycHide",voiceOnly); if(vcActive||blocked||(!incomingOffer&&!access[voiceOnly?"voice":"video"]))return;
         setRing(false); vcActive = true; vcRef = db.ref(`${CALL_ROOT}/${getRoomId()}`); document.getElementById("vc-ring").style.display = "none"; document.getElementById("vc-full").style.display = "flex"; document.getElementById("vc-title").textContent = store.name || "Support Desk"; clearInterval(vcTimer); vcSec = 0; document.getElementById("vc-timer").textContent = "00:00"; vcTimer = setInterval(() => { vcSec++; document.getElementById("vc-timer").textContent = fmt(vcSec); }, 1000);
         vcPc = new RTCPeerConnection(RTC); vcPc.ontrack = (e) => { document.getElementById("vc-remote").srcObject = e.streams[0]; };
-        try { const s = await openCam(); s.getTracks().forEach((tr) => vcPc.addTrack(tr, s)); } catch (e) { setBanner(e.message, "err");return stopCall(false); }
+        try { const s = await openCam(voiceOnly); s.getTracks().forEach((tr) => vcPc.addTrack(tr, s)); } catch (e) { setBanner(e.message, "err");return stopCall(false); }
         vcPc.onicecandidate = (e) => { if (e.candidate) vcRef.child("visitorCandidates").push(e.candidate.toJSON()); };
         if (incomingOffer) { await vcPc.setRemoteDescription(new RTCSessionDescription(incomingOffer)); const ans = await vcPc.createAnswer(); await vcPc.setLocalDescription(ans); await vcRef.update({ status:"accepted", answer:{ type:ans.type, sdp:ans.sdp }, updatedAt:Date.now() }); }
-        else { const off = await vcPc.createOffer(); await vcPc.setLocalDescription(off); await vcRef.set({ status:"ringing", from:"visitor", offer:{ type:off.type, sdp:off.sdp }, updatedAt:Date.now() }); }
+        else { const off = await vcPc.createOffer(); await vcPc.setLocalDescription(off); await vcRef.set({ status:"ringing", voiceOnly, from:"visitor", offer:{ type:off.type, sdp:off.sdp }, updatedAt:Date.now() }); }
         vcRef.child("adminCandidates").on("child_added", async (s) => { const c = s.val(); if (c && vcPc) await vcPc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
       }
       async function stopCall(notify = true) { setRing(false); clearInterval(vcTimer); vcActive = false; if (notify && vcRef) vcRef.update({ status:"ended", updatedAt:Date.now() }).catch(() => {}); vcRef?.child("adminCandidates").off();vcPc?.close(); vcPc = null; vcStream?.getTracks().forEach((t) => t.stop()); vcStream = null; document.getElementById("vc-full").style.display = "none"; }
-      document.getElementById("hdr-video-btn").onclick = () => runCall(null); document.getElementById("hdr-phone-btn").onclick = () => setBanner("Voice call upcoming", "warn");
-      document.getElementById("vc-accept").onclick = async () => { setRing(false); const s = await db.ref(`${CALL_ROOT}/${getRoomId()}`).once("value"); runCall(s.val()?.offer || null); };
+      document.getElementById("hdr-video-btn").onclick = () => runCall(null); document.getElementById("hdr-phone-btn").onclick = () => confirm("ऑडियो कॉल करें? / Voice call?")&&runCall(null,true);
+      document.getElementById("vc-accept").onclick = async () => { setRing(false); const s = await db.ref(`${CALL_ROOT}/${getRoomId()}`).once("value"); if(s.val()?.status==="ringing"&&s.val().offer)runCall(s.val().offer,!!s.val().voiceOnly); };
       document.getElementById("vc-decline").onclick = () => { setRing(false); db.ref(`${CALL_ROOT}/${getRoomId()}`).update({ status:"declined", updatedAt:Date.now() }); document.getElementById("vc-ring").style.display = "none"; };
       document.getElementById("vc-end").onclick = () => stopCall(true); document.getElementById("vc-min").onclick = () => { document.getElementById("vc-full").style.display = "none"; }; document.getElementById("vc-grp").onclick = () => { document.getElementById("vc-full").style.display = "none"; document.getElementById("settings-modal").classList.add("open"); };
       document.getElementById("vc-flip").onclick = async () => { vcMode = vcMode === "user" ? "environment" : "user"; if (!vcPc) return; const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:vcMode}});const vt=s.getVideoTracks()[0];vcStream.getVideoTracks().forEach(t=>{t.stop();vcStream.removeTrack(t)});vcStream.addTrack(vt); const snd = vcPc.getSenders().find((x) => x.track?.kind === "video"); if (snd && vt) await snd.replaceTrack(vt); };
@@ -844,7 +905,7 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
       function watchCalls(){
       if(!store.registeredAt)return;
       callWatch?.off();callWatch=db.ref(`${CALL_ROOT}/${getRoomId()}`);
-      callWatch.on("value", async (s) => { const v = s.val(); if (!v||blocked){setRing(false);document.getElementById("vc-ring").style.display="none";return} if (v.status === "ringing" && Date.now()-Number(v.updatedAt)<90000 && v.from === "admin" && !vcActive) { document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true); } else if (v.answer && vcPc && !vcPc.currentRemoteDescription) await vcPc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
+      callWatch.on("value", async (s) => { const v = s.val(); if (!v||blocked){setRing(false);document.getElementById("vc-ring").style.display="none";return} if (v.status === "ringing" && Date.now()-Number(v.updatedAt)<90000 && v.from === "admin" && !vcActive) { ui("vc-ring-lbl").textContent=v.voiceOnly?"Incoming voice call":"Incoming video call";document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true); } else if (v.answer && vcPc && !vcPc.currentRemoteDescription) await vcPc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
       } window.addEventListener("yc-room",watchCalls);watchCalls();
     })();
 (()=>{
@@ -961,7 +1022,7 @@ addEventListener('pagehide',()=>visitorPulse(false));applyAccess({});attachRoom(
 setInterval(()=>{visitorPulse();showAgent();expireTimed()},20000);
 ui('requestAccess').onclick=()=>{
  ui('v-menu').classList.remove('open');const box=sheetBox('अनुमति माँगें / Request access');
- for(const [key,title] of Object.entries({photo:'कैमरा / Photo',audio:'वॉइस / Voice note',video:'वीडियो कॉल / Video call',location:'स्थान / Location',file:'फ़ाइल / File',links:'लिंक / Links',group:'ग्रुप चैट / Group chat'}))
+ for(const [key,title] of Object.entries({photo:'कैमरा / Photo',audio:'वॉइस / Voice note',voice:'ऑडियो कॉल / Voice call',video:'वीडियो कॉल / Video call',location:'स्थान / Location',file:'फ़ाइल / File',links:'लिंक / Links',group:'ग्रुप चैट / Group chat'}))
  if(!access[key])choice(box,title,()=>{const who=key==='group'?prompt('किसके साथ चैट करना चाहते हैं? / Member names'):'';if(key!=='group'||who)sendMsg({text:'अनुमति अनुरोध / Request — '+title+' '+who})});
  choice(box,'वापस · Back',()=>{})
 };
@@ -1067,6 +1128,213 @@ function isSupportSource(){
  if(!document.referrer)return true;
  try{return [location.origin,'https://yeskpn.in','https://www.yeskpn.in'].includes(new URL(document.referrer).origin)}catch{return false}
 }
-  </script>
+  
+;(()=>{
+const $=id=>document.getElementById(id), desk=!!$('reply-inp'), input=$('reply-inp')||$('msg-input'), menu=$('v-menu'), trigger=$('v-menu-btn')||$('menu-toggle-btn'), send=desk?sendAdminMsg:sendMsg
+const paths={
+ video:'M3 6h12v12H3z M15 10l6-4v12l-6-4',
+ phone:'M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 3-5 2Q5 18 3 7Q2 3 5 3Z',
+ dots:'M12 5h.01M12 12h.01M12 19h.01',
+ smile:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M8 14q4 5 8 0M9 9v1m6-1v1',
+ pin:'M19 11l-8 9a5 5 0 0 1-7-7l10-10a4 4 0 0 1 6 5l-10 10a2 2 0 0 1-3-3l9-9',
+ cam:'M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+ send:'M3 3l19 9-19 9 3-9zM6 12h15',
+ doc:'M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 5h5',
+ img:'M2 4h20v16H2ZM3 18l6-7 4 4 3-3 6 6M16 8h.2',
+ loc:'M12 22Q-3 4 12 2q15 2 0 20ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+ qr:'M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h4v4h-6z',
+ quick:'M14 2L4 14h7l-1 8 10-13h-7z',
+ event:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15h3',poll:'M4 5h16M4 12h11M4 19h5'}
+const icon=k=>'<svg aria-hidden="true" class="yci" viewBox="0 0 24 24"><path d="'+paths[k]+'" stroke-width="'+(k==='dots'?4:1.9)+'"/></svg>'
+function btn(text,fn){let b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;return b}
+const face=document.createElement('span'),logo=document.querySelector('.hdr-left img')
+face.className='ycFace';logo.before(face);face.append(logo,$('ycClock'))
+input.after($('pin-btn'))
+if(!desk){
+ const emoji=btn('',e=>{e.stopPropagation();tray.classList.toggle('ycHide');$('attach-sheet').classList.remove('open')})
+ const tray=document.createElement('div');tray.className='ycTray ycHide'
+ emoji.title='Emoji';emoji.id='emoji-btn';input.before(emoji);input.closest('form').before(tray)
+ for(let s of '😀 😊 😂 🥲 😍 🥳 👍 🙏 ❤️ 🎉 ✅ 👋 😢 🤝 💐 👏'.split(' '))tray.append(btn(s,()=>{input.setRangeText(s,input.selectionStart,input.selectionEnd,'end');input.focus();syncActionBtn()}))
+ document.addEventListener('click',()=>tray.classList.add('ycHide'),true)
+ emoji.addEventListener('pointerdown',e=>e.preventDefault())
+}else $('hdr-phone-btn').onclick=()=>{if(currentRoom&&pinUnlocked&&confirm('ऑडियो कॉल करें?'))startCall(currentRoom,null,true)}
+const badge=$('hdr-fb-badge')
+for(const [node,k] of [[trigger,'dots'],[$('hdr-video-btn'),'video'],[$('hdr-phone-btn'),'phone'],[$('cam-btn'),'cam'],[$('emoji-btn'),'smile'],[$('pin-btn'),'pin']])node.innerHTML=icon(k)
+if(badge)trigger.append(badge)
+const grid=document.querySelector('.attach-grid')
+function draft(text){$('attach-sheet').classList.remove('open');if(text){input.value+=text;input.focus();syncActionBtn()}}
+function tile(id,label,fn){
+ const b=btn('',fn);b.id='att-'+id;b.className='att-item';b.innerHTML='<div></div><span>'+label+'</span>';grid.append(b)
+}
+if(desk)tile('cam','Camera',()=>{$('attach-sheet').classList.remove('open');$('cam-btn').click()})
+tile('quick','Quick reply',()=>{draft('');let box=sheetBox('Quick reply');for(let x of ['नमस्ते 🙏','कृपया थोड़ी देर रुकें।','धन्यवाद!','Thank you!'])choice(box,x,()=>draft(x));choice(box,'Back',()=>{})})
+tile('event','Event',()=>{const title=prompt('Event / कार्यक्रम और समय');if(title)draft('📅 '+title)})
+tile('poll','Poll',()=>{const q=prompt('Poll / सवाल');if(q)draft('📊 '+q+'\n1. हाँ / Yes\n2. नहीं / No\nजवाब में 1 या 2 लिखें।')})
+for(const b of grid.querySelectorAll('button')){
+ const k=b.id.slice(4);b.firstElementChild.innerHTML=icon(({photo:'img',scan:'qr'})[k]||k)
+ b.firstElementChild.style.cssText='color:'+({doc:'#9676f4',cam:'#ec527e',quick:'#eda323',loc:'#08af87',event:'#ef4786',poll:'#ee9822'}[k]||'#308de5')+'!important'
+}
+const language=()=>String(desk?prefs.lang:store.lang).slice(0,2)
+function label(en,hi,mr){return ({hi,mr})[language()]||en}
+const add=(id,fn)=>{let b=btn('',fn);b.id=id;b.className='menu-row';menu.append(b);return b}
+const more=add('ycMore',()=>page('more')),settings=add('ycSettings',()=>page('settings')),back=add('ycBack',()=>page('main'))
+const group=add('ycGroup',()=>{menu.classList.remove('open');const who=prompt('ग्रुप के लिए सदस्यों के नाम / Member names');if(who?.trim())draft('Group request / ग्रुप अनुरोध — '+who)})
+if(desk)group.remove()
+const version='2.1.0',update=add('ycUpdate',()=>check(true))
+async function check(manual){
+ try{
+ const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
+ const data=await res.json()
+ if(data.version!==version&&/^\d+\.\d+\.\d+$/.test(data.version)){
+ update.textContent='↓ Download update · '+data.version
+ trigger.title='Update '+data.version;trigger.classList.add('hasUpdate');if(manual&&confirm('अपडेट डाउनलोड करके पेज फिर खोलें? / Reload '+data.version+'?')){const u=new URL(location.href);u.searchParams.set('release',data.version);location.replace(u)}
+ }else if(manual)alert('YaroChat '+version+' · Up to date')
+ }catch{if(manual)alert('अपडेट जाँच नहीं हो सकी / Check connection')}
+}
+update.textContent='YaroChat '+version+' · संवाद  ↻';check(false)
+const root='act-info act-select m-profile m-search requestAccess ycGroup ycSettings ycMore ycExit'.split(' ')
+const cfg='ycSound chooseMenu analyticsOption act-rules act-lock act-logout ycUpdate'.split(' ')
+menu.prepend(back);menu.append($('ycExit'))
+function page(p){
+ more.textContent=label('More','और विकल्प','आणखी')+'   ›'
+ settings.textContent=label('Settings','सेटिंग्स','सेटिंग्ज')+'   ›'
+ group.textContent=label('Request new group','नए ग्रुप का अनुरोध','नवीन गटाची विनंती')
+ back.textContent='‹  '+(p==='settings'?settings:more).textContent.slice(0,-1)
+ for(const el of menu.children){
+ let t=root.includes(el.id)?'main':cfg.includes(el.id)||el.matches('.lang-row,:has(#palette)')?'settings':'more'
+ el.classList.toggle('ycHide',el===back?p==='main':t!==p)
+ }
+ menu.scrollTop=0
+}
+trigger.addEventListener('click',()=>page('main'));page('main')
+syncActionBtn()
+if(!desk){
+ const scan=$('att-scan')
+ const sc=add('scanMore',()=>{menu.classList.remove('open');if(access.photo&&!blocked)scan.click();else $('requestAccess').click()})
+ sc.textContent='Scan QR';scan.classList.add('ycHide')
+}
+const room=()=>desk?currentRoom:getRoomId()
+let busy=false
+window.recordNote=async()=>{
+ if(busy||!room())return
+ busy=true
+ const target=room(),bar=$('rec-bar'),valid=()=>room()===target&&(desk?pinUnlocked:access.audio&&!blocked)
+ let stream,ctx,int,url,recorder,save=false,parts=[],seconds=0
+ const player=new Audio()
+ function silence(){player.pause();if(url)URL.revokeObjectURL(url);url=null}
+ function clean(){
+  clearInterval(int);silence();stream?.getTracks().forEach(t=>t.stop());ctx?.close()
+  window.removeEventListener('pagehide',discard);bar.classList.remove('recordNow','open');bar.replaceChildren();busy=false
+ }
+ function discard(){save=false;if(recorder&&recorder.state!=='inactive')recorder.stop();else clean()}
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+  if(!valid())return clean()
+  recorder=new MediaRecorder(stream,{audioBitsPerSecond:48000})
+  const time=document.createElement('strong'),wave=document.createElement('canvas'),g=wave.getContext('2d')
+  wave.height=60;wave.width=480;time.textContent='0:00'
+  const trash=btn('',discard),submit=btn('',()=>{save=true;recorder.stop()})
+  trash.innerHTML=icon('trash');trash.title='Delete';trash.style.color='#ef4461';submit.innerHTML=icon('send');submit.title='Send'
+  const listen=btn('▶',()=>{if(!player.paused)return player.pause();silence();url=URL.createObjectURL(new Blob(parts,{type:recorder.mimeType}));player.src=url;player.play().catch(()=>alert('Preview unavailable'))})
+  listen.hidden=true;listen.title='Play';player.onplay=()=>listen.textContent='Ⅱ';player.onpause=()=>listen.textContent='▶'
+  const pause=btn('Ⅱ  Pause',()=>{
+   silence()
+   if(recorder.state==='recording'){recorder.pause();recorder.requestData();pause.textContent='●  Resume';listen.hidden=false}
+   else if(seconds<90){recorder.resume();pause.textContent='Ⅱ  Pause';listen.hidden=true}
+  })
+  const top=document.createElement('div');top.className='recTop';top.append(listen,wave,time)
+  bar.replaceChildren(top,trash,pause,submit);bar.classList.add('recordNow')
+  recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
+  recorder.onstop=()=>{
+   clean()
+   if(!save||!parts.length||!valid())return
+   const r=new FileReader()
+   r.onload=()=>{if(!valid())return;pendingAudio=r.result
+    const aud=$('prev-aud')||$('preview-audio');aud.src=pendingAudio;aud.style.display='block';pName.textContent='Voice'
+    if(desk)pBar.classList.add('open');else pBar.style.display='flex'
+    syncActionBtn();send()
+   }
+   r.readAsDataURL(new Blob(parts,{type:recorder.mimeType}))
+  }
+  ctx=new AudioContext();const analyser=ctx.createAnalyser();ctx.createMediaStreamSource(stream).connect(analyser)
+  const data=new Uint8Array(analyser.fftSize),history=Array(80).fill(2)
+  recorder.start(500);window.addEventListener('pagehide',discard)
+  let last=performance.now()
+  int=setInterval(()=>{
+   if(!valid())return discard()
+   const now=performance.now(),dt=now-last;last=now
+   if(recorder.state!=='recording')return
+   seconds+=dt/1000
+   time.textContent=Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')
+   if(seconds>=90){pause.click();pause.disabled=true;pause.textContent='90s';return}
+   analyser.getByteTimeDomainData(data);history.shift();history.push(Math.min(56,Math.max(...data)-Math.min(...data)+2))
+   g.clearRect(0,0,480,60);g.fillStyle='#18ab87';history.forEach((h,i)=>g.fillRect(i*6,30-h/2,4,h))
+  },80)
+ }catch(e){clean();alert('Microphone unavailable / माइक की अनुमति जाँचें')}
+}
+const picker=$(desk?'img-inp':'img-input');picker.multiple=true
+picker.onchange=async()=>{
+ const files=Array.from(picker.files),target=room();picker.value=''
+ if(!files.length)return
+ if(files.length>10||files.some(f=>!f.type.startsWith('image/')||f.size>15000000))return alert('अधिकतम 10 फोटो · 15 MB each')
+ if(pendingFile||pendingAudio||pendingImg)return alert('पहले पिछला अटैचमेंट हटाएँ / Clear previous attachment')
+ const box=sheetBox('Photos · '+files.length),gallery=document.createElement('div'),caption=document.createElement('input')
+ gallery.className='ycGallery';caption.placeholder='Add a caption…';caption.value=input.value
+ box.append(gallery,caption);const items=[]
+ const remove=btn('',()=>{items.filter(i=>i.skip).forEach(i=>i.el.remove());for(let i=items.length-1;i>=0;i--)if(items[i].skip)items.splice(i,1);refresh()})
+ remove.innerHTML=icon('trash');remove.title='Delete'
+ const go=btn('',async()=>{
+  go.disabled=remove.disabled=caption.disabled=true;gallery.inert=true
+  while(items.length&&box.open&&room()===target){
+   const ok=await send({imageUrl:items[0].data,text:caption.value})
+   if(!ok)break
+   items.shift().el.remove();caption.value='';input.value='';refresh()
+  }
+  if(!items.length||room()!==target)box.close()
+  go.disabled=remove.disabled=caption.disabled=false;gallery.inert=false
+ })
+ function refresh(){let n=0;items.forEach(i=>{i.el.dataset.num=i.skip?'×':++n;i.el.style.opacity=i.skip?.4:1});go.textContent='➤ Send · '+n;go.disabled=!n||n!==items.length;remove.disabled=n===items.length;if(!items.length)box.close()}
+ try{
+  for(const f of files){
+   if(!box.open)return
+   const im=await createImageBitmap(f),c=document.createElement('canvas'),ratio=Math.min(1,1100/Math.max(im.width,im.height))
+   c.width=im.width*ratio;c.height=im.height*ratio;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close()
+   const data=c.toDataURL('image/jpeg',.78),el=btn('',()=>{item.skip=!item.skip;refresh()}),item={data,el}
+   el.style.backgroundImage='url('+data+')';items.push(item);gallery.append(el);refresh()
+  }
+  box.append(btn('Cancel',()=>box.close()),remove,go)
+ }catch{box.close();alert('Photo could not be opened')}
+}
+const reactions=['👍','❤️','😂','😮','😢','🙏','🎉']
+window.paintReaction=(node,m)=>{
+ if(!node)return
+ let tag=node.querySelector('.reactTag')
+ if(!tag){tag=document.createElement('div');tag.className='reactTag';node.append(tag)}
+ tag.textContent=[m?.reactions?.visitor,m?.reactions?.admin].filter(v=>reactions.includes(v)).join(' ')
+}
+window.reactMenu=(d,id,key,del)=>{
+ document.querySelector('.ycReact')?.remove()
+ const pop=document.createElement('div');pop.className='ycReact';document.body.append(pop);d.classList.add('selected')
+ const close=()=>{pop.remove();d.classList.remove('selected');document.removeEventListener('pointerdown',outside,true)}
+ const outside=e=>{if(!pop.contains(e.target))close()}
+ document.addEventListener('pointerdown',outside,true)
+ for(const x of reactions)pop.append(btn(x,async()=>{
+  close();if(room()!==id)return
+  try{await db.ref(DB_ROOT+'/'+id+'/messages/'+key+'/reactions/'+(desk?'admin':'visitor')).transaction(old=>old===x?null:x)}catch{alert('Reaction unavailable')}
+ }))
+ const trash=btn('',()=>{close();if(room()===id)del()});trash.title='Delete';trash.innerHTML=icon('trash');pop.append(trash)
+ pop.style.top=Math.min(innerHeight-58,Math.max(6,d.getBoundingClientRect().top-54))+'px'
+}
+if(desk&&window.visualViewport){
+ const fit=()=>{if(visualViewport.scale===1)$('app').style.height=visualViewport.height+'px'}
+ visualViewport.addEventListener('resize',fit);fit()
+}
+const clear=$('clear-media')||$('clear-prev')
+clear.innerHTML=icon('trash');clear.title='Delete'
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false)})
+
+})();
+</script>
 </body>
 </html>
