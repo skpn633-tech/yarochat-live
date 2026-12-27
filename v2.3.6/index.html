@@ -297,7 +297,7 @@ body #att-scan.ycHide{display:none!important}
 #preview-name{min-width:0}
 
 #reg-gate.restoring .reg-shell{display:none}
-.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.6';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
+.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.7';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
 body .version23{font-size:12px;flex:none}
 body #v-menu{width:min(222px,66vw)!important;max-height:min(80dvh,calc(100dvh - 85px))!important;padding:5px!important;border-radius:15px!important}
 body #v-menu>button{font-size:16px!important;line-height:1.35!important;padding:9px 11px!important;min-height:43px;overflow-wrap:anywhere}
@@ -884,7 +884,7 @@ body .hdr-actions #hdr-phone-btn,body .hdr-actions #hdr-video-btn{color:#09854e!
       }
       const loading=document.createElement('button')
       loading.className='reg-primary-btn'
-      loading.textContent='YaroChat · v2.3.6 …'
+      loading.textContent='YaroChat · v2.3.7 …'
       loading.onclick=()=>location.reload()
       gate.prepend(loading);gate.classList.add('restoring')
       const retry=()=>loading.textContent='फिर कोशिश करें · Retry ↻'
@@ -1602,21 +1602,57 @@ const full235=add('full235',async()=>{
  catch{alert(label('Install from the browser menu for full screen','पूरी स्क्रीन के लिए ब्राउज़र मेन्यू से ऐप इंस्टॉल करें','पूर्ण स्क्रीनसाठी ब्राउझर मेनूमधून अ‍ॅप इन्स्टॉल करा'))}
 })
 menu.append(full235,logout24)
-const version='2.3.6',update=add('ycUpdate',()=>check(true))
-async function check(manual){
+const version='2.3.7',update=add('ycUpdate',()=>check(true))
+let apkVersion='2.3.7',lastTouch237=0,loading237=false
+const valid237=v=>typeof v==='string'&&/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(v)
+const apkBtn237=desk?null:add('apk237',()=>{
+ const link=document.createElement('a')
+ link.href='./YaroChat-Live-'+apkVersion+'.apk';link.download='YaroChat-Live-'+apkVersion+'.apk';link.click()
+})
+function apkLabel237(){if(apkBtn237)apkBtn237.textContent='↓ Live APK · v'+apkVersion}
+apkLabel237()
+for(const ev of ['input','keydown','pointerdown','change'])document.addEventListener(ev,()=>lastTouch237=Date.now(),true)
+function busy237(){
+ return window.inCall237||document.hidden||!!pendingImg||!!pendingAudio||!!pendingFile||
+ !!document.querySelector('dialog[open],#rec-bar.recordNow,#rec-bar.open,#call-screen.open,#ring-modal.open,#reg-gate:not(.hidden) #reg-form-view.active')||
+ ['vc-full','vc-ring','rec-bar'].some(id=>document.getElementById(id)?.getClientRects().length)||
+ [...document.querySelectorAll('input,textarea,[contenteditable=true]')].some(n=>n.getClientRects().length&&!['checkbox','radio','color','range','button','submit'].includes(n.type)&&String(n.value||n.innerText||'').trim())
+}
+async function check(manual=false,resumed=false){
  try{
- const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
+ const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ if(!res.ok)throw Error()
  const data=await res.json()
- if(data.version.localeCompare(version,'en',{numeric:true})>0&&/^\d+\.\d+\.\d+$/.test(data.version)){
- update.textContent='↓ Download update · '+data.version
- let bar=document.getElementById('release236')
- if(!bar){bar=document.createElement('button');bar.id='release236';bar.style.cssText='position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:99999;background:#093eca;color:white;font-weight:bold;padding:12px;border-radius:24px;border:none;white-space:nowrap';bar.onclick=()=>check(true);document.body.append(bar)}
- bar.textContent='↓ YaroChat '+data.version+' · Update'
- trigger.title='Update '+data.version;trigger.classList.add('hasUpdate');if(manual&&confirm('अपडेट डाउनलोड करके पेज फिर खोलें? / Reload '+data.version+'?')){const u=new URL(location.href);u.searchParams.set('release',data.version);location.replace(u)}
- }else if(manual)alert('YaroChat '+version+' · Up to date')
+ if(!valid237(data.version))throw Error()
+ if(valid237(data.apkVersion)){apkVersion=data.apkVersion;apkLabel237()}
+ if(data.version.localeCompare(version,'en',{numeric:true})<=0){
+ if(manual)alert('YaroChat '+version+' · Up to date')
+ return
+ }
+ const title='↑ YaroChat v'+data.version+' · Update'
+ update.textContent=title;trigger.title=title;trigger.classList.add('hasUpdate')
+ let bar=document.getElementById('release237')
+ if(!bar){
+ bar=document.createElement('button');bar.id='release237'
+ bar.style.cssText='position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:180;background:#075e54;color:white;font-weight:bold;padding:10px 15px;border-radius:24px;border:none;white-space:nowrap'
+ bar.onclick=()=>check(true);document.body.append(bar)
+ }
+ bar.textContent=title
+ if(busy237()){if(manual)alert('पहले कॉल या रिकॉर्डिंग समाप्त करें और अधूरा संदेश या फॉर्म पूरा करें। / Finish the current task first.');return}
+ if(loading237)return
+ const url=new URL(location.href)
+ if(manual){
+ if(!confirm('अपडेट खोलें? / Load '+data.version+'?'))return
+ }else if(!resumed||Date.now()-lastTouch237<5000||url.searchParams.get('release')===data.version)return
+ if(busy237()||loading237)return
+ loading237=true;url.searchParams.set('release',data.version);url.searchParams.set('refresh',Date.now())
+ location.replace(url.href)
  }catch{if(manual)alert('अपडेट जाँच नहीं हो सकी / Check connection')}
 }
-update.textContent='YaroChat '+version+'  ↻';check(false);window.addEventListener('pageshow',()=>check(false));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false)})
+update.textContent='YaroChat '+version+'  ↻'
+window.addEventListener('pageshow',()=>check(false,true))
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false,true)})
+setInterval(()=>{if(!document.hidden)check(false)},300000)
 const root='logout24 full235 requestQueue act-info act-select m-profile m-search requestAccess myDevices236 ycGroup ycSettings ycMore ycExit'.split(' ')
 const alertBtn24=add('alerts24',async()=>{
  if(alerts24()){await push236(false).catch(()=>{});localStorage.removeItem(alertKey24);clearRing24()}
@@ -1630,7 +1666,7 @@ const alertBtn24=add('alerts24',async()=>{
  }
  page('settings')
 })
-const cfg='alerts24 logout24 loc24 ycSound chooseMenu act-rules act-lock act-logout ycUpdate'.split(' ')
+const cfg='alerts24 logout24 loc24 ycSound chooseMenu act-rules act-lock act-logout ycUpdate apk237'.split(' ')
 menu.prepend(back);menu.append(group.isConnected?group:settings,settings,more,full235,logout24,$('ycExit'))
 function page(p){
  $('ycExit').textContent=label('Exit','बाहर निकलें','बाहेर पडा')
@@ -1998,7 +2034,7 @@ if(desk&&window.visualViewport){
 }
 const clear=$('clear-media')||$('clear-prev')
 clear.innerHTML=icon('trash');clear.title='Delete'
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false)})
+
 
 })();
 ;
@@ -2044,7 +2080,7 @@ async function push236(on){
  const {key}=await api236('pushKey')
  if(!key)throw Error('Push service unavailable')
  if(!sub)sub=await sw.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
- await api236('subscribe',{subscription:sub,version:'2.3.6'})
+ await api236('subscribe',{subscription:sub,version:'2.3.7'})
 }
 let alertAt236=0
 document.addEventListener('visibilitychange',()=>{
@@ -2080,7 +2116,7 @@ function callUI236(){
  }
  bubble.onclick=restore
  window.callState236=(on,audio=false)=>{
-  active=on;voice=audio
+  window.inCall237=on;active=on;voice=audio
   if(!active){clear();if(document.pictureInPictureElement===video)document.exitPictureInPicture().catch(()=>{})}
   refresh()
  }
