@@ -256,6 +256,45 @@ body #att-scan.ycHide{display:none!important}
 #reg-welcome-view{padding:0}
 }
  .wrap[inert]{display:none!important}
+#v-menu{top:var(--menuY,58px);right:var(--menuX,8px);max-height:min(78dvh,calc(var(--vh,100dvh) - 74px))!important;transform-origin:top right}
+#v-menu button:not(.ycHide){border-radius:10px}
+#v-menu #ycSettings{justify-content:flex-start;align-items:center;display:flex}
+#v-menu #ycSettings.ycHide{display:none!important}
+#ycSettings:before{content:'⚙';font:20px system-ui;margin-right:10px;vertical-align:middle}
+#ycSettings,#requestQueue{border-top:1px solid #81948633!important}
+#ycBack{position:sticky;top:-6px;background:var(--ycBg)!important;z-index:1}
+#v-menu .menu-row:has(#palette){padding:12px}
+#v-menu select{max-width:55%}
+.hdr-left>div{flex:1;min-width:0}
+.version23{font:600 10px system-ui;color:#08735d;background:#dcf4e9;border-radius:6px;padding:2px 5px;white-space:nowrap}
+.hdr-left .name23{display:flex;align-items:center;gap:5px}
+#hdr-title{min-width:0}
+@media(max-width:370px){.name23{flex-wrap:wrap;gap:1px!important}#hdr-title{font-size:14px!important}.hdr-actions{gap:0!important}}
+.profile23{padding:18px;max-height:86dvh}
+.profile23 img{width:72px;height:72px;border-radius:50%;display:block;margin:auto;object-fit:cover}
+.profile23 label,.details23 label{display:block;margin:10px 0;font-weight:600;font-size:13px}
+.profile23 input:not([hidden]),.details23 input{width:100%;display:block;border:1px solid #879a954d;border-radius:11px;font:16px system-ui;background:transparent;color:inherit;padding:10px;margin-top:4px}
+.reqCard{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #82969450;padding-top:9px}
+.reqCard strong,.requestState{display:block;width:100%;font-size:13px;margin-top:6px}
+.reqCard button,.yc-dialog .reqCard button{background:#04765b;color:white;flex:1;font-size:13px;padding:10px 5px;border:none;border-radius:10px;margin:0}
+.reqCard button:last-child,.yc-dialog .reqCard button:last-child{color:#be3847;background:#fce6e6}
+.yc-dialog button:disabled{opacity:.55}
+#results23{font-size:14px;text-align:center;color:var(--ycInk);background:var(--ycBg);padding:14px;border-radius:14px;margin:12px}
+#messages{min-height:0}
+#messages:has(#msg-stream:empty) #welcome-card{margin-block:auto;align-self:center;width:min(100%,440px);padding:22px 18px;border-radius:22px;border:1px solid #6387772b;text-align:center;box-shadow:0 6px 26px #143b3210}
+#messages:has(#msg-stream:empty) #welcome-card:before{content:"";display:block;background:url('./yarochat-192.png') center/contain;width:54px;height:54px;border-radius:50%;margin:0 auto 12px}
+#welcome-title{font-size:17px}
+#welcome-sub{margin:7px auto 15px!important;line-height:1.5}
+#faq-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#faq-opts button{border-radius:12px;background:#00a88410;border-color:#00875c40;color:var(--ycInk);min-height:42px;font-size:13px}
+#messages:has(#msg-stream:not(:empty)) #welcome-card,#search-bar.open~#messages #welcome-card{display:none}
+#msg-stream{flex-shrink:0}
+#messages:has(#msg-stream:not(:empty)) #msg-stream{margin-top:auto}
+#attach-sheet .attach-grid button span{overflow-wrap:anywhere}
+#attach-sheet .attach-grid button.needsAccess>div:after{content:'+';font:bold 13px system-ui;color:#097e64;position:absolute;right:5px}
+#attach-sheet .attach-grid button>div{position:relative}
+#preview-bar{flex-shrink:0}
+#preview-name{min-width:0}
 </style>
 </head>
 <body>
@@ -506,7 +545,7 @@ body #att-scan.ycHide{display:none!important}
     const normPhone = (p) => String(p || "").replace(/\D/g,"").slice(-10);
     const getRoomId = () => "visitor_"+store.anonId;
 
-    const banner = document.getElementById("banner"), setBanner = (m, c="ok") => { banner.textContent = m; banner.className = c; };
+    const banner = document.getElementById("banner"), setBanner = (m, c="ok") => { clearTimeout(banner.timer);banner.textContent=m;banner.className=c;if(c==='ok')banner.timer=setTimeout(()=>banner.className='',2400); };
     const msgInp = document.getElementById("msg-input");
     let adminOnline = false, autoReplyEnabled = true, adminReadAt = 0;
     const msgNodes = new Map();
@@ -580,7 +619,7 @@ body #att-scan.ycHide{display:none!important}
     function applyLang() {
       const t = I18N[store.lang] || I18N["en-IN"];
       document.documentElement.lang = store.lang;
-      document.getElementById("hdr-title").textContent = "YaroChat Live";
+      document.getElementById("hdr-title").textContent=store.name||"YaroChat Live";
       document.getElementById("status-text").textContent = "yeskpn.in";
       document.getElementById("welcome-title").textContent = t.welcome; document.getElementById("welcome-sub").textContent = t.sub; msgInp.placeholder = t.ph;
       ["profile","group","autofill","search","qr","settings","backup","keep","clear","site"].forEach((k) => { const el = document.getElementById("m-"+k); if (el) el.textContent = t[k]; });
@@ -789,13 +828,13 @@ body #att-scan.ycHide{display:none!important}
         }catch(e){errEl.textContent="रजिस्ट्रेशन सेव नहीं हुआ / Registration failed";return}
         finally{regButton.disabled=false}
         if(!registered())return
-        applyLang();updateSummary();unlockChat();attachRoom();liveStats("sign_up");
+        applyLang();paintProfile();renderFaqs();updateSummary();unlockChat();attachRoom();liveStats("sign_up");
         setBanner(r.done, "ok");
       };
     })();
 
     const faqs = [{ q:"Plans & Subscriptions", a:"Plan request logged." }, { q:"Today's Offers", a:"Offer request logged." }, { q:"QR Code / Payment", a:"Open Menu -> UPI QR / Pay." }];
-    function renderFaqs() { const box = document.getElementById("faq-opts"); box.innerHTML = ""; faqs.slice(0,3).forEach((f) => { const b = document.createElement("button"); b.type="button"; b.className="opt-btn"; b.textContent=f.q; b.onclick=()=>sendMsg({ text:f.q, autoReply:f.a }); box.appendChild(b); }); const ob = document.createElement("button"); ob.type="button"; ob.className="opt-btn"; ob.textContent="Other"; ob.onclick=()=>document.getElementById("faq-box").classList.toggle("open"); box.appendChild(ob); }
+    function renderFaqs() { const box = document.getElementById("faq-opts"); box.innerHTML = ""; faqs.slice(0,3).forEach((f) => { const b = document.createElement("button"); b.type="button"; b.className="opt-btn"; b.textContent=({'hi-IN':['प्लान और सदस्यता','आज के ऑफर','QR और भुगतान'],'mr-IN':['योजना व सदस्यत्व','आजच्या ऑफर','QR व पेमेंट']})[store.lang]?.[faqs.indexOf(f)]||f.q; b.onclick=()=>sendMsg({text:b.textContent,autoReply:f.a}); box.appendChild(b); }); const ob = document.createElement("button"); ob.type="button"; ob.className="opt-btn"; ob.textContent=store.lang==="hi-IN"?"अन्य सवाल":store.lang==="mr-IN"?"इतर प्रश्न":"Other"; ob.onclick=()=>document.getElementById('msg-input').focus(); box.appendChild(ob); }
     renderFaqs();
     document.getElementById("close-welcome").onclick = () => { document.getElementById("welcome-card").style.display = "none"; };
     document.getElementById("back-btn").onclick = () => { if (window.history.length > 1) window.history.back(); };
@@ -807,21 +846,10 @@ body #att-scan.ycHide{display:none!important}
     vMenu.querySelectorAll("[data-lang]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); store.lang = b.dataset.lang; saveStore(); applyLang(); }; });
     vMenu.querySelectorAll("[data-theme]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); applyTheme(b.dataset.theme); }; });
 
-    document.getElementById("m-profile").onclick = () => { vMenu.classList.remove("open"); document.getElementById("v-name").value = store.name; document.getElementById("v-phone").value = store.phone; setupBox.classList.toggle("open"); };
-    document.getElementById("v-phone").readOnly=true;
-    document.getElementById("save-profile").onclick=async()=>{
-      const name=document.getElementById("v-name").value.trim()
-      if(!registered()||!validName(name)||document.getElementById("v-phone").value!==store.phone)return alert('सही नाम दर्ज करें / Enter a valid name')
-      try{
-        await db.ref(DB_ROOT+'/'+getRoomId()+'/meta').update({visitorName:name,visitorPhone:store.phone?'+91'+store.phone:'',updatedAt:Date.now()})
-        store.name=name;saveStore();sessionStorage.setItem(sessionKey,signature());approved=signature()
-        applyLang();setupBox.classList.remove('open')
-      }catch{alert('प्रोफाइल सेव नहीं हुई / Save failed')}
-    };
-
-    document.getElementById("m-search").onclick = () => { vMenu.classList.remove("open"); searchBar.classList.toggle("open"); };
-    document.getElementById("search-input").oninput = (e) => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#msg-stream .msg").forEach((el) => { el.style.display = !q || el.innerText.toLowerCase().includes(q) ? "" : "none"; }); };
-    document.getElementById("close-search").onclick = () => { searchBar.classList.remove("open"); document.querySelectorAll("#msg-stream .msg").forEach((el) => el.style.display = ""); };
+    document.getElementById("m-search").onclick = () => { vMenu.classList.remove("open"); if(searchBar.classList.contains("open"))ui("close-search").click();else {searchBar.classList.add("open");ui("search-input").focus()} };
+    const empty23=document.createElement('div');empty23.id='results23';empty23.hidden=true;document.getElementById('msg-stream').before(empty23)
+    document.getElementById("search-input").oninput = (e) => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#msg-stream .msg").forEach((el) => { el.style.display = !q || el.innerText.toLowerCase().includes(q) ? "" : "none"; });empty23.textContent=tr('No results','कोई परिणाम नहीं','निकाल सापडला नाही');empty23.hidden=!q||Array.from(document.querySelectorAll('#msg-stream .msg')).some(el=>el.style.display!=='none'); };
+    document.getElementById("close-search").onclick = () => { empty23.hidden=true;ui("search-input").value="";searchBar.classList.remove("open"); document.querySelectorAll("#msg-stream .msg").forEach((el) => el.style.display = ""); };
     document.getElementById("m-settings").onclick = () => { vMenu.classList.remove("open"); document.getElementById("settings-modal").classList.add("open"); };
     document.getElementById("close-settings").onclick = () => document.getElementById("settings-modal").classList.remove("open");
     document.getElementById("join-group-btn").onclick = () => { store.customRoom = document.getElementById("group-room-inp").value.trim().replace(/\s+/g,"_"); saveStore(); attachRoom(); document.getElementById("settings-modal").classList.remove("open"); };
@@ -851,14 +879,14 @@ body #att-scan.ycHide{display:none!important}
     msgInp.oninput = syncActionBtn;
     const resetMedia = () => { pendingImg = pendingFile = pendingAudio = null; pThumb.style.display = pAudio.style.display = pBar.style.display = "none"; syncActionBtn(); };
     document.getElementById("clear-media").onclick = resetMedia;
-    document.getElementById("att-doc").onclick = () => { sheet.classList.remove("open"); fileInput.click(); };
-    document.getElementById("att-photo").onclick = () => { sheet.classList.remove("open"); imgInput.click(); };
+    document.getElementById("att-doc").onclick = () => { sheet.classList.remove("open"); if(!access.file)return requests(["file"]);fileInput.click(); };
+    document.getElementById("att-photo").onclick = () => { sheet.classList.remove("open"); if(!access.photo)return requests(["photo"]);imgInput.click(); };
     document.getElementById("att-cam").onclick = () => { sheet.classList.remove("open"); camInput.click(); };
     document.getElementById("cam-btn").onclick = () => !blocked && (access.photo?camInput.click():ui("requestAccess").click());
     document.getElementById("att-loc").onclick = () => { sheet.classList.remove("open"); navigator.geolocation?.getCurrentPosition((p) => sendMsg({ lat:p.coords.latitude.toFixed(6), lng:p.coords.longitude.toFixed(6), text:"Location" })); };
     const handleImage = (f) => { if (!f) return; const r = new FileReader(); r.onload = (ev) => { const im = new Image(); im.onload = () => { const s = im.width > 800 ? 800/im.width : 1, c = document.createElement("canvas"); c.width = im.width*s; c.height = im.height*s; c.getContext("2d").drawImage(im,0,0,c.width,c.height); pendingImg = c.toDataURL("image/jpeg",0.72); pThumb.src = pendingImg; pThumb.style.display = "block"; pName.textContent = f.name; pBar.style.display = "flex"; syncActionBtn(); }; im.src = ev.target.result; }; r.readAsDataURL(f); };
     imgInput.onchange = (e) => handleImage(e.target.files?.[0]); camInput.onchange = (e) => handleImage(e.target.files?.[0]);
-    fileInput.onchange = (e) => { const f = e.target.files?.[0]; if (!f || f.size > 900*1024) return; const r = new FileReader(); r.onload = () => { pendingFile = { name:f.name, data:r.result }; pName.textContent = f.name; pBar.style.display = "flex"; syncActionBtn(); }; r.readAsDataURL(f); };
+    fileInput.onchange = (e) => { const f = e.target.files?.[0]; e.target.value='';if(!f)return;if(f.size>900*1024)return alert('अधिकतम फ़ाइल आकार / Maximum file size 900 KB');if(pendingImg||pendingAudio)return alert('पहले पिछला अटैचमेंट हटाएँ / Clear previous attachment'); const r = new FileReader(); r.onload = () => { pendingFile = { name:f.name, data:r.result }; pName.textContent = f.name; pBar.style.display = "flex"; syncActionBtn(); }; r.readAsDataURL(f); };
 
     const recBar = document.getElementById("rec-bar"), recTimer = document.getElementById("rec-timer");
     function toggleRecord(){window.recordNote()}
@@ -872,10 +900,13 @@ body #att-scan.ycHide{display:none!important}
     function applyAccess(meta){
       liveMeta=meta;clockLabel(meta);showAgent();
       access=meta.permissions||{};blocked=meta.banned===true;
-      const allow={voice:['hdr-phone-btn'],photo:['att-photo','att-cam'],file:['att-doc'],location:['att-loc'],video:['hdr-video-btn']};
+      const allow={voice:['hdr-phone-btn'],photo:['att-cam'],location:['att-loc'],video:['hdr-video-btn']};
       for(const [key,ids] of Object.entries(allow))for(const id of ids)
         document.getElementById(id).style.setProperty('display',access[key]&&!blocked?(id.startsWith('att')?'flex':'grid'):'none','important');
       msgInp.disabled=blocked||access.text===false;
+      for(const [id,k] of [['att-photo','photo'],['att-doc','file']]){
+        const b=document.getElementById(id);b.classList.toggle('needsAccess',!access[k]);b.disabled=blocked
+      }
       actionBtn.disabled=blocked;
       if(blocked)setBanner('Chat blocked / चैट बंद है','err');
       syncActionBtn();
@@ -909,9 +940,9 @@ body #att-scan.ycHide{display:none!important}
         d.addEventListener("touchstart",()=>{pressTimer=setTimeout(react,500)});
         for(const ev of ["touchmove","touchend","touchcancel"])d.addEventListener(ev,()=>clearTimeout(pressTimer));
         d.oncontextmenu=e=>{e.preventDefault();clearTimeout(pressTimer);react()};window.paintReaction(d,m);
-        msgNodes.set(key, d); stream.appendChild(d); document.getElementById("messages").scrollTop = 1e9;
+        renderDecision(d,m);msgNodes.set(key, d); stream.appendChild(d); document.getElementById("messages").scrollTop = 1e9;
       });
-      msgsRef.on("child_changed",s=>window.paintReaction(msgNodes.get(s.key),s.val()));
+      msgsRef.on("child_changed",s=>{const d=msgNodes.get(s.key);window.paintReaction(d,s.val());renderDecision(d,s.val())});
       msgsRef.on("child_removed", (s) => { msgNodes.get(s.key)?.remove(); msgNodes.delete(s.key); });
     }
 
@@ -925,7 +956,7 @@ body #att-scan.ycHide{display:none!important}
       }))return setBanner("Link blocked / लिंक की अनुमति नहीं है","err");
       if (!text && !img && !pendingFile && !audio && !extra.lat) return;
       const now = Date.now(), id = getRoomId();
-      try { await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", timed:true,senderRole:"visitor", createdAt:now }); await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), visitorEmail:store.email||"", visitorAddress:store.address||"", location:store.location||null, locationLabel:store.location?.label||"", sourceName:"yeskpn.in", sourceType:"website", lastMessage:text?"Message":(audio?"Audio":"Media"), updatedAt:now }); liveStats("chat_message_sent");helpDesk.sent(text);const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"]; const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : ""); if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.innerHTML = `<div>${reply}</div>`; document.getElementById("msg-stream").appendChild(b); } if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok");return true; } catch (e) { setBanner("Send failed: " + e.message, "err"); }
+      try { await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", timed:true,senderRole:"visitor", createdAt:now }); await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), visitorEmail:store.email||"", visitorAddress:store.address||"", location:store.location||null, locationLabel:store.location?.label||"", sourceName:"yeskpn.in", sourceType:"website", lastMessage:text?"Message":(audio?"Audio":"Media"), updatedAt:now }); liveStats("chat_message_sent");helpDesk.sent(text);const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"]; const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : ""); if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.textContent=reply; document.getElementById("msg-stream").appendChild(b); } if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok");return true; } catch (e) { setBanner("Send failed: " + e.message, "err"); }
     }
     document.getElementById("chat-form").onsubmit = (e) => { e.preventDefault(); sendMsg(); };
 
@@ -1078,12 +1109,85 @@ function expireTimed(){
 addEventListener('yc-room',()=>visitorPulse());document.addEventListener('visibilitychange',()=>visitorPulse());
 addEventListener('pagehide',()=>visitorPulse(false));applyAccess({});
 setInterval(()=>{visitorPulse();showAgent();expireTimed()},20000);
-ui('requestAccess').onclick=()=>{
- ui('v-menu').classList.remove('open');const box=sheetBox('अनुमति माँगें / Request access');
- for(const [key,title] of Object.entries({photo:'कैमरा / Photo',audio:'वॉइस / Voice note',voice:'ऑडियो कॉल / Voice call',video:'वीडियो कॉल / Video call',location:'स्थान / Location',file:'फ़ाइल / File',links:'लिंक / Links',group:'ग्रुप चैट / Group chat'}))
- if(!access[key])choice(box,title,()=>{const who=key==='group'?prompt('किसके साथ चैट करना चाहते हैं? / Member names'):'';if(key!=='group'||who)sendMsg({text:'अनुमति अनुरोध / Request — '+title+' '+who})});
- choice(box,'वापस · Back',()=>{})
-};
+const tr=(en,hi,mr)=>store.lang==='hi-IN'?hi:store.lang==='mr-IN'?mr:en
+const permissions={photo:['Photo','फोटो','फोटो'],audio:['Voice note','वॉइस मैसेज','व्हॉइस मेसेज'],voice:['Voice call','ऑडियो कॉल','ऑडिओ कॉल'],video:['Video call','वीडियो कॉल','व्हिडिओ कॉल'],location:['Location','लोकेशन','स्थान'],file:['File','फ़ाइल','फाईल'],links:['Links','लिंक','लिंक'],group:['Group chat','ग्रुप चैट','ग्रुप चॅट']}
+const requestLabel=k=>tr(...permissions[k])
+async function requestPermission(k,box){
+ if(!registered()||blocked)return
+ const who=k==='group'?prompt(tr('Member names','सदस्यों के नाम','सदस्यांची नावे'))?.trim().slice(0,150):''
+ if(k==='group'&&!who)return
+ const id=getRoomId(),time=Date.now(),node=db.ref(DB_ROOT+'/'+id+'/messages').push()
+ const text='अनुमति अनुरोध / Request — '+permissions[k][0]+(who?' · '+who:'')
+ const item={type:'request',requestKey:k,text,visitorName:store.name,visitorPhone:store.phone,senderRole:'visitor',createdAt:time,timed:true}
+ const patch={['messages/'+node.key]:item,'meta/lastMessage':text,'meta/updatedAt':time}
+ await db.ref(DB_ROOT+'/'+id).update(patch)
+ setBanner(tr('Request sent','अनुरोध भेजा गया','विनंती पाठवली'),'ok')
+}
+function requests(keys=Object.keys(permissions)){
+ vMenu.classList.remove('open');sheet.classList.remove('open')
+ const box=sheetBox(tr('Request access','अनुमति माँगें / Request access','परवानगी मागा'))
+ for(const k of keys){
+ const allowed=access[k]===true
+ const b=choice(box,requestLabel(k)+(allowed?' ✓':''),()=>requestPermission(k,box));b.dataset.request=k;b.disabled=allowed
+ }
+ choice(box,tr('Back','वापस','मागे'),()=>{})
+}
+ui('requestAccess').onclick=()=>requests()
+function renderDecision(d,m){
+ if(!d||!m||m.type!=='request'||!Object.hasOwn(permissions,m.requestKey))return
+ let tag=d.querySelector('.requestState')
+ if(!tag){tag=document.createElement('strong');tag.className='requestState';d.append(tag)}
+ tag.textContent=m.decision==='allow'?tr('Approved','मंज़ूर','मंजूर'):m.decision==='deny'?tr('Declined','अनुमति नहीं मिली','नाकारले'):tr('Pending','निर्णय बाकी है','प्रलंबित')
+}
+function paintProfile(){
+ const title=ui('hdr-title'),image=document.querySelector('.hdr-left img')
+ title.textContent=store.name||'YaroChat Live';title.title=title.textContent
+ image.src=store.avatar||'./yarochat-192.png?v=2'
+}
+function profile(){
+ if(!registered())return
+ vMenu.classList.remove('open');sheet.classList.remove('open')
+ const box=sheetBox(tr('My profile','मेरी प्रोफाइल','माझे प्रोफाइल'))
+ box.classList.add('profile23')
+ let avatar=store.avatar||''
+ const photo=document.createElement('img'),pick=document.createElement('input')
+ photo.src=avatar||'./yarochat-192.png?v=2';photo.alt='Profile'
+ pick.type='file';pick.accept='image/jpeg,image/png,image/webp';pick.hidden=true
+ box.append(photo,pick)
+ const edit=choice(box,tr('Change photo','फोटो बदलें','फोटो बदला'),()=>{})
+ edit.onclick=()=>pick.click()
+ const fields={}
+ for(const [key,label,type] of [['name',tr('Name','नाम','नाव'),'text'],['phone',tr('Mobile · +91','मोबाइल · +91','मोबाईल · +91'),'tel'],['email',tr('Email','ईमेल','ईमेल'),'email'],['address',tr('City / Address','शहर / पता','शहर / पत्ता'),'text']]){
+ const l=document.createElement('label'),f=document.createElement('input')
+ l.textContent=label;f.type=type;f.value=store[key]||'';f.id='profile-'+key;f.maxLength=key==='name'?60:180
+ if(type==='tel')f.inputMode='numeric'
+ l.append(f);box.append(l);fields[key]=f
+ }
+ const err=document.createElement('div');err.role='alert';err.style.color='#ce4545';box.append(err)
+ const fail=()=>tr('Check name, phone and email','नाम, 10 अंक का नंबर और ईमेल जाँचें','नाव, १० अंकी क्रमांक आणि ईमेल तपासा')
+ choice(box,tr('Cancel','वापस','मागे'),()=>{})
+ const save=choice(box,tr('Save changes','बदलाव सेव करें','बदल जतन करा'),async()=>{
+ const name=fields.name.value.trim(),phone=fields.phone.value.trim(),email=fields.email.value.trim(),address=fields.address.value.trim()
+ if(!validName(name)||(phone&&!validPhone(phone))||(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))throw Error(fail())
+ if(!registered()||blocked)throw Error('Access denied')
+ await db.ref(DB_ROOT+'/'+getRoomId()+'/meta').update({visitorName:name,visitorPhone:phone,visitorEmail:email,visitorAvatar:avatar,visitorAddress:address,updatedAt:Date.now()})
+ Object.assign(store,{name,phone,email,address,avatar});approved=signature();sessionStorage.setItem(sessionKey,approved);saveStore();paintProfile()
+ })
+ pick.onchange=async()=>{
+ const f=pick.files[0];if(!f)return
+ save.disabled=true;err.textContent=''
+ try{
+ if(f.size>10000000)throw Error()
+ const im=await createImageBitmap(f),c=document.createElement('canvas'),side=Math.min(im.width,im.height)
+ c.width=c.height=256;c.getContext('2d').drawImage(im,(im.width-side)/2,(im.height-side)/2,side,side,0,0,256,256);im.close()
+ avatar=c.toDataURL('image/jpeg',.85);photo.src=avatar
+ }catch{err.textContent='JPEG / PNG / WebP · max 10 MB'}finally{save.disabled=false}
+ }
+}
+for(const e of [ui('hdr-title'),document.querySelector('.hdr-left img')]){
+ e.tabIndex=0;e.role='button';e.style.cursor='pointer';e.onclick=profile;e.onkeydown=ev=>{if(['Enter',' '].includes(ev.key)){ev.preventDefault();profile()}}
+}
+ui('m-profile').onclick=profile;paintProfile()
 ui('back-btn').onclick=askExit;
 
 (()=>{
@@ -1096,7 +1200,7 @@ ui('back-btn').onclick=askExit;
  const back=el('back-to-welcome-btn');
  action.addEventListener('click',()=>document.querySelector('.reg-shell').prepend(lang));
  back.addEventListener('click',()=>{welcome.insertBefore(lang,action);el('reg-gate').scrollTop=0;update()});
- const policy={"en": [["Privacy Policy", "Terms of Service", "Account and data deletion", "Close", "Open support"], "YaroChat Live • yeskpn.in uses your optional name, +91 mobile number and email if supplied, messages and read status to run support chat. Your device stores preferences and login information. The admin can see your activity and online status. Entering a number does not verify ownership. Optional Google Analytics uses cookies and device information to count visits, registrations, messages sent and Utthara opens. Disable it in the menu.", "Photos, files, location, camera and microphone are optional. Device permission is required for capture. A call starts only after acceptance. Allow recording only if everyone agrees. You can revoke permissions in device settings.", "The service and its hosting providers process chat data. The admin can read direct chats. Group members and the admin can see group names and messages, including available earlier posts. Calls may reveal connection information to peers and relay services. External links have their own policies. Do not assume end-to-end encryption.", "New direct messages have a 24-hour timer unless changed. The server edition clears expired messages periodically. On Firebase, cleanup needs a connected client and may be delayed. Earlier messages, account details, abuse records, exported files and backups may remain.", "Use your own number and share only content you have permission to share. Never send passwords, PINs or OTPs. Do not impersonate others or send spam, abusive, illegal or harmful material. Report abuse to the admin. The admin may restrict access.", "Normal chat is available after registration. Group participation, media and calls depend on admin approval and device support. Features differ by version. Ask for consent before recording or sharing. This service is not for emergencies. By continuing you accept these terms and acknowledge the privacy notice.", "Ask YaroChat support at yeskpn.in to delete your account and associated data. Include the registered name and last four digits of your number. Never send an OTP or password. Identity checks may be required. Clearing messages or uninstalling does not delete your account. Records needed for safety or legal obligations may be retained."], "hi": [["गोपनीयता नीति", "सेवा की शर्तें", "खाता और डेटा हटाना", "बंद करें", "सहायता खोलें"], "YaroChat Live • yeskpn.in सहायता के लिए आपके दिए वैकल्पिक विवरण (नाम, +91 मोबाइल नंबर और ईमेल), संदेश और पढ़े जाने की स्थिति इस्तेमाल करता है। डिवाइस में पसंद और लॉगिन की जानकारी रहती है। एडमिन आपकी गतिविधि और ऑनलाइन स्थिति देख सकता है। नंबर दर्ज करने से उसके मालिक की पुष्टि नहीं होती। वैकल्पिक Google Analytics कुकी और डिवाइस की जानकारी से विज़िट, रजिस्ट्रेशन, संदेश भेजने और उत्तर चैट खोलने की गिनती करता है। मेन्यू से बंद करें।", "फ़ोटो, फ़ाइल, स्थान, कैमरा और माइक वैकल्पिक हैं। रिकॉर्ड करने के लिए डिवाइस की अनुमति चाहिए। कॉल स्वीकार करने पर ही जुड़ेगी। सभी की सहमति से ही रिकॉर्ड करें। डिवाइस सेटिंग में अनुमति वापस ले सकते हैं।", "सेवा और होस्टिंग प्रदाता चैट डेटा संभालते हैं। एडमिन निजी चैट पढ़ सकता है। ग्रुप के सदस्य और एडमिन नाम और उपलब्ध पुराने संदेश भी देख सकते हैं। कॉल में दूसरे व्यक्ति और रिले सेवा को कनेक्शन की जानकारी मिल सकती है। बाहरी लिंक की अपनी नीतियाँ हैं। एंड-टू-एंड एन्क्रिप्शन की गारंटी नहीं है।", "नए निजी संदेशों की अवधि 24 घंटे है। इसे बदल सकते हैं। सर्वर समय-समय पर पुराने संदेश हटाता है। Firebase संस्करण में सफ़ाई के लिए ऐप का जुड़ा होना ज़रूरी है, इसलिए देरी हो सकती है। पुराने संदेश, खाता विवरण, दुरुपयोग का रिकॉर्ड, डाउनलोड और बैकअप रह सकते हैं।", "अपना नंबर दें और वही सामग्री साझा करें जिसकी अनुमति है। पासवर्ड, PIN या OTP न भेजें। किसी और की पहचान, स्पैम, गाली, गैरकानूनी या नुकसानदेह सामग्री की मनाही है। शिकायत एडमिन को दें। एडमिन पहुँच रोक सकता है।", "रजिस्ट्रेशन के बाद सामान्य चैट मिलती है। ग्रुप, मीडिया और कॉल के लिए एडमिन की अनुमति और डिवाइस का समर्थन चाहिए। सुविधाएँ संस्करण के अनुसार बदलती हैं। रिकॉर्डिंग या साझा करने से पहले सहमति लें। यह आपातकालीन सेवा नहीं है। आगे बढ़कर आप शर्तें स्वीकार करते हैं और गोपनीयता नीति पढ़ने की पुष्टि करते हैं।", "खाता और संबंधित डेटा हटवाने के लिए yeskpn.in पर YaroChat सहायता से संपर्क करें। दर्ज नाम और नंबर के आखिरी चार अंक बताएँ। OTP या पासवर्ड न भेजें। पहचान की पुष्टि माँगी जा सकती है। संदेश हटाने या ऐप हटाने से खाता नहीं मिटता। सुरक्षा या कानूनी ज़रूरत के रिकॉर्ड रखे जा सकते हैं।"], "mr": [["गोपनीयता धोरण", "सेवा अटी", "खाते आणि माहिती हटवणे", "बंद करा", "मदत उघडा"], "YaroChat Live • yeskpn.in मदतीसाठी तुम्ही दिलेले ऐच्छिक तपशील (नाव, +91 मोबाइल क्रमांक आणि ईमेल), संदेश आणि वाचन स्थिती वापरते. पसंती आणि लॉगिन माहिती डिव्हाइसवर राहते. प्रशासक तुमची हालचाल आणि ऑनलाइन स्थिती पाहू शकतो. क्रमांक नोंदवल्याने मालकी सिद्ध होत नाही. ऐच्छिक Google Analytics कुकी आणि डिव्हाइस माहितीद्वारे भेटी, नोंदणी, संदेश आणि उत्तर चॅट उघडणे मोजते. मेनूमधून बंद करा.", "फोटो, फाइल, स्थान, कॅमेरा आणि माइक ऐच्छिक आहेत. रेकॉर्ड करण्यासाठी डिव्हाइसची परवानगी लागते. स्वीकारल्यावरच कॉल जोडला जातो. सर्वांची संमती घेऊनच रेकॉर्ड करा. सेटिंगमध्ये परवानग्या मागे घेता येतात.", "सेवा आणि होस्टिंग पुरवठादार चॅटची माहिती हाताळतात. प्रशासक खासगी चॅट वाचू शकतो. गटाचे सदस्य आणि प्रशासक नावे आणि उपलब्ध जुने संदेश पाहू शकतात. कॉलमध्ये दुसऱ्या व्यक्तीला आणि रिले सेवेला जोडणीची माहिती मिळू शकते. बाह्य दुव्यांची स्वतंत्र धोरणे आहेत. संपूर्ण एन्क्रिप्शनची हमी नाही.", "नवीन खासगी संदेश २४ तासांसाठी असतात. कालावधी बदलता येतो. सर्व्हर वेळोवेळी जुने संदेश काढतो. Firebase आवृत्तीत अॅप जोडलेले असावे लागते, त्यामुळे उशीर होऊ शकतो. जुने संदेश, खाते, गैरवापराच्या नोंदी, डाउनलोड व बॅकअप राहू शकतात.", "स्वतःचा क्रमांक वापरा आणि अनुमती असलेलाच मजकूर पाठवा. पासवर्ड, PIN, OTP पाठवू नका. खोटी ओळख, स्पॅम, शिवीगाळ, बेकायदेशीर किंवा हानिकारक मजकूर निषिद्ध आहे. प्रशासकाकडे तक्रार करा. प्रवेश रोखला जाऊ शकतो.", "नोंदणीनंतर सामान्य चॅट मिळते. गट, मीडिया व कॉलसाठी प्रशासकाची मंजुरी आणि योग्य डिव्हाइस आवश्यक आहे. सुविधा आवृत्तीनुसार बदलतात. रेकॉर्ड किंवा शेअर करण्यापूर्वी संमती घ्या. ही आपत्कालीन सेवा नाही. पुढे गेल्यावर तुम्ही अटी स्वीकारता आणि धोरण वाचल्याची पुष्टी करता.", "खाते व संबंधित माहिती काढण्यासाठी yeskpn.in वरील YaroChat मदतीशी संपर्क साधा. नाव आणि क्रमांकाचे शेवटचे चार अंक द्या. OTP किंवा पासवर्ड देऊ नका. ओळख तपासली जाऊ शकते. संदेश किंवा अॅप हटवल्याने खाते हटत नाही. सुरक्षा आणि कायद्यासाठी आवश्यक नोंदी राहू शकतात."], "ta": [["தனியுரிமைக் கொள்கை", "சேவை விதிமுறைகள்", "கணக்கு மற்றும் தரவை நீக்குதல்", "மூடு", "உதவி"], "YaroChat Live • yeskpn.in நீங்கள் விரும்பி வழங்கும் பெயர், +91 கைபேசி எண் மற்றும் மின்னஞ்சல், செய்திகள் மற்றும் படித்த நிலையை உதவிக்காகப் பயன்படுத்துகிறது. விருப்பங்களும் உள்நுழைவு விவரங்களும் சாதனத்தில் இருக்கும். நிர்வாகி உங்கள் செயல்பாட்டையும் இணைய நிலையையும் பார்க்கலாம். எண்ணை உள்ளிடுவது உரிமையை உறுதி செய்யாது. விருப்பமான Google Analytics குக்கிகள் மற்றும் சாதன விவரங்களால் வருகை, பதிவு, செய்தி அனுப்புதல், உத்தரா திறப்பைக் கணக்கிடுகிறது. மெனுவில் நிறுத்தலாம்.", "படங்கள், கோப்புகள், இருப்பிடம், கேமரா, மைக் விருப்பத்திற்குரியவை. பதிவு செய்யச் சாதன அனுமதி தேவை. ஏற்ற பிறகே அழைப்பு இணையும். அனைவரின் ஒப்புதலுடன் மட்டும் பதிவு செய்யவும். அமைப்புகளில் அனுமதியை நீக்கலாம்.", "சேவையும் ஹோஸ்டிங் வழங்குநர்களும் தரவைக் கையாளுவர். நிர்வாகி தனிப்பட்ட உரையாடலைப் படிக்கலாம். குழு உறுப்பினர்களும் நிர்வாகியும் பெயர்களையும் கிடைக்கும் பழைய செய்திகளையும் பார்க்கலாம். அழைப்பில் இணைப்பு விவரங்கள் பிறருக்கும் இடைநிலை சேவைக்கும் தெரியலாம். வெளி இணைப்புகளுக்குத் தனி விதிகள் உள்ளன. முழுமையான குறியாக்கத்திற்கு உத்தரவாதம் இல்லை.", "புதிய தனிச் செய்திகள் 24 மணி நேரம் இருக்கும். காலத்தை மாற்றலாம். சேவையகம் அவ்வப்போது நீக்கும். Firebase பதிப்பில் செயலி இணைந்திருக்க வேண்டும் என்பதால் தாமதமாகலாம். பழைய செய்திகள், கணக்கு விவரம், தவறான பயன்பாட்டு பதிவுகள், பதிவிறக்கங்கள் மற்றும் காப்புகள் இருக்கலாம்.", "உங்கள் எண்ணையும் அனுமதி பெற்ற உள்ளடக்கத்தையும் மட்டும் பயன்படுத்தவும். கடவுச்சொல், PIN, OTP அனுப்ப வேண்டாம். ஆள்மாறாட்டம், தேவையற்ற செய்திகள், அவமதிப்பு, சட்டவிரோத அல்லது தீங்கு விளைவிக்கும் தகவல்கள் தடை. நிர்வாகியிடம் புகார் அளிக்கவும். அணுகல் தடுக்கப்படலாம்.", "பதிவுக்குப் பிறகு உரையாடலாம். குழு, ஊடகம், அழைப்புகளுக்கு நிர்வாகியின் அனுமதியும் சாதன ஆதரவும் தேவை. பதிப்புக்கு ஏற்ப வசதிகள் மாறும். பதிவுக்கும் பகிர்வுக்கும் முன் சம்மதம் பெறவும். இது அவசரகாலச் சேவை அல்ல. தொடர்வதன் மூலம் விதிகளை ஏற்று கொள்கையைப் படித்ததை உறுதிப்படுத்துகிறீர்கள்.", "கணக்கையும் தரவையும் நீக்க yeskpn.in தளத்தில் YaroChat உதவியை அணுகவும். பெயரும் எண்ணின் கடைசி நான்கு இலக்கங்களும் அளிக்கவும். OTP அல்லது கடவுச்சொல் வேண்டாம். அடையாளம் சரிபார்க்கப்படலாம். செயலியை அல்லது செய்திகளை நீக்கினால் கணக்கு நீங்காது. சட்டம் மற்றும் பாதுகாப்புக்கான பதிவுகள் இருக்கலாம்."], "te": [["గోప్యతా విధానం", "సేవా నిబంధనలు", "ఖాతా మరియు డేటా తొలగింపు", "మూసివేయి", "సహాయం"], "YaroChat Live • yeskpn.in సహాయం కోసం మీరు ఐచ్ఛికంగా ఇచ్చే పేరు, +91 మొబైల్ నంబర్, ఇమెయిల్, సందేశాలు, చదివిన స్థితిని ఉపయోగిస్తుంది. ప్రాధాన్యతలు, లాగిన్ వివరాలు పరికరంలో ఉంటాయి. అడ్మిన్ మీ కార్యకలాపాలు, ఆన్‌లైన్ స్థితి చూడగలరు. నంబర్ నమోదు యాజమాన్యాన్ని నిర్ధారించదు. ఐచ్ఛిక Google Analytics కుకీలు, పరికర వివరాలతో సందర్శనలు, నమోదు, సందేశాలు, ఉత్తర చాట్ తెరవడాన్ని లెక్కిస్తుంది. మెనూలో ఆపవచ్చు.", "ఫోటోలు, ఫైళ్లు, స్థానం, కెమెరా, మైక్ ఐచ్ఛికం. రికార్డుకు పరికర అనుమతి అవసరం. అంగీకరించిన తర్వాతే కాల్ కలుస్తుంది. అందరి సమ్మతితోనే రికార్డు చేయండి. సెట్టింగ్‌లలో అనుమతి తీసేయవచ్చు.", "సేవ మరియు హోస్టింగ్ సంస్థలు డేటాను నిర్వహిస్తాయి. అడ్మిన్ వ్యక్తిగత చాట్ చదవగలరు. గ్రూపు సభ్యులు, అడ్మిన్ పేర్లు, అందుబాటులో ఉన్న పాత సందేశాలు చూడగలరు. కాల్‌లో కనెక్షన్ వివరాలు ఎదుటి వారికి, మధ్యవర్తి సేవకు తెలియవచ్చు. బయటి లింకులకు ప్రత్యేక విధానాలు ఉంటాయి. పూర్తి ఎన్‌క్రిప్షన్ హామీ లేదు.", "కొత్త వ్యక్తిగత సందేశాల వ్యవధి 24 గంటలు. మార్చుకోవచ్చు. సర్వర్ క్రమంగా తొలగిస్తుంది. Firebase సంస్కరణలో యాప్ కనెక్ట్ కావాలి కాబట్టి ఆలస్యం కావచ్చు. పాత సందేశాలు, ఖాతా, దుర్వినియోగ రికార్డులు, డౌన్‌లోడ్లు, బ్యాకప్‌లు మిగలవచ్చు.", "మీ నంబరును, అనుమతించిన సమాచారాన్ని మాత్రమే వాడండి. పాస్‌వర్డ్, PIN, OTP పంపకండి. ఇతరుల పేరు వాడటం, స్పామ్, దూషణ, చట్టవిరుద్ధ లేదా హానికర సమాచారం నిషేధం. అడ్మిన్‌కు ఫిర్యాదు చేయండి. ప్రవేశం ఆపవచ్చు.", "నమోదు తర్వాత చాట్ చేయవచ్చు. గ్రూపులు, మీడియా, కాల్స్‌కు అడ్మిన్ అనుమతి, పరికర మద్దతు అవసరం. సంస్కరణను బట్టి సదుపాయాలు మారుతాయి. రికార్డు లేదా షేర్ చేసే ముందు సమ్మతి తీసుకోండి. ఇది అత్యవసర సేవ కాదు. కొనసాగితే నిబంధనలు అంగీకరించి విధానం చదివినట్లు నిర్ధారిస్తారు.", "ఖాతా, డేటా తొలగించడానికి yeskpn.in లో YaroChat సహాయాన్ని సంప్రదించండి. పేరు, చివరి నాలుగు అంకెలు చెప్పండి. OTP లేదా పాస్‌వర్డ్ పంపకండి. గుర్తింపు తనిఖీ చేయవచ్చు. యాప్ లేదా సందేశాలు తీసేస్తే ఖాతా తొలగదు. చట్టం, భద్రతకు అవసరమైన రికార్డులు ఉంచవచ్చు."], "kn": [["ಗೌಪ್ಯತಾ ನೀತಿ", "ಸೇವಾ ನಿಯಮಗಳು", "ಖಾತೆ ಮತ್ತು ಡೇಟಾ ಅಳಿಸುವಿಕೆ", "ಮುಚ್ಚಿ", "ಸಹಾಯ"], "YaroChat Live • yeskpn.in ಸಹಾಯಕ್ಕಾಗಿ ನೀವು ಐಚ್ಛಿಕವಾಗಿ ನೀಡಿದ ಹೆಸರು, +91 ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಇಮೇಲ್, ಸಂದೇಶಗಳು ಮತ್ತು ಓದಿದ ಸ್ಥಿತಿಯನ್ನು ಬಳಸುತ್ತದೆ. ಆದ್ಯತೆಗಳು ಮತ್ತು ಲಾಗಿನ್ ಮಾಹಿತಿ ಸಾಧನದಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ನಿರ್ವಾಹಕರು ಚಟುವಟಿಕೆ ಮತ್ತು ಆನ್‌ಲೈನ್ ಸ್ಥಿತಿ ನೋಡಬಹುದು. ಸಂಖ್ಯೆ ದಾಖಲಿಸುವುದರಿಂದ ಮಾಲೀಕತ್ವ ಖಚಿತವಾಗುವುದಿಲ್ಲ. ಐಚ್ಛಿಕ Google Analytics ಕುಕೀ ಮತ್ತು ಸಾಧನ ಮಾಹಿತಿಯಿಂದ ಭೇಟಿಗಳು, ನೋಂದಣಿ, ಸಂದೇಶ ಮತ್ತು ಉತ್ತರ ಚಾಟ್ ತೆರೆಯುವುದನ್ನು ಎಣಿಸುತ್ತದೆ. ಮೆನುವಿನಲ್ಲಿ ನಿಲ್ಲಿಸಬಹುದು.", "ಫೋಟೋ, ಫೈಲ್, ಸ್ಥಳ, ಕ್ಯಾಮೆರಾ ಮತ್ತು ಮೈಕ್ ಐಚ್ಛಿಕ. ದಾಖಲಿಸಲು ಸಾಧನದ ಅನುಮತಿ ಬೇಕು. ಸ್ವೀಕರಿಸಿದ ನಂತರವೇ ಕರೆ ಸಂಪರ್ಕವಾಗುತ್ತದೆ. ಎಲ್ಲರ ಒಪ್ಪಿಗೆ ಪಡೆದು ದಾಖಲಿಸಿ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿ ಹಿಂಪಡೆಯಬಹುದು.", "ಸೇವೆ ಮತ್ತು ಹೋಸ್ಟಿಂಗ್ ಸಂಸ್ಥೆಗಳು ಮಾಹಿತಿ ನಿರ್ವಹಿಸುತ್ತವೆ. ನಿರ್ವಾಹಕರು ಖಾಸಗಿ ಚಾಟ್ ಓದಬಹುದು. ಗುಂಪಿನ ಸದಸ್ಯರು ಮತ್ತು ನಿರ್ವಾಹಕರು ಹೆಸರುಗಳು ಹಾಗೂ ಲಭ್ಯವಿರುವ ಹಳೆಯ ಸಂದೇಶಗಳನ್ನು ನೋಡಬಹುದು. ಕರೆಯಲ್ಲಿ ಸಂಪರ್ಕ ಮಾಹಿತಿ ಇತರರಿಗೆ ಮತ್ತು ಮಧ್ಯವರ್ತಿ ಸೇವೆಗೆ ತಿಳಿಯಬಹುದು. ಹೊರಗಿನ ಲಿಂಕ್‌ಗಳಿಗೆ ಪ್ರತ್ಯೇಕ ನೀತಿಗಳಿವೆ. ಸಂಪೂರ್ಣ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಖಾತರಿಯಿಲ್ಲ.", "ಹೊಸ ಖಾಸಗಿ ಸಂದೇಶಗಳ ಅವಧಿ 24 ಗಂಟೆ. ಇದನ್ನು ಬದಲಿಸಬಹುದು. ಸರ್ವರ್ ನಿಯಮಿತವಾಗಿ ಅಳಿಸುತ್ತದೆ. Firebase ಆವೃತ್ತಿಯಲ್ಲಿ ಆ್ಯಪ್ ಸಂಪರ್ಕದಲ್ಲಿರಬೇಕು ಆದ್ದರಿಂದ ತಡವಾಗಬಹುದು. ಹಳೆಯ ಸಂದೇಶಗಳು, ಖಾತೆ, ದುರುಪಯೋಗ ದಾಖಲೆಗಳು, ಡೌನ್‌ಲೋಡ್‌ಗಳು ಮತ್ತು ಬ್ಯಾಕಪ್‌ಗಳು ಉಳಿಯಬಹುದು.", "ನಿಮ್ಮ ಸಂಖ್ಯೆಯನ್ನೇ ಬಳಸಿ ಮತ್ತು ಅನುಮತಿಸಿದ ವಿಷಯ ಮಾತ್ರ ಹಂಚಿ. ಪಾಸ್‌ವರ್ಡ್, PIN, OTP ಕಳುಹಿಸಬೇಡಿ. ಸೋಗು ಹಾಕುವುದು, ಸ್ಪ್ಯಾಮ್, ನಿಂದನೆ, ಕಾನೂನುಬಾಹಿರ ಅಥವಾ ಹಾನಿಕರ ವಿಷಯ ನಿಷಿದ್ಧ. ನಿರ್ವಾಹಕರಿಗೆ ದೂರು ನೀಡಿ. ಪ್ರವೇಶ ತಡೆಯಬಹುದು.", "ನೋಂದಣಿ ನಂತರ ಚಾಟ್ ಮಾಡಬಹುದು. ಗುಂಪು, ಮಾಧ್ಯಮ ಮತ್ತು ಕರೆಗಳಿಗೆ ನಿರ್ವಾಹಕರ ಅನುಮತಿ ಮತ್ತು ಸಾಧನ ಬೆಂಬಲ ಅಗತ್ಯ. ಆವೃತ್ತಿಗೆ ತಕ್ಕಂತೆ ಸೌಲಭ್ಯ ಬದಲಾಗುತ್ತದೆ. ರೆಕಾರ್ಡ್ ಅಥವಾ ಹಂಚುವ ಮೊದಲು ಒಪ್ಪಿಗೆ ಪಡೆಯಿರಿ. ಇದು ತುರ್ತು ಸೇವೆಯಲ್ಲ. ಮುಂದುವರಿದರೆ ನಿಯಮಗಳನ್ನು ಒಪ್ಪಿ ನೀತಿ ಓದಿರುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತೀರಿ.", "ಖಾತೆ ಮತ್ತು ಡೇಟಾ ಅಳಿಸಲು yeskpn.in ನಲ್ಲಿ YaroChat ಸಹಾಯ ಸಂಪರ್ಕಿಸಿ. ಹೆಸರು ಮತ್ತು ಸಂಖ್ಯೆಯ ಕೊನೆಯ ನಾಲ್ಕು ಅಂಕೆಗಳನ್ನು ನೀಡಿ. OTP ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಕಳುಹಿಸಬೇಡಿ. ಗುರುತು ಪರಿಶೀಲಿಸಬಹುದು. ಆ್ಯಪ್ ಅಥವಾ ಸಂದೇಶ ಅಳಿಸಿದರೆ ಖಾತೆ ಅಳಿಯುವುದಿಲ್ಲ. ಕಾನೂನು ಮತ್ತು ಸುರಕ್ಷತೆಗೆ ಅಗತ್ಯ ದಾಖಲೆಗಳನ್ನು ಇಡಬಹುದು."]};
+ const policy={"en": [["Privacy Policy", "Terms of Service", "Account and data deletion", "Close", "Open support"], "YaroChat Live • yeskpn.in uses your optional name, +91 mobile number and email if supplied, messages and read status to run support chat. Your device stores preferences and login information. The admin can see your activity and online status. Entering a number does not verify ownership. Optional Google Analytics + Tag Manager uses cookies and device information to count visits, registrations, messages sent and Utthara opens. Disable it in the menu.", "Photos, files, location, camera and microphone are optional. Device permission is required for capture. A call starts only after acceptance. Allow recording only if everyone agrees. You can revoke permissions in device settings.", "The service and its hosting providers process chat data. The admin can read direct chats. Group members and the admin can see group names and messages, including available earlier posts. Calls may reveal connection information to peers and relay services. External links have their own policies. Do not assume end-to-end encryption.", "New direct messages have a 24-hour timer unless changed. The server edition clears expired messages periodically. On Firebase, cleanup needs a connected client and may be delayed. Earlier messages, account details, abuse records, exported files and backups may remain.", "Use your own number and share only content you have permission to share. Never send passwords, PINs or OTPs. Do not impersonate others or send spam, abusive, illegal or harmful material. Report abuse to the admin. The admin may restrict access.", "Normal chat is available after registration. Group participation, media and calls depend on admin approval and device support. Features differ by version. Ask for consent before recording or sharing. This service is not for emergencies. By continuing you accept these terms and acknowledge the privacy notice.", "Ask YaroChat support at yeskpn.in to delete your account and associated data. Include the registered name and last four digits of your number. Never send an OTP or password. Identity checks may be required. Clearing messages or uninstalling does not delete your account. Records needed for safety or legal obligations may be retained."], "hi": [["गोपनीयता नीति", "सेवा की शर्तें", "खाता और डेटा हटाना", "बंद करें", "सहायता खोलें"], "YaroChat Live • yeskpn.in सहायता के लिए आपके दिए वैकल्पिक विवरण (नाम, +91 मोबाइल नंबर और ईमेल), संदेश और पढ़े जाने की स्थिति इस्तेमाल करता है। डिवाइस में पसंद और लॉगिन की जानकारी रहती है। एडमिन आपकी गतिविधि और ऑनलाइन स्थिति देख सकता है। नंबर दर्ज करने से उसके मालिक की पुष्टि नहीं होती। वैकल्पिक Google Analytics + Tag Manager कुकी और डिवाइस की जानकारी से विज़िट, रजिस्ट्रेशन, संदेश भेजने और उत्तर चैट खोलने की गिनती करता है। मेन्यू से बंद करें।", "फ़ोटो, फ़ाइल, स्थान, कैमरा और माइक वैकल्पिक हैं। रिकॉर्ड करने के लिए डिवाइस की अनुमति चाहिए। कॉल स्वीकार करने पर ही जुड़ेगी। सभी की सहमति से ही रिकॉर्ड करें। डिवाइस सेटिंग में अनुमति वापस ले सकते हैं।", "सेवा और होस्टिंग प्रदाता चैट डेटा संभालते हैं। एडमिन निजी चैट पढ़ सकता है। ग्रुप के सदस्य और एडमिन नाम और उपलब्ध पुराने संदेश भी देख सकते हैं। कॉल में दूसरे व्यक्ति और रिले सेवा को कनेक्शन की जानकारी मिल सकती है। बाहरी लिंक की अपनी नीतियाँ हैं। एंड-टू-एंड एन्क्रिप्शन की गारंटी नहीं है।", "नए निजी संदेशों की अवधि 24 घंटे है। इसे बदल सकते हैं। सर्वर समय-समय पर पुराने संदेश हटाता है। Firebase संस्करण में सफ़ाई के लिए ऐप का जुड़ा होना ज़रूरी है, इसलिए देरी हो सकती है। पुराने संदेश, खाता विवरण, दुरुपयोग का रिकॉर्ड, डाउनलोड और बैकअप रह सकते हैं।", "अपना नंबर दें और वही सामग्री साझा करें जिसकी अनुमति है। पासवर्ड, PIN या OTP न भेजें। किसी और की पहचान, स्पैम, गाली, गैरकानूनी या नुकसानदेह सामग्री की मनाही है। शिकायत एडमिन को दें। एडमिन पहुँच रोक सकता है।", "रजिस्ट्रेशन के बाद सामान्य चैट मिलती है। ग्रुप, मीडिया और कॉल के लिए एडमिन की अनुमति और डिवाइस का समर्थन चाहिए। सुविधाएँ संस्करण के अनुसार बदलती हैं। रिकॉर्डिंग या साझा करने से पहले सहमति लें। यह आपातकालीन सेवा नहीं है। आगे बढ़कर आप शर्तें स्वीकार करते हैं और गोपनीयता नीति पढ़ने की पुष्टि करते हैं।", "खाता और संबंधित डेटा हटवाने के लिए yeskpn.in पर YaroChat सहायता से संपर्क करें। दर्ज नाम और नंबर के आखिरी चार अंक बताएँ। OTP या पासवर्ड न भेजें। पहचान की पुष्टि माँगी जा सकती है। संदेश हटाने या ऐप हटाने से खाता नहीं मिटता। सुरक्षा या कानूनी ज़रूरत के रिकॉर्ड रखे जा सकते हैं।"], "mr": [["गोपनीयता धोरण", "सेवा अटी", "खाते आणि माहिती हटवणे", "बंद करा", "मदत उघडा"], "YaroChat Live • yeskpn.in मदतीसाठी तुम्ही दिलेले ऐच्छिक तपशील (नाव, +91 मोबाइल क्रमांक आणि ईमेल), संदेश आणि वाचन स्थिती वापरते. पसंती आणि लॉगिन माहिती डिव्हाइसवर राहते. प्रशासक तुमची हालचाल आणि ऑनलाइन स्थिती पाहू शकतो. क्रमांक नोंदवल्याने मालकी सिद्ध होत नाही. ऐच्छिक Google Analytics + Tag Manager कुकी आणि डिव्हाइस माहितीद्वारे भेटी, नोंदणी, संदेश आणि उत्तर चॅट उघडणे मोजते. मेनूमधून बंद करा.", "फोटो, फाइल, स्थान, कॅमेरा आणि माइक ऐच्छिक आहेत. रेकॉर्ड करण्यासाठी डिव्हाइसची परवानगी लागते. स्वीकारल्यावरच कॉल जोडला जातो. सर्वांची संमती घेऊनच रेकॉर्ड करा. सेटिंगमध्ये परवानग्या मागे घेता येतात.", "सेवा आणि होस्टिंग पुरवठादार चॅटची माहिती हाताळतात. प्रशासक खासगी चॅट वाचू शकतो. गटाचे सदस्य आणि प्रशासक नावे आणि उपलब्ध जुने संदेश पाहू शकतात. कॉलमध्ये दुसऱ्या व्यक्तीला आणि रिले सेवेला जोडणीची माहिती मिळू शकते. बाह्य दुव्यांची स्वतंत्र धोरणे आहेत. संपूर्ण एन्क्रिप्शनची हमी नाही.", "नवीन खासगी संदेश २४ तासांसाठी असतात. कालावधी बदलता येतो. सर्व्हर वेळोवेळी जुने संदेश काढतो. Firebase आवृत्तीत अॅप जोडलेले असावे लागते, त्यामुळे उशीर होऊ शकतो. जुने संदेश, खाते, गैरवापराच्या नोंदी, डाउनलोड व बॅकअप राहू शकतात.", "स्वतःचा क्रमांक वापरा आणि अनुमती असलेलाच मजकूर पाठवा. पासवर्ड, PIN, OTP पाठवू नका. खोटी ओळख, स्पॅम, शिवीगाळ, बेकायदेशीर किंवा हानिकारक मजकूर निषिद्ध आहे. प्रशासकाकडे तक्रार करा. प्रवेश रोखला जाऊ शकतो.", "नोंदणीनंतर सामान्य चॅट मिळते. गट, मीडिया व कॉलसाठी प्रशासकाची मंजुरी आणि योग्य डिव्हाइस आवश्यक आहे. सुविधा आवृत्तीनुसार बदलतात. रेकॉर्ड किंवा शेअर करण्यापूर्वी संमती घ्या. ही आपत्कालीन सेवा नाही. पुढे गेल्यावर तुम्ही अटी स्वीकारता आणि धोरण वाचल्याची पुष्टी करता.", "खाते व संबंधित माहिती काढण्यासाठी yeskpn.in वरील YaroChat मदतीशी संपर्क साधा. नाव आणि क्रमांकाचे शेवटचे चार अंक द्या. OTP किंवा पासवर्ड देऊ नका. ओळख तपासली जाऊ शकते. संदेश किंवा अॅप हटवल्याने खाते हटत नाही. सुरक्षा आणि कायद्यासाठी आवश्यक नोंदी राहू शकतात."], "ta": [["தனியுரிமைக் கொள்கை", "சேவை விதிமுறைகள்", "கணக்கு மற்றும் தரவை நீக்குதல்", "மூடு", "உதவி"], "YaroChat Live • yeskpn.in நீங்கள் விரும்பி வழங்கும் பெயர், +91 கைபேசி எண் மற்றும் மின்னஞ்சல், செய்திகள் மற்றும் படித்த நிலையை உதவிக்காகப் பயன்படுத்துகிறது. விருப்பங்களும் உள்நுழைவு விவரங்களும் சாதனத்தில் இருக்கும். நிர்வாகி உங்கள் செயல்பாட்டையும் இணைய நிலையையும் பார்க்கலாம். எண்ணை உள்ளிடுவது உரிமையை உறுதி செய்யாது. விருப்பமான Google Analytics + Tag Manager குக்கிகள் மற்றும் சாதன விவரங்களால் வருகை, பதிவு, செய்தி அனுப்புதல், உத்தரா திறப்பைக் கணக்கிடுகிறது. மெனுவில் நிறுத்தலாம்.", "படங்கள், கோப்புகள், இருப்பிடம், கேமரா, மைக் விருப்பத்திற்குரியவை. பதிவு செய்யச் சாதன அனுமதி தேவை. ஏற்ற பிறகே அழைப்பு இணையும். அனைவரின் ஒப்புதலுடன் மட்டும் பதிவு செய்யவும். அமைப்புகளில் அனுமதியை நீக்கலாம்.", "சேவையும் ஹோஸ்டிங் வழங்குநர்களும் தரவைக் கையாளுவர். நிர்வாகி தனிப்பட்ட உரையாடலைப் படிக்கலாம். குழு உறுப்பினர்களும் நிர்வாகியும் பெயர்களையும் கிடைக்கும் பழைய செய்திகளையும் பார்க்கலாம். அழைப்பில் இணைப்பு விவரங்கள் பிறருக்கும் இடைநிலை சேவைக்கும் தெரியலாம். வெளி இணைப்புகளுக்குத் தனி விதிகள் உள்ளன. முழுமையான குறியாக்கத்திற்கு உத்தரவாதம் இல்லை.", "புதிய தனிச் செய்திகள் 24 மணி நேரம் இருக்கும். காலத்தை மாற்றலாம். சேவையகம் அவ்வப்போது நீக்கும். Firebase பதிப்பில் செயலி இணைந்திருக்க வேண்டும் என்பதால் தாமதமாகலாம். பழைய செய்திகள், கணக்கு விவரம், தவறான பயன்பாட்டு பதிவுகள், பதிவிறக்கங்கள் மற்றும் காப்புகள் இருக்கலாம்.", "உங்கள் எண்ணையும் அனுமதி பெற்ற உள்ளடக்கத்தையும் மட்டும் பயன்படுத்தவும். கடவுச்சொல், PIN, OTP அனுப்ப வேண்டாம். ஆள்மாறாட்டம், தேவையற்ற செய்திகள், அவமதிப்பு, சட்டவிரோத அல்லது தீங்கு விளைவிக்கும் தகவல்கள் தடை. நிர்வாகியிடம் புகார் அளிக்கவும். அணுகல் தடுக்கப்படலாம்.", "பதிவுக்குப் பிறகு உரையாடலாம். குழு, ஊடகம், அழைப்புகளுக்கு நிர்வாகியின் அனுமதியும் சாதன ஆதரவும் தேவை. பதிப்புக்கு ஏற்ப வசதிகள் மாறும். பதிவுக்கும் பகிர்வுக்கும் முன் சம்மதம் பெறவும். இது அவசரகாலச் சேவை அல்ல. தொடர்வதன் மூலம் விதிகளை ஏற்று கொள்கையைப் படித்ததை உறுதிப்படுத்துகிறீர்கள்.", "கணக்கையும் தரவையும் நீக்க yeskpn.in தளத்தில் YaroChat உதவியை அணுகவும். பெயரும் எண்ணின் கடைசி நான்கு இலக்கங்களும் அளிக்கவும். OTP அல்லது கடவுச்சொல் வேண்டாம். அடையாளம் சரிபார்க்கப்படலாம். செயலியை அல்லது செய்திகளை நீக்கினால் கணக்கு நீங்காது. சட்டம் மற்றும் பாதுகாப்புக்கான பதிவுகள் இருக்கலாம்."], "te": [["గోప్యతా విధానం", "సేవా నిబంధనలు", "ఖాతా మరియు డేటా తొలగింపు", "మూసివేయి", "సహాయం"], "YaroChat Live • yeskpn.in సహాయం కోసం మీరు ఐచ్ఛికంగా ఇచ్చే పేరు, +91 మొబైల్ నంబర్, ఇమెయిల్, సందేశాలు, చదివిన స్థితిని ఉపయోగిస్తుంది. ప్రాధాన్యతలు, లాగిన్ వివరాలు పరికరంలో ఉంటాయి. అడ్మిన్ మీ కార్యకలాపాలు, ఆన్‌లైన్ స్థితి చూడగలరు. నంబర్ నమోదు యాజమాన్యాన్ని నిర్ధారించదు. ఐచ్ఛిక Google Analytics + Tag Manager కుకీలు, పరికర వివరాలతో సందర్శనలు, నమోదు, సందేశాలు, ఉత్తర చాట్ తెరవడాన్ని లెక్కిస్తుంది. మెనూలో ఆపవచ్చు.", "ఫోటోలు, ఫైళ్లు, స్థానం, కెమెరా, మైక్ ఐచ్ఛికం. రికార్డుకు పరికర అనుమతి అవసరం. అంగీకరించిన తర్వాతే కాల్ కలుస్తుంది. అందరి సమ్మతితోనే రికార్డు చేయండి. సెట్టింగ్‌లలో అనుమతి తీసేయవచ్చు.", "సేవ మరియు హోస్టింగ్ సంస్థలు డేటాను నిర్వహిస్తాయి. అడ్మిన్ వ్యక్తిగత చాట్ చదవగలరు. గ్రూపు సభ్యులు, అడ్మిన్ పేర్లు, అందుబాటులో ఉన్న పాత సందేశాలు చూడగలరు. కాల్‌లో కనెక్షన్ వివరాలు ఎదుటి వారికి, మధ్యవర్తి సేవకు తెలియవచ్చు. బయటి లింకులకు ప్రత్యేక విధానాలు ఉంటాయి. పూర్తి ఎన్‌క్రిప్షన్ హామీ లేదు.", "కొత్త వ్యక్తిగత సందేశాల వ్యవధి 24 గంటలు. మార్చుకోవచ్చు. సర్వర్ క్రమంగా తొలగిస్తుంది. Firebase సంస్కరణలో యాప్ కనెక్ట్ కావాలి కాబట్టి ఆలస్యం కావచ్చు. పాత సందేశాలు, ఖాతా, దుర్వినియోగ రికార్డులు, డౌన్‌లోడ్లు, బ్యాకప్‌లు మిగలవచ్చు.", "మీ నంబరును, అనుమతించిన సమాచారాన్ని మాత్రమే వాడండి. పాస్‌వర్డ్, PIN, OTP పంపకండి. ఇతరుల పేరు వాడటం, స్పామ్, దూషణ, చట్టవిరుద్ధ లేదా హానికర సమాచారం నిషేధం. అడ్మిన్‌కు ఫిర్యాదు చేయండి. ప్రవేశం ఆపవచ్చు.", "నమోదు తర్వాత చాట్ చేయవచ్చు. గ్రూపులు, మీడియా, కాల్స్‌కు అడ్మిన్ అనుమతి, పరికర మద్దతు అవసరం. సంస్కరణను బట్టి సదుపాయాలు మారుతాయి. రికార్డు లేదా షేర్ చేసే ముందు సమ్మతి తీసుకోండి. ఇది అత్యవసర సేవ కాదు. కొనసాగితే నిబంధనలు అంగీకరించి విధానం చదివినట్లు నిర్ధారిస్తారు.", "ఖాతా, డేటా తొలగించడానికి yeskpn.in లో YaroChat సహాయాన్ని సంప్రదించండి. పేరు, చివరి నాలుగు అంకెలు చెప్పండి. OTP లేదా పాస్‌వర్డ్ పంపకండి. గుర్తింపు తనిఖీ చేయవచ్చు. యాప్ లేదా సందేశాలు తీసేస్తే ఖాతా తొలగదు. చట్టం, భద్రతకు అవసరమైన రికార్డులు ఉంచవచ్చు."], "kn": [["ಗೌಪ್ಯತಾ ನೀತಿ", "ಸೇವಾ ನಿಯಮಗಳು", "ಖಾತೆ ಮತ್ತು ಡೇಟಾ ಅಳಿಸುವಿಕೆ", "ಮುಚ್ಚಿ", "ಸಹಾಯ"], "YaroChat Live • yeskpn.in ಸಹಾಯಕ್ಕಾಗಿ ನೀವು ಐಚ್ಛಿಕವಾಗಿ ನೀಡಿದ ಹೆಸರು, +91 ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಇಮೇಲ್, ಸಂದೇಶಗಳು ಮತ್ತು ಓದಿದ ಸ್ಥಿತಿಯನ್ನು ಬಳಸುತ್ತದೆ. ಆದ್ಯತೆಗಳು ಮತ್ತು ಲಾಗಿನ್ ಮಾಹಿತಿ ಸಾಧನದಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ನಿರ್ವಾಹಕರು ಚಟುವಟಿಕೆ ಮತ್ತು ಆನ್‌ಲೈನ್ ಸ್ಥಿತಿ ನೋಡಬಹುದು. ಸಂಖ್ಯೆ ದಾಖಲಿಸುವುದರಿಂದ ಮಾಲೀಕತ್ವ ಖಚಿತವಾಗುವುದಿಲ್ಲ. ಐಚ್ಛಿಕ Google Analytics + Tag Manager ಕುಕೀ ಮತ್ತು ಸಾಧನ ಮಾಹಿತಿಯಿಂದ ಭೇಟಿಗಳು, ನೋಂದಣಿ, ಸಂದೇಶ ಮತ್ತು ಉತ್ತರ ಚಾಟ್ ತೆರೆಯುವುದನ್ನು ಎಣಿಸುತ್ತದೆ. ಮೆನುವಿನಲ್ಲಿ ನಿಲ್ಲಿಸಬಹುದು.", "ಫೋಟೋ, ಫೈಲ್, ಸ್ಥಳ, ಕ್ಯಾಮೆರಾ ಮತ್ತು ಮೈಕ್ ಐಚ್ಛಿಕ. ದಾಖಲಿಸಲು ಸಾಧನದ ಅನುಮತಿ ಬೇಕು. ಸ್ವೀಕರಿಸಿದ ನಂತರವೇ ಕರೆ ಸಂಪರ್ಕವಾಗುತ್ತದೆ. ಎಲ್ಲರ ಒಪ್ಪಿಗೆ ಪಡೆದು ದಾಖಲಿಸಿ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿ ಹಿಂಪಡೆಯಬಹುದು.", "ಸೇವೆ ಮತ್ತು ಹೋಸ್ಟಿಂಗ್ ಸಂಸ್ಥೆಗಳು ಮಾಹಿತಿ ನಿರ್ವಹಿಸುತ್ತವೆ. ನಿರ್ವಾಹಕರು ಖಾಸಗಿ ಚಾಟ್ ಓದಬಹುದು. ಗುಂಪಿನ ಸದಸ್ಯರು ಮತ್ತು ನಿರ್ವಾಹಕರು ಹೆಸರುಗಳು ಹಾಗೂ ಲಭ್ಯವಿರುವ ಹಳೆಯ ಸಂದೇಶಗಳನ್ನು ನೋಡಬಹುದು. ಕರೆಯಲ್ಲಿ ಸಂಪರ್ಕ ಮಾಹಿತಿ ಇತರರಿಗೆ ಮತ್ತು ಮಧ್ಯವರ್ತಿ ಸೇವೆಗೆ ತಿಳಿಯಬಹುದು. ಹೊರಗಿನ ಲಿಂಕ್‌ಗಳಿಗೆ ಪ್ರತ್ಯೇಕ ನೀತಿಗಳಿವೆ. ಸಂಪೂರ್ಣ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಖಾತರಿಯಿಲ್ಲ.", "ಹೊಸ ಖಾಸಗಿ ಸಂದೇಶಗಳ ಅವಧಿ 24 ಗಂಟೆ. ಇದನ್ನು ಬದಲಿಸಬಹುದು. ಸರ್ವರ್ ನಿಯಮಿತವಾಗಿ ಅಳಿಸುತ್ತದೆ. Firebase ಆವೃತ್ತಿಯಲ್ಲಿ ಆ್ಯಪ್ ಸಂಪರ್ಕದಲ್ಲಿರಬೇಕು ಆದ್ದರಿಂದ ತಡವಾಗಬಹುದು. ಹಳೆಯ ಸಂದೇಶಗಳು, ಖಾತೆ, ದುರುಪಯೋಗ ದಾಖಲೆಗಳು, ಡೌನ್‌ಲೋಡ್‌ಗಳು ಮತ್ತು ಬ್ಯಾಕಪ್‌ಗಳು ಉಳಿಯಬಹುದು.", "ನಿಮ್ಮ ಸಂಖ್ಯೆಯನ್ನೇ ಬಳಸಿ ಮತ್ತು ಅನುಮತಿಸಿದ ವಿಷಯ ಮಾತ್ರ ಹಂಚಿ. ಪಾಸ್‌ವರ್ಡ್, PIN, OTP ಕಳುಹಿಸಬೇಡಿ. ಸೋಗು ಹಾಕುವುದು, ಸ್ಪ್ಯಾಮ್, ನಿಂದನೆ, ಕಾನೂನುಬಾಹಿರ ಅಥವಾ ಹಾನಿಕರ ವಿಷಯ ನಿಷಿದ್ಧ. ನಿರ್ವಾಹಕರಿಗೆ ದೂರು ನೀಡಿ. ಪ್ರವೇಶ ತಡೆಯಬಹುದು.", "ನೋಂದಣಿ ನಂತರ ಚಾಟ್ ಮಾಡಬಹುದು. ಗುಂಪು, ಮಾಧ್ಯಮ ಮತ್ತು ಕರೆಗಳಿಗೆ ನಿರ್ವಾಹಕರ ಅನುಮತಿ ಮತ್ತು ಸಾಧನ ಬೆಂಬಲ ಅಗತ್ಯ. ಆವೃತ್ತಿಗೆ ತಕ್ಕಂತೆ ಸೌಲಭ್ಯ ಬದಲಾಗುತ್ತದೆ. ರೆಕಾರ್ಡ್ ಅಥವಾ ಹಂಚುವ ಮೊದಲು ಒಪ್ಪಿಗೆ ಪಡೆಯಿರಿ. ಇದು ತುರ್ತು ಸೇವೆಯಲ್ಲ. ಮುಂದುವರಿದರೆ ನಿಯಮಗಳನ್ನು ಒಪ್ಪಿ ನೀತಿ ಓದಿರುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತೀರಿ.", "ಖಾತೆ ಮತ್ತು ಡೇಟಾ ಅಳಿಸಲು yeskpn.in ನಲ್ಲಿ YaroChat ಸಹಾಯ ಸಂಪರ್ಕಿಸಿ. ಹೆಸರು ಮತ್ತು ಸಂಖ್ಯೆಯ ಕೊನೆಯ ನಾಲ್ಕು ಅಂಕೆಗಳನ್ನು ನೀಡಿ. OTP ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಕಳುಹಿಸಬೇಡಿ. ಗುರುತು ಪರಿಶೀಲಿಸಬಹುದು. ಆ್ಯಪ್ ಅಥವಾ ಸಂದೇಶ ಅಳಿಸಿದರೆ ಖಾತೆ ಅಳಿಯುವುದಿಲ್ಲ. ಕಾನೂನು ಮತ್ತು ಸುರಕ್ಷತೆಗೆ ಅಗತ್ಯ ದಾಖಲೆಗಳನ್ನು ಇಡಬಹುದು."]};
  [...legal.querySelectorAll('button')].forEach((button,i)=>button.onclick=()=>{
   const k=store.lang.slice(0,2),copy=policy[k]||policy.en;
   box.replaceChildren();box.lang=k;
@@ -1127,15 +1231,15 @@ ui('back-btn').onclick=askExit;
  const review=document.createElement('button');review.type='button';review.textContent='Privacy · Terms';review.onclick=()=>{el('v-menu').classList.remove('open');window.open('./privacy.html?lang='+store.lang.slice(0,2),'_blank','noopener')};el('v-menu').append(review);
 })();
 const liveStats=(()=>{
- const key='yaroLiveStatsV1',enabled=()=>localStorage.getItem(key)==='yes';
+ const key='yaroLiveStatsV2',enabled=()=>localStorage.getItem(key)==='yes';
  let frame,ready=false,queue=[];
  const label=document.createElement('label'),toggle=document.createElement('input'),info=document.createElement('span');
  label.style.cssText='display:flex;align-items:center;gap:10px;text-align:left;color:#395e55;font-size:13px;line-height:1.45;margin:0 auto 16px';
  toggle.type='checkbox';toggle.id='usageConsent';toggle.checked=enabled();label.append(toggle,info);
  const menu=document.createElement('button');menu.type='button';menu.id='analyticsOption';document.getElementById('m-site').before(menu);
  function refresh(){
-  const text=({'hi-IN':'वैकल्पिक · Google Analytics से उपयोग गिनने दें','mr-IN':'ऐच्छिक · Google Analytics ला वापर मोजू द्या'})[store.lang]||'Optional · Allow usage measurement with Google Analytics';
-  info.textContent=text;menu.textContent='Google Analytics · '+(enabled()?'ON':'OFF');
+  const text=({'hi-IN':'वैकल्पिक · Google Analytics + Tag Manager से उपयोग गिनने दें','mr-IN':'ऐच्छिक · Google Analytics + Tag Manager ला वापर मोजू द्या'})[store.lang]||'Optional · Allow usage measurement with Google Analytics + Tag Manager';
+  info.textContent=text;menu.textContent='Google Analytics + Tag Manager · '+(enabled()?'ON':'OFF');
  }
  function send(name){
   if(!enabled()||!frame)return;
@@ -1153,7 +1257,7 @@ const liveStats=(()=>{
     const k=item.trim().split('=')[0];if(k.startsWith('yaro_live'))document.cookie=k+'=; Max-Age=0; Path=/yarochat-live/'
    }
   }else if(!frame){
-   frame=document.createElement('iframe');frame.hidden=true;frame.title='Usage';frame.referrerPolicy='no-referrer';frame.src='./usage.html';document.body.append(frame);send('page_view')
+   frame=document.createElement('iframe');frame.hidden=true;frame.title='Usage';frame.referrerPolicy='no-referrer';frame.src='./usage.html';document.body.append(frame)
   }
  }
  function change(){localStorage.setItem(key,toggle.checked?'yes':'no');sync()}
@@ -1247,9 +1351,9 @@ const language=()=>String(desk?prefs.lang:store.lang).slice(0,2)
 function label(en,hi,mr){return ({hi,mr})[language()]||en}
 const add=(id,fn)=>{let b=btn('',fn);b.id=id;b.className='menu-row';menu.append(b);return b}
 const more=add('ycMore',()=>page('more')),settings=add('ycSettings',()=>page('settings')),back=add('ycBack',()=>page('main'))
-const group=add('ycGroup',()=>{menu.classList.remove('open');const who=prompt('ग्रुप के लिए सदस्यों के नाम / Member names');if(who?.trim())draft('Group request / ग्रुप अनुरोध — '+who)})
+const group=add('ycGroup',()=>requests(['group']))
 if(desk)group.remove()
-const version='2.2.0',update=add('ycUpdate',()=>check(true))
+const version='2.3.0',update=add('ycUpdate',()=>check(true))
 async function check(manual){
  try{
  const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
@@ -1261,9 +1365,9 @@ async function check(manual){
  }catch{if(manual)alert('अपडेट जाँच नहीं हो सकी / Check connection')}
 }
 update.textContent='YaroChat '+version+' · संवाद  ↻';check(false)
-const root='act-info act-select m-profile m-search requestAccess ycGroup ycSettings ycMore ycExit'.split(' ')
+const root='requestQueue act-info act-select m-profile m-search requestAccess ycGroup ycSettings ycMore ycExit'.split(' ')
 const cfg='ycSound chooseMenu analyticsOption act-rules act-lock act-logout ycUpdate'.split(' ')
-menu.prepend(back);menu.append($('ycExit'))
+menu.prepend(back);menu.append(group.isConnected?group:settings,settings,more,$('ycExit'))
 function page(p){
  more.textContent=label('More','और विकल्प','आणखी')+'   ›'
  settings.textContent=label('Settings','सेटिंग्स','सेटिंग्ज')+'   ›'
@@ -1275,6 +1379,18 @@ function page(p){
  }
  menu.scrollTop=0
 }
+const nameNode=$('hdr-title'),line=document.createElement('div')
+line.className='name23';nameNode.before(line);line.append(nameNode)
+const ver=document.createElement('span');ver.className='version23';ver.textContent='v'+version;line.append(ver)
+function align23(){
+ const r=trigger.getBoundingClientRect()
+ if(!r.width)return
+ menu.style.setProperty('--menuX',Math.max(5,innerWidth-r.right)+'px')
+ menu.style.setProperty('--menuY',r.bottom+3+'px')
+}
+trigger.addEventListener('click',align23)
+addEventListener('resize',align23);window.visualViewport?.addEventListener('resize',align23)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){if(desk)closePop();else menu.classList.remove('open');trigger.focus()}})
 trigger.addEventListener('click',()=>page('main'));page('main')
 syncActionBtn()
 if(!desk){
