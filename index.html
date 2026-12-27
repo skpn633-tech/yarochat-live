@@ -152,7 +152,33 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
 #languages:before{content:"";display:block;margin:0 auto 8px;background:#807789;height:4px;border-radius:5px;width:45px}
 
 #v-menu{max-height:75dvh;overflow:auto;overscroll-behavior:contain}
-  </style>
+
+.yc-dialog{border:0;width:min(90vw,365px);background:var(--card);color:var(--text);border-radius:22px;padding:20px;box-shadow:0 18px 60px #00291d33;max-height:82dvh;overflow:auto}
+.yc-dialog::backdrop{background:#031f2399}.yc-dialog h3{margin:0 0 14px}
+.yc-dialog button{background:#e9f5ef;color:#005b4c;font-weight:650;display:block;border:none;width:100%;padding:13px;border-radius:13px;margin-top:7px}
+.yc-dialog button:last-child{background:#006954;color:white}
+#ycClock{border:1px solid #ffffff66;border-radius:16px;background:#ffffff14;color:#fff;font-size:12px;white-space:nowrap;padding:7px;flex:none}
+#v-menu{max-height:72dvh;overflow:auto;overscroll-behavior:contain}
+#pin-inp{text-align:left;direction:ltr}#act-live{display:none!important}
+@keyframes yaroGlow{0%,100%{box-shadow:0 6px 20px #00785d25;opacity:1}50%{box-shadow:0 0 0 8px #0eb98312,0 10px 28px #079e7250;opacity:.91}}
+#reg-welcome-view .reg-logo{animation:yaroGlow 3.8s ease-in-out infinite;width:112px;height:112px;border-radius:30px;margin:8px auto 26px;border:none}
+#reg-welcome-view .reg-chip,#reg-welcome-view #rw-note{display:none}
+#rw-title{font-size:clamp(20px,6vw,28px);letter-spacing:-.6px;color:#083e36;line-height:1.3;margin:0 0 10px}
+#rw-sub{font-size:14px;color:#51655f;margin:0 auto 20px;line-height:1.6;max-width:300px}
+#legalLinks{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+#legalLinks button{border:0;background:none;padding:5px 0;color:#00735c;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:14px}
+#legalLinks i{background:#81ab9c;width:4px;height:4px;border-radius:50%}
+#reg-welcome-view #choose,#reg-welcome-view .langs button{display:block;margin:0 auto 16px;width:100%;border:1px solid #c4dfd5;border-radius:14px;padding:13px;background:#f4faf7;color:#006f56;font-size:16px;font-weight:650}
+#reg-welcome-view .langs{display:block!important;width:100%;margin:0}
+#open-reg-form-btn{background:#00765e;min-height:50px;box-shadow:0 5px 14px #00765e22;border-radius:14px}
+#legalBox{width:min(91vw,420px);padding:24px;border:none;border-radius:22px;color:#123930;background:white;line-height:1.65;max-height:80dvh;overflow:auto}
+#legalBox::backdrop{background:#002a2399}#legalBox h2{margin-top:0;font-size:21px}
+#legalBox button{width:100%;background:#00765e;color:white;border:0;padding:13px;border-radius:12px}
+@keyframes ycPanel{from{transform:translateX(100%);opacity:.2}to{transform:translateX(0);opacity:1}}
+#adminMenu[open],#v-menu.open{animation:ycPanel .21s ease-out}
+#adminMenu[open]{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:18px 0 0 18px;max-width:min(360px,92vw)}
+@media(prefers-reduced-motion:reduce){#reg-welcome-view .reg-logo,#v-menu.open,#adminMenu[open]{animation:none}}
+</style>
 </head>
 <body>
   <!-- WhatsApp-style Registration Gate -->
@@ -252,18 +278,18 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
         <img src="./yarochat-192.png?v=2" alt="YaroChat" />
         <div style="min-width:0;">
           <strong id="hdr-title" style="display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">YaroChat Support</strong>
-          <small><span id="status-dot" class="dot"></span><span id="status-text">yeskpn.in &bull; Offline</span></small>
+          <small><span id="status-dot" style="display:none" class="dot"></span><span id="status-text">yeskpn.in</span></small>
         </div>
       </div>
-      <div class="hdr-actions">
+      <div class="hdr-actions"><button type="button" id="ycClock" aria-label="Auto delete">◷ 24h</button>
         <button id="hdr-video-btn" class="hdr-icon-btn" type="button" title="Video Call">🎥</button>
         <button id="hdr-phone-btn" class="hdr-icon-btn" type="button" title="Voice Call">📞</button>
-        <button id="v-menu-btn" class="menu-btn" type="button" title="Menu">&#8942;</button>
+        <button id="v-menu-btn" class="menu-btn" type="button" title="Menu">&#9776;</button>
       </div>
     </header>
 
-    <div id="v-menu" onclick="event.stopPropagation()">
-      <button id="m-profile" type="button">Profile / Contact Info</button>
+    <div id="v-menu" onclick="event.stopPropagation()"><button  type="button" id="ycSound">यारो चैट</button><button  type="button" id="ycExit">बाहर निकलें · Exit</button>
+      <button id="requestAccess" type="button">अनुमति माँगें · Request</button><button id="m-profile" type="button">Profile / Contact Info</button>
       <button id="m-group" type="button">Group Chat (Upcoming)</button>
       <button id="m-autofill" type="button">Auto-Fill Messages</button>
       <button id="m-search" type="button">Search Messages</button>
@@ -458,7 +484,7 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
       const t = I18N[store.lang] || I18N["en-IN"];
       document.documentElement.lang = store.lang;
       document.getElementById("hdr-title").textContent = store.name || t.title;
-      document.getElementById("status-text").textContent = `yeskpn.in • ${adminOnline ? t.online : t.offline}`;
+      document.getElementById("status-text").textContent = "yeskpn.in";
       document.getElementById("welcome-title").textContent = t.welcome; document.getElementById("welcome-sub").textContent = t.sub; msgInp.placeholder = t.ph;
       ["profile","group","autofill","search","qr","settings","backup","keep","clear","site"].forEach((k) => { const el = document.getElementById("m-"+k); if (el) el.textContent = t[k]; });
       document.getElementById("m-ret-lbl").textContent = t.ret;
@@ -620,6 +646,14 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
         if (!okTruth || !okRules || !okLog) return (errEl.textContent = r.errChecks);
 
         errEl.textContent = "";
+        const regButton=document.getElementById("reg-submit-btn");
+        if(regButton.disabled)return;
+        regButton.disabled=true;
+        try {
+          const old=await db.ref(DB_ROOT+"/visitor_"+phone+"/meta/banned").once("value");
+          if(old.val()===true){errEl.textContent="यह नंबर ब्लॉक है। / This number is blocked.";return}
+        } catch(e){errEl.textContent="कनेक्शन जाँचें / Check connection";return}
+        finally{regButton.disabled=false}
         store.name = name;
         store.phone = phone;
         store.email = email;
@@ -629,11 +663,6 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
         store.lang = regLang;
         store.customRoom = "";
         store.registeredAt = Date.now();
-        saveStore();
-        applyLang();
-        updateSummary();
-        attachRoom();
-
         const roomId = getRoomId();
         await db.ref(`${DB_ROOT}/${roomId}/meta`).update({
           roomId,
@@ -650,8 +679,9 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
           sourceType: "website",
           registeredAt: store.registeredAt,
           updatedAt: Date.now()
-        }).catch(() => {});
-
+        }).catch(() => {store.registeredAt=0;errEl.textContent="रजिस्ट्रेशन सेव नहीं हुआ / Registration failed"});
+        if(!store.registeredAt)return;
+        saveStore();applyLang();updateSummary();attachRoom();
         gate.classList.add("hidden");
         setBanner(r.done, "ok");
       };
@@ -716,14 +746,17 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
     const recBar = document.getElementById("rec-bar"), recTimer = document.getElementById("rec-timer");
     async function toggleRecord() {
       if (mediaRec && mediaRec.state === "recording") { mediaRec.stop(); return; }
-      try { const s = await navigator.mediaDevices.getUserMedia({ audio:true }); audioChunks = []; recSec = 0; mediaRec = new MediaRecorder(s); mediaRec.ondataavailable = (e) => e.data.size && audioChunks.push(e.data); mediaRec.onstop = () => { s.getTracks().forEach((t) => t.stop()); clearInterval(recInt); recBar.style.display = "none"; syncActionBtn(); if (!audioChunks.length) return; const r = new FileReader(); r.onload = () => { pendingAudio = r.result; pAudio.src = pendingAudio; pAudio.style.display = "block"; pName.textContent = "Voice"; pBar.style.display = "flex"; syncActionBtn(); }; r.readAsDataURL(new Blob(audioChunks, { type:"audio/webm" })); }; mediaRec.start(); recBar.style.display = "flex"; syncActionBtn(); recInt = setInterval(() => { recSec++; recTimer.textContent = `${String(Math.floor(recSec/60)).padStart(2,"0")}:${String(recSec%60).padStart(2,"0")}`; }, 1000); } catch { setBanner("Mic denied", "err"); }
+      try { const s = await navigator.mediaDevices.getUserMedia({ audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true} }); audioChunks = []; recSec = 0; mediaRec = new MediaRecorder(s); mediaRec.ondataavailable = (e) => e.data.size && audioChunks.push(e.data); mediaRec.onstop = () => { s.getTracks().forEach((t) => t.stop()); clearInterval(recInt); recBar.style.display = "none"; syncActionBtn(); if (!audioChunks.length) return; const r = new FileReader(); r.onload = () => { pendingAudio = r.result; pAudio.src = pendingAudio; pAudio.style.display = "block"; pName.textContent = "Voice"; pBar.style.display = "flex"; syncActionBtn(); }; r.readAsDataURL(new Blob(audioChunks, { type:"audio/webm" })); }; mediaRec.start(); recBar.style.display = "flex"; syncActionBtn(); recInt = setInterval(() => { recSec++; recTimer.textContent = `${String(Math.floor(recSec/60)).padStart(2,"0")}:${String(recSec%60).padStart(2,"0")}`; }, 1000); } catch { setBanner("Mic denied", "err"); }
     }
     actionBtn.onclick = () => { if (msgInp.value.trim() || pendingImg || pendingFile || pendingAudio) sendMsg(); else if(access.audio&&!blocked)toggleRecord(); };
     document.getElementById("stop-rec-btn").onclick = () => mediaRec?.stop(); document.getElementById("cancel-rec-btn").onclick = () => { audioChunks = []; mediaRec?.stop(); resetMedia(); };
 
     function refreshTicks() { document.querySelectorAll("#msg-stream .msg.visitor .tick").forEach((el) => { const ok = Number(el.dataset.ts || 0) <= adminReadAt; el.textContent = ok ? "✓✓" : "✓"; el.classList.toggle("read", ok); }); }
     let roomMetaRef,access={},blocked=false;
+    const helpDesk=createUttharaHelp(isSupportSource(),()=>Number(liveMeta.agentUntil)>Date.now());
+    const openedAt=Date.now();let liveMeta={};const expiry=new Map();
     function applyAccess(meta){
+      liveMeta=meta;clockLabel(meta);showAgent();
       access=meta.permissions||{};blocked=meta.banned===true;
       const allow={photo:['cam-btn','att-photo','att-cam'],file:['att-doc'],location:['att-loc'],video:['hdr-video-btn']};
       for(const [key,ids] of Object.entries(allow))for(const id of ids)
@@ -745,6 +778,8 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
       msgsRef = db.ref(`${DB_ROOT}/${id}/messages`).limitToLast(100);
       msgsRef.on("child_added", (s) => {
         const m = s.val(), key = s.key; if (!m || !key) return;
+        if(m.timed===true)expiry.set(key,m.createdAt);
+        if(m.senderRole==="admin"&&m.createdAt>openedAt&&!msgNodes.has(key)){helpDesk.answered();yaro()}
         const d = document.createElement("div"); d.className = `msg ${m.senderRole === "admin" ? "admin" : "visitor"}`;
         for(const field of ["text","visitorName","fileName","imageUrl","audioData","fileData","lat","lng"])
           if(m[field])m[field]=esc(m[field]);
@@ -761,7 +796,7 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
       });
       msgsRef.on("child_removed", (s) => { msgNodes.get(s.key)?.remove(); msgNodes.delete(s.key); });
     }
-    applyAccess({});attachRoom();
+
 
     async function sendMsg(extra = {}) {
       const text = (extra.text ?? msgInp.value).trim(), img = extra.imageUrl || pendingImg || "", audio = pendingAudio || "";
@@ -772,7 +807,7 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
       }))return setBanner("Link blocked / लिंक की अनुमति नहीं है","err");
       if (!text && !img && !pendingFile && !audio && !extra.lat) return;
       const now = Date.now(), id = getRoomId();
-      try { await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", senderRole:"visitor", createdAt:now }); await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), visitorEmail:store.email||"", visitorAddress:store.address||"", location:store.location||null, locationLabel:store.location?.label||"", sourceName:"yeskpn.in", sourceType:"website", lastMessage:text||(audio?"Audio":"Media"), updatedAt:now }); const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"]; const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : ""); if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.innerHTML = `<div>${reply}</div>`; document.getElementById("msg-stream").appendChild(b); } if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok"); } catch (e) { setBanner("Send failed: " + e.message, "err"); }
+      try { await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", timed:true,senderRole:"visitor", createdAt:now }); await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), visitorEmail:store.email||"", visitorAddress:store.address||"", location:store.location||null, locationLabel:store.location?.label||"", sourceName:"yeskpn.in", sourceType:"website", lastMessage:text?"Message":(audio?"Audio":"Media"), updatedAt:now }); helpDesk.sent(text);const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"]; const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : ""); if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.innerHTML = `<div>${reply}</div>`; document.getElementById("msg-stream").appendChild(b); } if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok"); } catch (e) { setBanner("Send failed: " + e.message, "err"); }
     }
     document.getElementById("chat-form").onsubmit = (e) => { e.preventDefault(); sendMsg(); };
 
@@ -780,36 +815,36 @@ input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-widt
       const RTC = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
       let vcPc = null, vcStream = null, vcMode = "user", vcTorch = false, vcSec = 0, vcTimer = null, vcActive = false, vcRef = null, vcCtx = null, vcIv = null;
       const fmt = (n) => `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
-      function setRing(on) { clearInterval(vcIv); if (!on) return; const tone = () => { try { vcCtx = vcCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = vcCtx.createOscillator(), g = vcCtx.createGain(); o.frequency.value = 587; g.gain.value = 0.06; o.connect(g); g.connect(vcCtx.destination); o.start(); setTimeout(() => { o.stop(); g.disconnect(); }, 260); } catch {} }; tone(); vcIv = setInterval(tone, 1400); }
-      async function openCam() { vcStream?.getTracks().forEach((t) => t.stop()); vcStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:vcMode }, audio:true }); document.getElementById("vc-local").srcObject = vcStream; return vcStream; }
-      async function runCall(incomingOffer = null) {
+      function setRing(on) { if(on&&vcIv)return;clearInterval(vcIv);vcIv=null; if (!on) return; const tone = () => { try { vcCtx = vcCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = vcCtx.createOscillator(), g = vcCtx.createGain(); o.frequency.value = 587; g.gain.value = 0.06; o.connect(g); g.connect(vcCtx.destination); o.start(); setTimeout(() => { o.stop(); g.disconnect(); }, 950); } catch {} }; tone(); vcIv = setInterval(tone, 1400); }
+      async function openCam() { vcStream?.getTracks().forEach((t) => t.stop()); vcStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:vcMode }, audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true} }); document.getElementById("vc-local").srcObject = vcStream; return vcStream; }
+      async function runCall(incomingOffer = null) { if(vcActive||blocked||(!incomingOffer&&!access.video))return;
         setRing(false); vcActive = true; vcRef = db.ref(`${CALL_ROOT}/${getRoomId()}`); document.getElementById("vc-ring").style.display = "none"; document.getElementById("vc-full").style.display = "flex"; document.getElementById("vc-title").textContent = store.name || "Support Desk"; clearInterval(vcTimer); vcSec = 0; document.getElementById("vc-timer").textContent = "00:00"; vcTimer = setInterval(() => { vcSec++; document.getElementById("vc-timer").textContent = fmt(vcSec); }, 1000);
         vcPc = new RTCPeerConnection(RTC); vcPc.ontrack = (e) => { document.getElementById("vc-remote").srcObject = e.streams[0]; };
-        try { const s = await openCam(); s.getTracks().forEach((tr) => vcPc.addTrack(tr, s)); } catch (e) { setBanner(e.message, "err"); }
+        try { const s = await openCam(); s.getTracks().forEach((tr) => vcPc.addTrack(tr, s)); } catch (e) { setBanner(e.message, "err");return stopCall(false); }
         vcPc.onicecandidate = (e) => { if (e.candidate) vcRef.child("visitorCandidates").push(e.candidate.toJSON()); };
         if (incomingOffer) { await vcPc.setRemoteDescription(new RTCSessionDescription(incomingOffer)); const ans = await vcPc.createAnswer(); await vcPc.setLocalDescription(ans); await vcRef.update({ status:"accepted", answer:{ type:ans.type, sdp:ans.sdp }, updatedAt:Date.now() }); }
         else { const off = await vcPc.createOffer(); await vcPc.setLocalDescription(off); await vcRef.set({ status:"ringing", from:"visitor", offer:{ type:off.type, sdp:off.sdp }, updatedAt:Date.now() }); }
         vcRef.child("adminCandidates").on("child_added", async (s) => { const c = s.val(); if (c && vcPc) await vcPc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
       }
-      async function stopCall(notify = true) { setRing(false); clearInterval(vcTimer); vcActive = false; if (notify && vcRef) vcRef.update({ status:"ended", updatedAt:Date.now() }).catch(() => {}); vcPc?.close(); vcPc = null; vcStream?.getTracks().forEach((t) => t.stop()); vcStream = null; document.getElementById("vc-full").style.display = "none"; }
+      async function stopCall(notify = true) { setRing(false); clearInterval(vcTimer); vcActive = false; if (notify && vcRef) vcRef.update({ status:"ended", updatedAt:Date.now() }).catch(() => {}); vcRef?.child("adminCandidates").off();vcPc?.close(); vcPc = null; vcStream?.getTracks().forEach((t) => t.stop()); vcStream = null; document.getElementById("vc-full").style.display = "none"; }
       document.getElementById("hdr-video-btn").onclick = () => runCall(null); document.getElementById("hdr-phone-btn").onclick = () => setBanner("Voice call upcoming", "warn");
       document.getElementById("vc-accept").onclick = async () => { setRing(false); const s = await db.ref(`${CALL_ROOT}/${getRoomId()}`).once("value"); runCall(s.val()?.offer || null); };
       document.getElementById("vc-decline").onclick = () => { setRing(false); db.ref(`${CALL_ROOT}/${getRoomId()}`).update({ status:"declined", updatedAt:Date.now() }); document.getElementById("vc-ring").style.display = "none"; };
       document.getElementById("vc-end").onclick = () => stopCall(true); document.getElementById("vc-min").onclick = () => { document.getElementById("vc-full").style.display = "none"; }; document.getElementById("vc-grp").onclick = () => { document.getElementById("vc-full").style.display = "none"; document.getElementById("settings-modal").classList.add("open"); };
-      document.getElementById("vc-flip").onclick = async () => { vcMode = vcMode === "user" ? "environment" : "user"; if (!vcPc) return; const s = await openCam(); const vt = s.getVideoTracks()[0]; const snd = vcPc.getSenders().find((x) => x.track?.kind === "video"); if (snd && vt) await snd.replaceTrack(vt); };
+      document.getElementById("vc-flip").onclick = async () => { vcMode = vcMode === "user" ? "environment" : "user"; if (!vcPc) return; const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:vcMode}});const vt=s.getVideoTracks()[0];vcStream.getVideoTracks().forEach(t=>{t.stop();vcStream.removeTrack(t)});vcStream.addTrack(vt); const snd = vcPc.getSenders().find((x) => x.track?.kind === "video"); if (snd && vt) await snd.replaceTrack(vt); };
       document.getElementById("vc-torch").onclick = async () => { const t = vcStream?.getVideoTracks()?.[0]; if (!t?.applyConstraints) return; vcTorch = !vcTorch; try { await t.applyConstraints({ advanced:[{ torch:vcTorch }] }); } catch {} };
       document.getElementById("vc-mic").onclick = (e) => { const t = vcStream?.getAudioTracks()?.[0]; if (!t) return; t.enabled = !t.enabled; e.currentTarget.style.opacity = t.enabled ? "1" : ".5"; };
       document.getElementById("vc-cam").onclick = (e) => { const t = vcStream?.getVideoTracks()?.[0]; if (!t) return; t.enabled = !t.enabled; e.currentTarget.style.opacity = t.enabled ? "1" : ".5"; };
       document.getElementById("vc-spk").onclick = (e) => { const rv = document.getElementById("vc-remote"); rv.muted = !rv.muted; e.currentTarget.style.opacity = rv.muted ? ".5" : "1"; };
       document.getElementById("vc-more").onclick = () => setBanner(`Room: ${getRoomId()}`, "ok");
 
-      db.ref("chatsConfig/presence").on("value", (s) => { adminOnline = s.val()?.status === "live"; document.getElementById("status-dot").classList.toggle("live", adminOnline); applyLang(); });
+
       db.ref("chatsConfig/autoReplyEnabled").on("value", (s) => { if (s.val() !== null) autoReplyEnabled = Boolean(s.val()); });
-      let callWatch;
+      addEventListener("yc-stop",()=>{if(vcActive)stopCall();setRing(false)});let callWatch;
       function watchCalls(){
       if(!store.registeredAt)return;
       callWatch?.off();callWatch=db.ref(`${CALL_ROOT}/${getRoomId()}`);
-      callWatch.on("value", async (s) => { const v = s.val(); if (!v||blocked) return; if (v.status === "ringing" && v.from === "admin" && !vcActive) { document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true); } else if (v.answer && vcPc && !vcPc.currentRemoteDescription) await vcPc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
+      callWatch.on("value", async (s) => { const v = s.val(); if (!v||blocked){setRing(false);document.getElementById("vc-ring").style.display="none";return} if (v.status === "ringing" && Date.now()-Number(v.updatedAt)<90000 && v.from === "admin" && !vcActive) { document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true); } else if (v.answer && vcPc && !vcPc.currentRemoteDescription) await vcPc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
       } window.addEventListener("yc-room",watchCalls);watchCalls();
     })();
 (()=>{
@@ -824,11 +859,11 @@ const dlg=document.createElement('dialog');dlg.id='languages';dlg.setAttribute('
 const langs={'en-IN':'English','hi-IN':'हिन्दी','mr-IN':'मराठी'};
 function refresh(){
  const text=(langs[store.lang]||'English')+'  ⌄';
- el('choose').textContent=text;el('chooseMenu').textContent='◎  '+text;
+ el('choose').textContent='◎   '+text;el('chooseMenu').textContent='◎  '+text;
  const palette=el("palette"),labels=({"hi-IN":["थीम","हल्की","धुंधली","गहरी"],"mr-IN":["थीम","फिकट","मंद","गडद"]})[store.lang]||["Theme","Light","Dim","Dark"];
  el("palTitle").textContent=labels[0];palette.replaceChildren(...["light","dim","dark"].map((v,i)=>new Option(labels[i+1],v)));palette.value=store.theme||"light";
  palette.onchange=()=>applyTheme(palette.value);
- document.documentElement.lang=store.lang||'en-IN';
+ document.documentElement.lang=store.lang||'en-IN';showAgent();
 }
 function choose(){
  vMenu.classList.remove('open');let next=store.lang||'en-IN';
@@ -846,15 +881,155 @@ function choose(){
 }
 el("share-live").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("YaroChat Live https://skpn633-tech.github.io/yarochat-live/"),"_blank","noopener,noreferrer");
 el('choose').onclick=el('chooseMenu').onclick=choose;refresh();
+
+})();
+
+const ui=id=>document.getElementById(id);
+function sheetBox(title){
+ const box=document.createElement('dialog');box.className='yc-dialog';
+ const h=document.createElement('h3');h.textContent=title;box.append(h);
+ box.onclose=()=>box.remove();document.body.append(box);box.showModal();return box
+}
+function choice(box,label,fn){
+ const btn=document.createElement('button');btn.type='button';btn.textContent=label;
+ btn.onclick=async()=>{btn.disabled=true;try{await fn();box.close()}catch(e){alert(e.message);btn.disabled=false}};
+ box.append(btn);return btn
+}
+const soundKey='yc-message-live';
+let bellCtx;
+document.addEventListener('pointerdown',()=>{try{bellCtx??=new AudioContext();if(bellCtx.state==='suspended')bellCtx.resume()}catch{}},{passive:true});
+function yaro(){
+ if(localStorage.getItem(soundKey)==='off')return;
+ function bell(){if(!bellCtx)return;const a=bellCtx.createOscillator(),g=bellCtx.createGain();a.frequency.value=710;g.gain.value=.08;g.gain.exponentialRampToValueAtTime(.001,bellCtx.currentTime+.45);a.connect(g);g.connect(bellCtx.destination);a.start();a.stop(bellCtx.currentTime+.46)}
+ if(!window.speechSynthesis)return bell();
+ const voice=new SpeechSynthesisUtterance("यारो चैट");voice.lang='hi-IN';voice.onerror=bell;speechSynthesis.speak(voice)
+}
+function soundLabel(){ui('ycSound').textContent='यारो चैट • '+(localStorage.getItem(soundKey)==='off'?'🔕 OFF':'🔔 ON')}
+soundLabel();ui('ycSound').onclick=()=>{localStorage.setItem(soundKey,localStorage.getItem(soundKey)==='off'?'on':'off');soundLabel();yaro()};
+let leaving=false;
+function askExit(){
+ if(document.querySelector('dialog[open]'))return;
+ const box=sheetBox('बाहर निकलें? / Exit YaroChat?');
+ choice(box,'रुकें · Stay',()=>{});
+ choice(box,'बाहर निकलें · Exit',()=>{
+   leaving=true;visitorPulse(false);window.dispatchEvent(new Event("yc-stop"));
+   if(window===top&&history.length>2)history.go(-2);
+   else{window.close();setTimeout(()=>{document.body.replaceChildren();const end=sheetBox('YaroChat');end.oncancel=e=>e.preventDefault();choice(end,'फिर खोलें · Open',()=>location.reload())},90)}
+ })
+}
+ui('ycExit').onclick=()=>{ui('v-menu').classList.remove('open');askExit()};
 if(window===top){
  if(!history.state?.yc)history.pushState({yc:true},'');
- addEventListener('popstate',()=>{
- if(el('reg-form-view').classList.contains('active')&&!gate.classList.contains('hidden'))el('back-to-welcome-btn').click();
- else if(confirm(({'hi-IN':'यारो चैट से बाहर निकलें?','mr-IN':'यारो चॅट बंद करायचे?'})[store.lang]||'Exit YaroChat?')){history.back();return}
- history.pushState({yc:true},'');
- });
+ window.addEventListener('popstate',()=>{
+   if(leaving)return;history.pushState({yc:true},'');
+   if(document.querySelector('dialog[open]')){document.querySelector('dialog[open]').close();return}
+   if(ui('v-menu').classList.contains('open')){ui('v-menu').classList.remove('open');return}
+   if(ui("reg-form-view").classList.contains("active")&&!ui("reg-gate").classList.contains("hidden")){ui("back-to-welcome-btn").click();return}
+   askExit()
+ })
 }
+const dayOptions=[1,7,8,10,15,20,30];
+function dayCount(meta){return dayOptions.includes(meta?.ttlDays)?meta.ttlDays:1}
+function clockLabel(meta){const d=dayCount(meta);ui('ycClock').textContent='◷ '+(d===1?'24h':d+'d')}
+ui('ycClock').onclick=()=>{
+ const id=getRoomId();if(!id)return;
+ const box=sheetBox('ऑटो डिलीट · Delete after');
+ for(const d of dayOptions)choice(box,(d===1?'24 घंटे / hours':d+' दिन / days'),async()=>{
+  if(!confirm("पुराने टाइमर वाले संदेश हट सकते हैं। जारी रखें? / Older timed messages may be deleted. Continue?"))return;
+  await db.ref(DB_ROOT+'/'+id+'/meta/ttlDays').set(d)
+ });
+ choice(box,'वापस · Back',()=>{})
+};
+
+function visitorPulse(active=true){
+ if(!store.registeredAt||blocked)return;
+ db.ref(DB_ROOT+'/'+getRoomId()+'/meta/visitorUntil').set(active&&!leaving&&!document.hidden?Date.now()+45000:0).catch(()=>{})
+}
+function showAgent(){
+ const status=document.getElementById("status-text"),on=Number(liveMeta.agentUntil)>Date.now();
+ status.textContent=on?({"hi-IN":"✔ ऑनलाइन · सीधे चैट करें","mr-IN":"✔ ऑनलाइन · थेट चॅट करा"})[store.lang]||"✔ Online · Chat now":"yeskpn.in";
+ status.style.color=on?"#adffbe":"";
+}
+function expireTimed(){
+ if(!store.registeredAt)return;
+ for(const [key,time] of expiry)if(time>0&&time<=Date.now()-dayCount(liveMeta)*86400000){
+  db.ref(DB_ROOT+'/'+getRoomId()+'/messages/'+key).remove().then(()=>expiry.delete(key)).catch(()=>{})
+ }
+}
+addEventListener('yc-room',()=>visitorPulse());document.addEventListener('visibilitychange',()=>visitorPulse());
+addEventListener('pagehide',()=>visitorPulse(false));applyAccess({});attachRoom();visitorPulse();
+setInterval(()=>{visitorPulse();showAgent();expireTimed()},20000);
+ui('requestAccess').onclick=()=>{
+ ui('v-menu').classList.remove('open');const box=sheetBox('अनुमति माँगें / Request access');
+ for(const [key,title] of Object.entries({photo:'कैमरा / Photo',audio:'वॉइस / Voice note',video:'वीडियो कॉल / Video call',location:'स्थान / Location',file:'फ़ाइल / File',links:'लिंक / Links',group:'ग्रुप चैट / Group chat'}))
+ if(!access[key])choice(box,title,()=>{const who=key==='group'?prompt('किसके साथ चैट करना चाहते हैं? / Member names'):'';if(key!=='group'||who)sendMsg({text:'अनुमति अनुरोध / Request — '+title+' '+who})});
+ choice(box,'वापस · Back',()=>{})
+};
+ui('back-btn').onclick=askExit;
+
+(()=>{
+ const el=id=>document.getElementById(id),welcome=el('reg-welcome-view');if(!welcome)return;
+ const action=el('open-reg-form-btn'),lang=el('choose')||document.querySelector('.reg-shell .langs');
+ const legal=document.createElement('div');legal.id='legalLinks';
+ legal.innerHTML='<button type="button">Privacy Policy</button><i></i><button type="button">Terms of Service</button>';
+ welcome.insertBefore(legal,action);welcome.insertBefore(lang,action);
+ const box=document.createElement('dialog');box.id='legalBox';document.body.append(box);
+ const back=el('back-to-welcome-btn');
+ action.addEventListener('click',()=>document.querySelector('.reg-shell').prepend(lang));
+ back.addEventListener('click',()=>welcome.insertBefore(lang,action));
+ const policy={"en": [["Privacy Policy", "Terms of Service", "Account and data deletion", "Close", "Open support"], "YaroChat Live • yeskpn.in uses your name, +91 mobile number, messages and read status to run support chat. Your device stores preferences and login information. The admin can see your activity and online status. Entering a number does not verify ownership.", "Photos, files, location, camera and microphone are optional. Device permission is required for capture. A call starts only after acceptance. Allow recording only if everyone agrees. You can revoke permissions in device settings.", "The service and its hosting providers process chat data. The admin can read direct chats. Group members and the admin can see group names and messages, including available earlier posts. Calls may reveal connection information to peers and relay services. External links have their own policies. Do not assume end-to-end encryption.", "New direct messages have a 24-hour timer unless changed. The server edition clears expired messages periodically. On Firebase, cleanup needs a connected client and may be delayed. Earlier messages, account details, abuse records, exported files and backups may remain.", "Use your own number and share only content you have permission to share. Never send passwords, PINs or OTPs. Do not impersonate others or send spam, abusive, illegal or harmful material. Report abuse to the admin. The admin may restrict access.", "Normal chat is available after registration. Group participation, media and calls depend on admin approval and device support. Features differ by version. Ask for consent before recording or sharing. This service is not for emergencies. By continuing you accept these terms and acknowledge the privacy notice.", "Ask YaroChat support at yeskpn.in to delete your account and associated data. Include the registered name and last four digits of your number. Never send an OTP or password. Identity checks may be required. Clearing messages or uninstalling does not delete your account. Records needed for safety or legal obligations may be retained."], "hi": [["गोपनीयता नीति", "सेवा की शर्तें", "खाता और डेटा हटाना", "बंद करें", "सहायता खोलें"], "YaroChat Live • yeskpn.in सहायता के लिए आपका नाम, +91 मोबाइल नंबर, संदेश और पढ़े जाने की स्थिति इस्तेमाल करता है। डिवाइस में पसंद और लॉगिन की जानकारी रहती है। एडमिन आपकी गतिविधि और ऑनलाइन स्थिति देख सकता है। नंबर दर्ज करने से उसके मालिक की पुष्टि नहीं होती।", "फ़ोटो, फ़ाइल, स्थान, कैमरा और माइक वैकल्पिक हैं। रिकॉर्ड करने के लिए डिवाइस की अनुमति चाहिए। कॉल स्वीकार करने पर ही जुड़ेगी। सभी की सहमति से ही रिकॉर्ड करें। डिवाइस सेटिंग में अनुमति वापस ले सकते हैं।", "सेवा और होस्टिंग प्रदाता चैट डेटा संभालते हैं। एडमिन निजी चैट पढ़ सकता है। ग्रुप के सदस्य और एडमिन नाम और उपलब्ध पुराने संदेश भी देख सकते हैं। कॉल में दूसरे व्यक्ति और रिले सेवा को कनेक्शन की जानकारी मिल सकती है। बाहरी लिंक की अपनी नीतियाँ हैं। एंड-टू-एंड एन्क्रिप्शन की गारंटी नहीं है।", "नए निजी संदेशों की अवधि 24 घंटे है। इसे बदल सकते हैं। सर्वर समय-समय पर पुराने संदेश हटाता है। Firebase संस्करण में सफ़ाई के लिए ऐप का जुड़ा होना ज़रूरी है, इसलिए देरी हो सकती है। पुराने संदेश, खाता विवरण, दुरुपयोग का रिकॉर्ड, डाउनलोड और बैकअप रह सकते हैं।", "अपना नंबर दें और वही सामग्री साझा करें जिसकी अनुमति है। पासवर्ड, PIN या OTP न भेजें। किसी और की पहचान, स्पैम, गाली, गैरकानूनी या नुकसानदेह सामग्री की मनाही है। शिकायत एडमिन को दें। एडमिन पहुँच रोक सकता है।", "रजिस्ट्रेशन के बाद सामान्य चैट मिलती है। ग्रुप, मीडिया और कॉल के लिए एडमिन की अनुमति और डिवाइस का समर्थन चाहिए। सुविधाएँ संस्करण के अनुसार बदलती हैं। रिकॉर्डिंग या साझा करने से पहले सहमति लें। यह आपातकालीन सेवा नहीं है। आगे बढ़कर आप शर्तें स्वीकार करते हैं और गोपनीयता नीति पढ़ने की पुष्टि करते हैं।", "खाता और संबंधित डेटा हटवाने के लिए yeskpn.in पर YaroChat सहायता से संपर्क करें। दर्ज नाम और नंबर के आखिरी चार अंक बताएँ। OTP या पासवर्ड न भेजें। पहचान की पुष्टि माँगी जा सकती है। संदेश हटाने या ऐप हटाने से खाता नहीं मिटता। सुरक्षा या कानूनी ज़रूरत के रिकॉर्ड रखे जा सकते हैं।"], "mr": [["गोपनीयता धोरण", "सेवा अटी", "खाते आणि माहिती हटवणे", "बंद करा", "मदत उघडा"], "YaroChat Live • yeskpn.in मदतीसाठी तुमचे नाव, +91 मोबाइल क्रमांक, संदेश आणि वाचन स्थिती वापरते. पसंती आणि लॉगिन माहिती डिव्हाइसवर राहते. प्रशासक तुमची हालचाल आणि ऑनलाइन स्थिती पाहू शकतो. क्रमांक नोंदवल्याने मालकी सिद्ध होत नाही.", "फोटो, फाइल, स्थान, कॅमेरा आणि माइक ऐच्छिक आहेत. रेकॉर्ड करण्यासाठी डिव्हाइसची परवानगी लागते. स्वीकारल्यावरच कॉल जोडला जातो. सर्वांची संमती घेऊनच रेकॉर्ड करा. सेटिंगमध्ये परवानग्या मागे घेता येतात.", "सेवा आणि होस्टिंग पुरवठादार चॅटची माहिती हाताळतात. प्रशासक खासगी चॅट वाचू शकतो. गटाचे सदस्य आणि प्रशासक नावे आणि उपलब्ध जुने संदेश पाहू शकतात. कॉलमध्ये दुसऱ्या व्यक्तीला आणि रिले सेवेला जोडणीची माहिती मिळू शकते. बाह्य दुव्यांची स्वतंत्र धोरणे आहेत. संपूर्ण एन्क्रिप्शनची हमी नाही.", "नवीन खासगी संदेश २४ तासांसाठी असतात. कालावधी बदलता येतो. सर्व्हर वेळोवेळी जुने संदेश काढतो. Firebase आवृत्तीत अॅप जोडलेले असावे लागते, त्यामुळे उशीर होऊ शकतो. जुने संदेश, खाते, गैरवापराच्या नोंदी, डाउनलोड व बॅकअप राहू शकतात.", "स्वतःचा क्रमांक वापरा आणि अनुमती असलेलाच मजकूर पाठवा. पासवर्ड, PIN, OTP पाठवू नका. खोटी ओळख, स्पॅम, शिवीगाळ, बेकायदेशीर किंवा हानिकारक मजकूर निषिद्ध आहे. प्रशासकाकडे तक्रार करा. प्रवेश रोखला जाऊ शकतो.", "नोंदणीनंतर सामान्य चॅट मिळते. गट, मीडिया व कॉलसाठी प्रशासकाची मंजुरी आणि योग्य डिव्हाइस आवश्यक आहे. सुविधा आवृत्तीनुसार बदलतात. रेकॉर्ड किंवा शेअर करण्यापूर्वी संमती घ्या. ही आपत्कालीन सेवा नाही. पुढे गेल्यावर तुम्ही अटी स्वीकारता आणि धोरण वाचल्याची पुष्टी करता.", "खाते व संबंधित माहिती काढण्यासाठी yeskpn.in वरील YaroChat मदतीशी संपर्क साधा. नाव आणि क्रमांकाचे शेवटचे चार अंक द्या. OTP किंवा पासवर्ड देऊ नका. ओळख तपासली जाऊ शकते. संदेश किंवा अॅप हटवल्याने खाते हटत नाही. सुरक्षा आणि कायद्यासाठी आवश्यक नोंदी राहू शकतात."], "ta": [["தனியுரிமைக் கொள்கை", "சேவை விதிமுறைகள்", "கணக்கு மற்றும் தரவை நீக்குதல்", "மூடு", "உதவி"], "YaroChat Live • yeskpn.in உங்கள் பெயர், +91 கைபேசி எண், செய்திகள் மற்றும் படித்த நிலையை உதவிக்காகப் பயன்படுத்துகிறது. விருப்பங்களும் உள்நுழைவு விவரங்களும் சாதனத்தில் இருக்கும். நிர்வாகி உங்கள் செயல்பாட்டையும் இணைய நிலையையும் பார்க்கலாம். எண்ணை உள்ளிடுவது உரிமையை உறுதி செய்யாது.", "படங்கள், கோப்புகள், இருப்பிடம், கேமரா, மைக் விருப்பத்திற்குரியவை. பதிவு செய்யச் சாதன அனுமதி தேவை. ஏற்ற பிறகே அழைப்பு இணையும். அனைவரின் ஒப்புதலுடன் மட்டும் பதிவு செய்யவும். அமைப்புகளில் அனுமதியை நீக்கலாம்.", "சேவையும் ஹோஸ்டிங் வழங்குநர்களும் தரவைக் கையாளுவர். நிர்வாகி தனிப்பட்ட உரையாடலைப் படிக்கலாம். குழு உறுப்பினர்களும் நிர்வாகியும் பெயர்களையும் கிடைக்கும் பழைய செய்திகளையும் பார்க்கலாம். அழைப்பில் இணைப்பு விவரங்கள் பிறருக்கும் இடைநிலை சேவைக்கும் தெரியலாம். வெளி இணைப்புகளுக்குத் தனி விதிகள் உள்ளன. முழுமையான குறியாக்கத்திற்கு உத்தரவாதம் இல்லை.", "புதிய தனிச் செய்திகள் 24 மணி நேரம் இருக்கும். காலத்தை மாற்றலாம். சேவையகம் அவ்வப்போது நீக்கும். Firebase பதிப்பில் செயலி இணைந்திருக்க வேண்டும் என்பதால் தாமதமாகலாம். பழைய செய்திகள், கணக்கு விவரம், தவறான பயன்பாட்டு பதிவுகள், பதிவிறக்கங்கள் மற்றும் காப்புகள் இருக்கலாம்.", "உங்கள் எண்ணையும் அனுமதி பெற்ற உள்ளடக்கத்தையும் மட்டும் பயன்படுத்தவும். கடவுச்சொல், PIN, OTP அனுப்ப வேண்டாம். ஆள்மாறாட்டம், தேவையற்ற செய்திகள், அவமதிப்பு, சட்டவிரோத அல்லது தீங்கு விளைவிக்கும் தகவல்கள் தடை. நிர்வாகியிடம் புகார் அளிக்கவும். அணுகல் தடுக்கப்படலாம்.", "பதிவுக்குப் பிறகு உரையாடலாம். குழு, ஊடகம், அழைப்புகளுக்கு நிர்வாகியின் அனுமதியும் சாதன ஆதரவும் தேவை. பதிப்புக்கு ஏற்ப வசதிகள் மாறும். பதிவுக்கும் பகிர்வுக்கும் முன் சம்மதம் பெறவும். இது அவசரகாலச் சேவை அல்ல. தொடர்வதன் மூலம் விதிகளை ஏற்று கொள்கையைப் படித்ததை உறுதிப்படுத்துகிறீர்கள்.", "கணக்கையும் தரவையும் நீக்க yeskpn.in தளத்தில் YaroChat உதவியை அணுகவும். பெயரும் எண்ணின் கடைசி நான்கு இலக்கங்களும் அளிக்கவும். OTP அல்லது கடவுச்சொல் வேண்டாம். அடையாளம் சரிபார்க்கப்படலாம். செயலியை அல்லது செய்திகளை நீக்கினால் கணக்கு நீங்காது. சட்டம் மற்றும் பாதுகாப்புக்கான பதிவுகள் இருக்கலாம்."], "te": [["గోప్యతా విధానం", "సేవా నిబంధనలు", "ఖాతా మరియు డేటా తొలగింపు", "మూసివేయి", "సహాయం"], "YaroChat Live • yeskpn.in సహాయం కోసం మీ పేరు, +91 మొబైల్ నంబర్, సందేశాలు, చదివిన స్థితిని ఉపయోగిస్తుంది. ప్రాధాన్యతలు, లాగిన్ వివరాలు పరికరంలో ఉంటాయి. అడ్మిన్ మీ కార్యకలాపాలు, ఆన్‌లైన్ స్థితి చూడగలరు. నంబర్ నమోదు యాజమాన్యాన్ని నిర్ధారించదు.", "ఫోటోలు, ఫైళ్లు, స్థానం, కెమెరా, మైక్ ఐచ్ఛికం. రికార్డుకు పరికర అనుమతి అవసరం. అంగీకరించిన తర్వాతే కాల్ కలుస్తుంది. అందరి సమ్మతితోనే రికార్డు చేయండి. సెట్టింగ్‌లలో అనుమతి తీసేయవచ్చు.", "సేవ మరియు హోస్టింగ్ సంస్థలు డేటాను నిర్వహిస్తాయి. అడ్మిన్ వ్యక్తిగత చాట్ చదవగలరు. గ్రూపు సభ్యులు, అడ్మిన్ పేర్లు, అందుబాటులో ఉన్న పాత సందేశాలు చూడగలరు. కాల్‌లో కనెక్షన్ వివరాలు ఎదుటి వారికి, మధ్యవర్తి సేవకు తెలియవచ్చు. బయటి లింకులకు ప్రత్యేక విధానాలు ఉంటాయి. పూర్తి ఎన్‌క్రిప్షన్ హామీ లేదు.", "కొత్త వ్యక్తిగత సందేశాల వ్యవధి 24 గంటలు. మార్చుకోవచ్చు. సర్వర్ క్రమంగా తొలగిస్తుంది. Firebase సంస్కరణలో యాప్ కనెక్ట్ కావాలి కాబట్టి ఆలస్యం కావచ్చు. పాత సందేశాలు, ఖాతా, దుర్వినియోగ రికార్డులు, డౌన్‌లోడ్లు, బ్యాకప్‌లు మిగలవచ్చు.", "మీ నంబరును, అనుమతించిన సమాచారాన్ని మాత్రమే వాడండి. పాస్‌వర్డ్, PIN, OTP పంపకండి. ఇతరుల పేరు వాడటం, స్పామ్, దూషణ, చట్టవిరుద్ధ లేదా హానికర సమాచారం నిషేధం. అడ్మిన్‌కు ఫిర్యాదు చేయండి. ప్రవేశం ఆపవచ్చు.", "నమోదు తర్వాత చాట్ చేయవచ్చు. గ్రూపులు, మీడియా, కాల్స్‌కు అడ్మిన్ అనుమతి, పరికర మద్దతు అవసరం. సంస్కరణను బట్టి సదుపాయాలు మారుతాయి. రికార్డు లేదా షేర్ చేసే ముందు సమ్మతి తీసుకోండి. ఇది అత్యవసర సేవ కాదు. కొనసాగితే నిబంధనలు అంగీకరించి విధానం చదివినట్లు నిర్ధారిస్తారు.", "ఖాతా, డేటా తొలగించడానికి yeskpn.in లో YaroChat సహాయాన్ని సంప్రదించండి. పేరు, చివరి నాలుగు అంకెలు చెప్పండి. OTP లేదా పాస్‌వర్డ్ పంపకండి. గుర్తింపు తనిఖీ చేయవచ్చు. యాప్ లేదా సందేశాలు తీసేస్తే ఖాతా తొలగదు. చట్టం, భద్రతకు అవసరమైన రికార్డులు ఉంచవచ్చు."], "kn": [["ಗೌಪ್ಯತಾ ನೀತಿ", "ಸೇವಾ ನಿಯಮಗಳು", "ಖಾತೆ ಮತ್ತು ಡೇಟಾ ಅಳಿಸುವಿಕೆ", "ಮುಚ್ಚಿ", "ಸಹಾಯ"], "YaroChat Live • yeskpn.in ಸಹಾಯಕ್ಕಾಗಿ ನಿಮ್ಮ ಹೆಸರು, +91 ಮೊಬೈಲ್ ಸಂಖ್ಯೆ, ಸಂದೇಶಗಳು ಮತ್ತು ಓದಿದ ಸ್ಥಿತಿಯನ್ನು ಬಳಸುತ್ತದೆ. ಆದ್ಯತೆಗಳು ಮತ್ತು ಲಾಗಿನ್ ಮಾಹಿತಿ ಸಾಧನದಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ನಿರ್ವಾಹಕರು ಚಟುವಟಿಕೆ ಮತ್ತು ಆನ್‌ಲೈನ್ ಸ್ಥಿತಿ ನೋಡಬಹುದು. ಸಂಖ್ಯೆ ದಾಖಲಿಸುವುದರಿಂದ ಮಾಲೀಕತ್ವ ಖಚಿತವಾಗುವುದಿಲ್ಲ.", "ಫೋಟೋ, ಫೈಲ್, ಸ್ಥಳ, ಕ್ಯಾಮೆರಾ ಮತ್ತು ಮೈಕ್ ಐಚ್ಛಿಕ. ದಾಖಲಿಸಲು ಸಾಧನದ ಅನುಮತಿ ಬೇಕು. ಸ್ವೀಕರಿಸಿದ ನಂತರವೇ ಕರೆ ಸಂಪರ್ಕವಾಗುತ್ತದೆ. ಎಲ್ಲರ ಒಪ್ಪಿಗೆ ಪಡೆದು ದಾಖಲಿಸಿ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿ ಹಿಂಪಡೆಯಬಹುದು.", "ಸೇವೆ ಮತ್ತು ಹೋಸ್ಟಿಂಗ್ ಸಂಸ್ಥೆಗಳು ಮಾಹಿತಿ ನಿರ್ವಹಿಸುತ್ತವೆ. ನಿರ್ವಾಹಕರು ಖಾಸಗಿ ಚಾಟ್ ಓದಬಹುದು. ಗುಂಪಿನ ಸದಸ್ಯರು ಮತ್ತು ನಿರ್ವಾಹಕರು ಹೆಸರುಗಳು ಹಾಗೂ ಲಭ್ಯವಿರುವ ಹಳೆಯ ಸಂದೇಶಗಳನ್ನು ನೋಡಬಹುದು. ಕರೆಯಲ್ಲಿ ಸಂಪರ್ಕ ಮಾಹಿತಿ ಇತರರಿಗೆ ಮತ್ತು ಮಧ್ಯವರ್ತಿ ಸೇವೆಗೆ ತಿಳಿಯಬಹುದು. ಹೊರಗಿನ ಲಿಂಕ್‌ಗಳಿಗೆ ಪ್ರತ್ಯೇಕ ನೀತಿಗಳಿವೆ. ಸಂಪೂರ್ಣ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಖಾತರಿಯಿಲ್ಲ.", "ಹೊಸ ಖಾಸಗಿ ಸಂದೇಶಗಳ ಅವಧಿ 24 ಗಂಟೆ. ಇದನ್ನು ಬದಲಿಸಬಹುದು. ಸರ್ವರ್ ನಿಯಮಿತವಾಗಿ ಅಳಿಸುತ್ತದೆ. Firebase ಆವೃತ್ತಿಯಲ್ಲಿ ಆ್ಯಪ್ ಸಂಪರ್ಕದಲ್ಲಿರಬೇಕು ಆದ್ದರಿಂದ ತಡವಾಗಬಹುದು. ಹಳೆಯ ಸಂದೇಶಗಳು, ಖಾತೆ, ದುರುಪಯೋಗ ದಾಖಲೆಗಳು, ಡೌನ್‌ಲೋಡ್‌ಗಳು ಮತ್ತು ಬ್ಯಾಕಪ್‌ಗಳು ಉಳಿಯಬಹುದು.", "ನಿಮ್ಮ ಸಂಖ್ಯೆಯನ್ನೇ ಬಳಸಿ ಮತ್ತು ಅನುಮತಿಸಿದ ವಿಷಯ ಮಾತ್ರ ಹಂಚಿ. ಪಾಸ್‌ವರ್ಡ್, PIN, OTP ಕಳುಹಿಸಬೇಡಿ. ಸೋಗು ಹಾಕುವುದು, ಸ್ಪ್ಯಾಮ್, ನಿಂದನೆ, ಕಾನೂನುಬಾಹಿರ ಅಥವಾ ಹಾನಿಕರ ವಿಷಯ ನಿಷಿದ್ಧ. ನಿರ್ವಾಹಕರಿಗೆ ದೂರು ನೀಡಿ. ಪ್ರವೇಶ ತಡೆಯಬಹುದು.", "ನೋಂದಣಿ ನಂತರ ಚಾಟ್ ಮಾಡಬಹುದು. ಗುಂಪು, ಮಾಧ್ಯಮ ಮತ್ತು ಕರೆಗಳಿಗೆ ನಿರ್ವಾಹಕರ ಅನುಮತಿ ಮತ್ತು ಸಾಧನ ಬೆಂಬಲ ಅಗತ್ಯ. ಆವೃತ್ತಿಗೆ ತಕ್ಕಂತೆ ಸೌಲಭ್ಯ ಬದಲಾಗುತ್ತದೆ. ರೆಕಾರ್ಡ್ ಅಥವಾ ಹಂಚುವ ಮೊದಲು ಒಪ್ಪಿಗೆ ಪಡೆಯಿರಿ. ಇದು ತುರ್ತು ಸೇವೆಯಲ್ಲ. ಮುಂದುವರಿದರೆ ನಿಯಮಗಳನ್ನು ಒಪ್ಪಿ ನೀತಿ ಓದಿರುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತೀರಿ.", "ಖಾತೆ ಮತ್ತು ಡೇಟಾ ಅಳಿಸಲು yeskpn.in ನಲ್ಲಿ YaroChat ಸಹಾಯ ಸಂಪರ್ಕಿಸಿ. ಹೆಸರು ಮತ್ತು ಸಂಖ್ಯೆಯ ಕೊನೆಯ ನಾಲ್ಕು ಅಂಕೆಗಳನ್ನು ನೀಡಿ. OTP ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಕಳುಹಿಸಬೇಡಿ. ಗುರುತು ಪರಿಶೀಲಿಸಬಹುದು. ಆ್ಯಪ್ ಅಥವಾ ಸಂದೇಶ ಅಳಿಸಿದರೆ ಖಾತೆ ಅಳಿಯುವುದಿಲ್ಲ. ಕಾನೂನು ಮತ್ತು ಸುರಕ್ಷತೆಗೆ ಅಗತ್ಯ ದಾಖಲೆಗಳನ್ನು ಇಡಬಹುದು."]};
+ [...legal.querySelectorAll('button')].forEach((button,i)=>button.onclick=()=>{
+  const k=store.lang.slice(0,2),copy=policy[k]||policy.en;
+  box.replaceChildren();box.lang=k;
+  for(const n of (i?[1,5,6,2,7]:[0,1,2,3,4,2,7]).entries()){
+    const [j,id]=n,heading=j===0||j===(i?3:5);
+    const node=document.createElement(heading?'h2':'p');node.textContent=heading?copy[0][id]:copy[id];box.append(node)
+  }
+  const close=document.createElement('button');close.textContent=copy[0][3];close.onclick=()=>box.close();box.append(close);box.showModal();box.scrollTop=0
+ });
+ function update(){
+   const langCode=store.lang||'en-IN';
+   const text=({'hi-IN':['जारी रखने के लिए गोपनीयता नीति और सेवा की शर्तें पढ़ें।','गोपनीयता नीति','सेवा की शर्तें','स्वीकार करें और आगे बढ़ें'],'mr-IN':['पुढे जाण्यापूर्वी गोपनीयता धोरण आणि सेवा अटी वाचा.','गोपनीयता धोरण','सेवा अटी','स्वीकारा आणि पुढे जा'],'ta-IN':['தொடர்வதற்கு முன் படிக்கவும்','தனியுரிமைக் கொள்கை','சேவை விதிமுறைகள்','ஏற்றுத் தொடரவும்'],'te-IN':['కొనసాగడానికి ముందు చదవండి','గోప్యతా విధానం','సేవా నిబంధనలు','అంగీకరించి కొనసాగండి'],'kn-IN':['ಮುಂದುವರಿಯುವ ಮೊದಲು ಓದಿ','ಗೌಪ್ಯತಾ ನೀತಿ','ಸೇವಾ ನಿಯಮಗಳು','ಒಪ್ಪಿ ಮತ್ತು ಮುಂದುವರಿಸಿ']})[langCode]||['Please review our privacy policy and terms before you continue.','Privacy Policy','Terms of Service','Accept & Continue'];
+   el('rw-title').textContent='Welcome to Yaro Chat';el('rw-sub').textContent=text[0];legal.firstChild.textContent=text[1];legal.lastChild.textContent=text[2];action.textContent=text[3];
+ }
+ update();document.addEventListener('click',e=>{if(['go','confirmLang'].includes(e.target.id))update()});
+ if(el('gateExit'))el('gateExit').style.display='none';
+ const old=action.onclick;action.onclick=e=>{store.termsAcceptedAt=Date.now();store.policyVersion=1;saveStore();if(old)old.call(action,e)};
+ const review=document.createElement('button');review.type='button';review.textContent='Privacy · Terms';review.onclick=()=>{el('v-menu').classList.remove('open');window.open('./privacy.html?lang='+store.lang.slice(0,2),'_blank','noopener')};el('v-menu').append(review);
 })();
+function createUttharaHelp(allowed,online){
+ const dest='https://skpn633-tech.github.io/Utthara-Hub/utthara.html?src=web_yeskpn';
+ const note=document.createElement('aside');
+ note.id='helpOffer';note.hidden=true;document.getElementById('chat-form').before(note);
+ note.style.cssText='padding:12px;color:#124235;background:#e3f6ed;border-radius:16px;margin:4px 9px;font-size:14px;box-shadow:0 2px 14px #103a231a';
+ const action=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.type='button';b.onclick=f;b.style.cssText='background:#006957;color:white;border:none;border-radius:12px;padding:10px 12px;margin:6px 5px 0 0;font-weight:600';return b};
+ let count=0,last=0,wait,muted=0;
+ function clear(){clearTimeout(wait);count=0;note.hidden=true}
+ function answered(){clear();}
+ function open(){
+  clear();
+  const a=document.createElement('a');a.href=dest;a.rel='noopener noreferrer';a.target='_blank';document.body.append(a);a.click();a.remove();muted=Date.now()+300000;
+ }
+ function sent(text){
+  if(!allowed||online()||muted>Date.now()||!text||/अनुमति अनुरोध|ग्रुप अनुरोध/.test(text))return;
+  if(!/(?:yeskpn|order|refund|payment|delivery|product|support|price|tracking|upi|parcel|shipping|return|warranty|ऑर्डर|आर्डर|भुगतान|पेमेंट|रिफंड|कीमत|डिलीवरी|सामान|प्रोडक्ट|कब मिलेगा|उत्पाद|डिलिव्हरी|परतावा|பணம்|ஆர்டர்|ఆర్డర్|చెల్లింపు|ಆರ್ಡರ್|ಪಾವತಿ)/i.test(text))return;
+  if(Date.now()-last>300000)count=0;last=Date.now();count++;
+  if(count<2||!note.hidden)return;
+  clearTimeout(wait);wait=setTimeout(()=>{
+   if(online()||document.hidden)return clear();
+   const copy=({'hi-IN':['जवाब का इंतज़ार है? सवाल यहीं रहेंगे।','उत्तर चैट खोलें','यहीं रहें'],'mr-IN':['उत्तराची वाट पाहत आहात? प्रश्न इथे राहतील.','उत्तर चॅट उघडा','इथे थांबा'],'ta-IN':['கேள்விகள் இங்கே இருக்கும்.','உத்தரா உதவி','இங்கே இருங்கள்'],'te-IN':['ప్రశ్నలు ఇక్కడే ఉంటాయి.','ఉత్తర చాట్','ఇక్కడ ఉండండి'],'kn-IN':['ಪ್ರಶ್ನೆಗಳು ಇಲ್ಲಿಯೇ ಉಳಿಯುತ್ತವೆ.','ಉತ್ತರ ಚಾಟ್','ಇಲ್ಲಿಯೇ ಇರಿ']})[store.lang]||['Waiting for a reply? Your questions stay here.','Open Utthara','Stay here'];
+   note.replaceChildren(copy[0],document.createElement('br'),action(copy[1],open),action(copy[2],()=>{clear();muted=Date.now()+300000}));note.hidden=false
+  },15000)
+ }
+ return {sent,answered}
+}
+
+function isSupportSource(){
+ const src=new URLSearchParams(location.search).get('src');
+ if(src&&!['yeskpn.in','web_yeskpn','www.yeskpn.in'].includes(src))return false;
+ if(!document.referrer)return true;
+ try{return [location.origin,'https://yeskpn.in','https://www.yeskpn.in'].includes(new URL(document.referrer).origin)}catch{return false}
+}
   </script>
 </body>
 </html>
