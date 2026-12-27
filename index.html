@@ -141,7 +141,7 @@ html,body{overscroll-behavior:none;height:100%;overflow:hidden}
 input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-width:0;scroll-margin-block:12px}
 #reg-phone{width:100%;letter-spacing:.07em;color:#122d28}.reg-primary-btn,.reg-lang-btn.active{background:#008069;border-color:#008069}.reg-checks label{font-size:13px;line-height:1.5}
 
-.reg-lang-bar,#v-menu [data-lang],#v-menu [data-theme],.menu-row:has(#ret-select),.reg-field:has(#reg-address),.reg-field:has(#reg-email),#m-settings,#m-group,#hdr-phone-btn,#hdr-video-btn{display:none!important}
+.reg-lang-bar,#v-menu [data-lang],#v-menu [data-theme],.menu-row:has(#ret-select),.reg-field:has(#reg-address),#m-settings,#m-group,#hdr-phone-btn,#hdr-video-btn{display:none!important}
 .choose{display:block;margin-left:auto;padding:9px 14px;border:1px solid #ccded8;border-radius:12px;background:white;color:#075e54;font-weight:650}
 .reg-title{color:#073f36;font-size:25px}.reg-sub{line-height:1.6}.reg-chip{background:#e4f6ee;color:#006552}
 #languages{width:min(100%,490px);max-height:85dvh;margin:auto auto 0;padding:14px 0 max(10px,env(safe-area-inset-bottom));border-radius:23px 23px 0 0;border:0;background:#241c31;color:white}
@@ -237,6 +237,18 @@ body:has(.recordNow) .input-bar,body:has(#msg-input:focus) #welcome-card{display
 #ycBack{border-bottom:1px solid #8883!important;font-weight:600}
 #v-menu #ycBack{font-size:17px!important}
 body #att-scan.ycHide{display:none!important}
+#reg-extra{margin:0 0 10px;background:#f3f8f6;border-radius:12px;padding:0 12px}
+#reg-extra summary{padding:12px 0;color:#006c58;font-size:14px;font-weight:600;cursor:pointer}
+#reg-extra[open]{padding-bottom:1px}
+#reg-extra input,.reg-avatar-row>*{min-width:0;max-width:100%}
+#reg-extra .reg-loc-card{flex-wrap:wrap}
+#reg-gate:has(.reg-form-view.active){top:var(--vt,0px);height:var(--vh,100dvh);bottom:auto;padding: max(8px,env(safe-area-inset-top)) 9px max(12px,env(safe-area-inset-bottom))}
+#reg-gate:has(.reg-form-view.active) .reg-shell{padding:14px;margin-block:auto}
+#reg-form-view .reg-field{margin-bottom:10px}
+#reg-err:empty,#rf-note{display:none}
+#reg-form-view .reg-checks{margin:10px 0 14px}
+@media(max-height:610px){#reg-gate:has(.reg-form-view.active) .reg-shell{padding:10px 12px}#reg-form-view .reg-checks{gap:5px;margin:8px 0}#reg-form-view .reg-field{margin-bottom:7px}}
+ .wrap[inert]{display:none!important}
 </style>
 </head>
 <body>
@@ -268,15 +280,15 @@ body #att-scan.ycHide{display:none!important}
         </div>
 
         <div class="reg-field">
-          <label for="reg-name"><span id="lbl-reg-name">Full Name</span> <span class="req-star">*</span></label>
-          <input id="reg-name" autocomplete="name" class="reg-input" type="text" required placeholder="Enter your full name" />
+          <label for="reg-name"><span id="lbl-reg-name">Full Name</span></label>
+          <input id="reg-name" autocomplete="name" class="reg-input" type="text" placeholder="Enter your full name" />
         </div>
 
         <div class="reg-field">
-          <label for="reg-phone"><span id="lbl-reg-phone">Mobile Number</span> <span class="req-star">*</span></label>
+          <label for="reg-phone"><span id="lbl-reg-phone">Mobile Number</span></label>
           <div class="reg-phone-box">
             <span class="reg-prefix">+91</span>
-            <input id="reg-phone" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="10-digit mobile number" />
+            <input id="reg-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" />
           </div>
           <div id="reg-sms-otp-slot" class="reg-otp-slot">
             <input id="reg-sms-otp" class="reg-input" type="text" inputmode="numeric" maxlength="6" placeholder="SMS OTP (for later)" />
@@ -284,8 +296,9 @@ body #att-scan.ycHide{display:none!important}
           </div>
         </div>
 
+        <details id="reg-extra"><summary id="extra-label">Additional details</summary>
         <div class="reg-field">
-          <label for="reg-email" id="lbl-reg-email">Email ID (Optional / Ready for OTP later)</label>
+          <label for="reg-email" id="lbl-reg-email">Email ID (Optional)</label>
           <input id="reg-email" class="reg-input" type="email" placeholder="name@example.com" />
           <div id="reg-email-otp-slot" class="reg-otp-slot">
             <input id="reg-email-otp" class="reg-input" type="text" inputmode="numeric" maxlength="6" placeholder="Email OTP (for later)" />
@@ -314,8 +327,9 @@ body #att-scan.ycHide{display:none!important}
           </div>
         </div>
 
+        </details>
         <div class="reg-checks">
-          <label><input id="reg-chk-truth" type="checkbox" required /> <span id="lbl-chk-truth">I confirm that my name and mobile number are accurate.</span></label>
+          <label><input id="reg-chk-truth" type="checkbox" required /> <span id="lbl-chk-truth">Any details I provide are accurate and visible to support.</span></label>
           <label><input id="reg-chk-rules" type="checkbox" required /> <span id="lbl-chk-rules">I will not send fake, abusive, or spam messages.</span></label>
           <label><input id="reg-chk-log" type="checkbox" required /> <span id="lbl-chk-log">For safety, my chat, location, and contact details may be recorded.</span></label>
         </div>
@@ -330,7 +344,7 @@ body #att-scan.ycHide{display:none!important}
     </div>
   </div>
 
-  <div class="wrap">
+  <div class="wrap" inert>
     <header>
       <div class="hdr-left">
         <button id="back-btn" class="back-btn" type="button"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -462,8 +476,22 @@ body #att-scan.ycHide{display:none!important}
     const db = firebase.database();
 
     const STORE_KEY = "yc_visitor_store_v14";
-    const store = JSON.parse(localStorage.getItem(STORE_KEY) || '{"name":"","phone":"","email":"","address":"","avatar":"","location":null,"anonId":"","customRoom":"","theme":"light","lang":"en-IN","days":7}');
-    if (!store.anonId) store.anonId = "g_" + Math.random().toString(36).slice(2,7);
+    const store=(()=>{
+      try{const saved=JSON.parse(localStorage.getItem(STORE_KEY));if(saved&&typeof saved==='object'&&!Array.isArray(saved))return saved}catch{}
+      return {name:'',phone:'',lang:'en-IN',theme:'light',days:7}
+    })();
+    const sessionKey='yc.live.registration.v211.'+((navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'app':'web')
+    const validName=n=>typeof n==='string'&&n.trim().length>=2&&/\p{L}/u.test(n)
+    const validPhone=p=>typeof p==='string'&&/^[6-9]\d{9}$/.test(p)
+    const signature=()=>JSON.stringify([store.registeredAt,store.name,store.phone,store.email,store.anonId])
+    let approved=null
+    if(performance.getEntriesByType('navigation')[0]?.type==='reload')approved=sessionStorage.getItem(sessionKey)
+    const registered=()=>!!approved&&approved===signature()&&validName(store.name)&&(validPhone(store.phone)||(store.phone===""&&/^g_[a-f0-9-]{36}$/.test(store.anonId)))&&Number.isFinite(store.registeredAt)&&store.registeredAt>0&&!store.customRoom
+    if(!registered()){
+      approved=null;sessionStorage.removeItem(sessionKey)
+      Object.assign(store,{name:'',phone:'',email:'',address:'',avatar:'',location:null,customRoom:'',registeredAt:0})
+    }
+    const unlockChat=()=>{if(registered()){document.querySelector('.wrap').removeAttribute('inert');document.getElementById('reg-gate').classList.add('hidden')}}
     const saveStore = () => localStorage.setItem(STORE_KEY, JSON.stringify(store));
     const normPhone = (p) => String(p || "").replace(/\D/g,"").slice(-10);
     const getRoomId = () => store.customRoom ? store.customRoom : (normPhone(store.phone).length === 10 ? `visitor_${normPhone(store.phone)}` : `visitor_${store.anonId}`);
@@ -484,14 +512,14 @@ body #att-scan.ycHide{display:none!important}
         back: "‹ Back", badge: "Secure Registration",
         nameLbl: "Full Name", namePh: "Enter your full name",
         phoneLbl: "Mobile Number", phonePh: "10-digit mobile number",
-        emailLbl: "Email ID (Optional / Ready for OTP later)", emailPh: "name@example.com",
+        emailLbl: "Email ID (Optional)", emailPh: "name@example.com",
         addrLbl: "Address / City (Optional)", addrPh: "City, area, or address",
         avatarLbl: "Profile / ID Image (Optional)",
         locLbl: "Location (Auto-detected)", locChecking: "Checking location...", locApprox: "Approx:", locDenied: "Location permission/network unavailable", retry: "Retry",
-        chkTruth: "I confirm that my name and mobile number are accurate.",
+        chkTruth: "Any details I provide are accurate and visible to support.",
         chkRules: "I will not send fake, abusive, or spam messages.",
         chkLog: "For safety, my chat, location, and contact details may be recorded.",
-        submit: "Register & Start Chat",
+        submit: "Start chat",
         note: "You are welcome to ask any question or request help here. Please register first to start chatting.",
         errName: "Please enter your valid full name.",
         errPhone: "Please enter a valid 10-digit mobile number with +91.",
@@ -503,14 +531,14 @@ body #att-scan.ycHide{display:none!important}
         back: "‹ वापस", badge: "सुरक्षित रजिस्ट्रेशन",
         nameLbl: "पूरा नाम", namePh: "अपना सही नाम लिखें",
         phoneLbl: "मोबाइल नंबर", phonePh: "10 अंकों का नंबर",
-        emailLbl: "ईमेल आईडी (वैकल्पिक / बाद में OTP के लिए तैयार)", emailPh: "name@example.com",
+        emailLbl: "ईमेल आईडी (वैकल्पिक)", emailPh: "name@example.com",
         addrLbl: "पता / शहर (वैकल्पिक)", addrPh: "शहर, मोहल्ला या पता",
         avatarLbl: "प्रोफ़ाइल / पहचान इमेज (वैकल्पिक)",
         locLbl: "लोकेशन (अपने-आप दर्ज)", locChecking: "लोकेशन जांची जा रही है...", locApprox: "अनुमानित:", locDenied: "लोकेशन अनुमति/नेटवर्क नहीं मिला", retry: "दोबारा लें",
-        chkTruth: "मैं पुष्टि करता/करती हूँ कि मेरा नाम और मोबाइल नंबर सही है।",
+        chkTruth: "मैंने जो जानकारी दी है, वह सही है और एडमिन को दिखाई देगी।",
         chkRules: "मैं कोई गलत कमेंट, गाली या स्पैम जानकारी नहीं दूँगा/दूँगी।",
         chkLog: "सुरक्षा के लिए मेरी चैट, लोकेशन और संपर्क विवरण रिकॉर्ड हो सकते हैं।",
-        submit: "रजिस्टर करें और चैट शुरू करें",
+        submit: "चैट शुरू करें",
         note: "यहाँ कोई गलत नहीं है — आपको कोई सवाल, सहायता या जानकारी पूछनी हो तो आप पूछ सकते हैं। आप इसमें रजिस्टर कर सकते हैं।",
         errName: "कृपया अपना सही नाम लिखें।",
         errPhone: "कृपया +91 के साथ 10 अंकों का सही मोबाइल नंबर डालें।",
@@ -522,11 +550,11 @@ body #att-scan.ycHide{display:none!important}
         back: "‹ मागे", badge: "सुरक्षित नोंदणी",
         nameLbl: "पूर्ण नाव", namePh: "तुमचे खरे नाव लिहा",
         phoneLbl: "मोबाईल नंबर", phonePh: "10 अंकी मोबाईल नंबर",
-        emailLbl: "ईमेल आयडी (ऐच्छिक / नंतर OTP साठी तयार)", emailPh: "name@example.com",
+        emailLbl: "ईमेल आयडी (ऐच्छिक)", emailPh: "name@example.com",
         addrLbl: "पत्ता / शहर (ऐच्छिक)", addrPh: "शहर, परिसर किंवा पत्ता",
         avatarLbl: "प्रोफाइल / ओळख इमेज (ऐच्छिक)",
         locLbl: "लोकेशन (आपोआप नोंदवलेले)", locChecking: "लोकेशन तपासत आहे...", locApprox: "अंदाजे:", locDenied: "लोकेशन परवानगी/नेटवर्क नाही", retry: "पुन्हा प्रयत्न",
-        chkTruth: "माझे नाव आणि मोबाईल नंबर बरोबर असल्याची मी पुष्टी करतो/करते.",
+        chkTruth: "मी दिलेली माहिती योग्य आहे आणि अ‍ॅडमिनला दिसेल.",
         chkRules: "मी कोणतीही खोटी, अपमानास्पद किंवा स्पॅम माहिती पाठवणार नाही.",
         chkLog: "सुरक्षिततेसाठी माझी चॅट, लोकेशन आणि संपर्क माहिती नोंदवली जाऊ शकते.",
         submit: "नोंदणी करा आणि चॅट सुरू करा",
@@ -587,9 +615,11 @@ body #att-scan.ycHide{display:none!important}
         r.back=copy[4];r.note=copy[5];r.errPhone=copy[5];
         document.getElementById("back-to-welcome-btn").textContent = r.back;
         document.getElementById("rf-badge").textContent = r.badge;
-        document.getElementById("lbl-reg-name").textContent = r.nameLbl;
+        document.getElementById("extra-label").textContent=({"hi-IN":"अतिरिक्त जानकारी","mr-IN":"अधिक माहिती"})[regLang]||"Additional details";
+        const optional=regLang==="hi-IN"?" (वैकल्पिक)":regLang==="mr-IN"?" (ऐच्छिक)":" (Optional)";
+        document.getElementById("lbl-reg-name").textContent = r.nameLbl+optional;
         document.getElementById("reg-name").placeholder = r.namePh;
-        document.getElementById("lbl-reg-phone").textContent = r.phoneLbl;
+        document.getElementById("lbl-reg-phone").textContent = r.phoneLbl+optional;
         document.getElementById("reg-phone").placeholder = r.phonePh;
         document.getElementById("lbl-reg-email").textContent = r.emailLbl;
         document.getElementById("reg-email").placeholder = r.emailPh;
@@ -646,9 +676,9 @@ body #att-scan.ycHide{display:none!important}
         );
       }
 
-      const isRegistered = store.name && normPhone(store.phone).length === 10 && store.registeredAt;
+      const isRegistered = registered();
       if (isRegistered) {
-        gate.classList.add("hidden");
+        unlockChat();
         updateSummary();
       } else {
         gate.classList.remove("hidden");
@@ -688,6 +718,7 @@ body #att-scan.ycHide{display:none!important}
         r.readAsDataURL(file);
       };
 
+      document.getElementById('reg-email').oninvalid=()=>document.getElementById('reg-extra').open=true;
       formView.onsubmit = async (e) => {
         e.preventDefault();
         const r = REG_I18N[regLang] || REG_I18N["en-IN"];
@@ -699,8 +730,8 @@ body #att-scan.ycHide{display:none!important}
         const okRules = document.getElementById("reg-chk-rules").checked;
         const okLog = document.getElementById("reg-chk-log").checked;
 
-        if (name.length < 2) return (errEl.textContent = r.errName);
-        if (!/^[6-9]\d{9}$/.test(phone)) return (errEl.textContent = r.errPhone);
+        if (name && !validName(name)) return (errEl.textContent = r.errName);
+        if (phone && !validPhone(phone)) return (errEl.textContent = r.errPhone);
         if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (errEl.textContent = r.errEmail);
         if (!okTruth || !okRules || !okLog) return (errEl.textContent = r.errChecks);
 
@@ -709,24 +740,15 @@ body #att-scan.ycHide{display:none!important}
         if(regButton.disabled)return;
         regButton.disabled=true;
         try {
-          const old=await db.ref(DB_ROOT+"/visitor_"+phone+"/meta/banned").once("value");
+          const anonId=phone?'':'g_'+crypto.randomUUID();
+          const roomId='visitor_'+(phone||anonId), visitorName=name||'Guest '+(phone?phone.slice(-4):anonId.slice(2,8));
+          const old=await db.ref(DB_ROOT+"/"+roomId+"/meta/banned").once("value");
           if(old.val()===true){errEl.textContent="यह नंबर ब्लॉक है। / This number is blocked.";return}
-        } catch(e){errEl.textContent="कनेक्शन जाँचें / Check connection";return}
-        finally{regButton.disabled=false}
-        store.name = name;
-        store.phone = phone;
-        store.email = email;
-        store.address = address;
-        store.avatar = regAvatar;
-        store.location = regLoc;
-        store.lang = regLang;
-        store.customRoom = "";
-        store.registeredAt = Date.now();
-        const roomId = getRoomId();
+        const registeredAt=Date.now();
         await db.ref(`${DB_ROOT}/${roomId}/meta`).update({
           roomId,
-          visitorName: name,
-          visitorPhone: "+91" + phone,
+          visitorName,
+          visitorPhone: phone?"+91"+phone:"",
           visitorEmail: email,
           visitorAddress: address,
           visitorAvatar: regAvatar,
@@ -736,12 +758,14 @@ body #att-scan.ycHide{display:none!important}
           consentAccepted: true,
           sourceName: "yeskpn.in",
           sourceType: "website",
-          registeredAt: store.registeredAt,
-          updatedAt: Date.now()
-        }).catch(() => {store.registeredAt=0;errEl.textContent="रजिस्ट्रेशन सेव नहीं हुआ / Registration failed"});
-        if(!store.registeredAt)return;
-        saveStore();applyLang();updateSummary();attachRoom();liveStats("sign_up");
-        gate.classList.add("hidden");
+          registeredAt, updatedAt:Date.now()
+        });
+        Object.assign(store,{name:visitorName,anonId,phone,email,address,avatar:regAvatar,location:regLoc,lang:regLang,customRoom:'',registeredAt});
+        saveStore();sessionStorage.setItem(sessionKey,signature());approved=signature()
+        }catch(e){errEl.textContent="रजिस्ट्रेशन सेव नहीं हुआ / Registration failed";return}
+        finally{regButton.disabled=false}
+        if(!registered())return
+        applyLang();updateSummary();unlockChat();attachRoom();liveStats("sign_up");
         setBanner(r.done, "ok");
       };
     })();
@@ -760,7 +784,17 @@ body #att-scan.ycHide{display:none!important}
     vMenu.querySelectorAll("[data-theme]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); applyTheme(b.dataset.theme); }; });
 
     document.getElementById("m-profile").onclick = () => { vMenu.classList.remove("open"); document.getElementById("v-name").value = store.name; document.getElementById("v-phone").value = store.phone; setupBox.classList.toggle("open"); };
-    document.getElementById("save-profile").onclick = async () => { const p = normPhone(document.getElementById("v-phone").value); store.name = document.getElementById("v-name").value.trim(); store.phone = p; store.customRoom = ""; saveStore(); applyLang(); setupBox.classList.remove("open"); attachRoom(); await db.ref(`${DB_ROOT}/${getRoomId()}/meta`).update({ roomId:getRoomId(), visitorName:store.name, visitorPhone:p, visitorEmail:store.email||"", visitorAddress:store.address||"", location:store.location||null, sourceName:"yeskpn.in", sourceType:"website", updatedAt:Date.now() }).catch(() => {}); };
+    document.getElementById("v-phone").readOnly=true;
+    document.getElementById("save-profile").onclick=async()=>{
+      const name=document.getElementById("v-name").value.trim()
+      if(!registered()||!validName(name)||document.getElementById("v-phone").value!==store.phone)return alert('सही नाम दर्ज करें / Enter a valid name')
+      try{
+        await db.ref(DB_ROOT+'/'+getRoomId()+'/meta').update({visitorName:name,visitorPhone:store.phone?'+91'+store.phone:'',updatedAt:Date.now()})
+        store.name=name;saveStore();sessionStorage.setItem(sessionKey,signature());approved=signature()
+        applyLang();setupBox.classList.remove('open')
+      }catch{alert('प्रोफाइल सेव नहीं हुई / Save failed')}
+    };
+
     document.getElementById("m-search").onclick = () => { vMenu.classList.remove("open"); searchBar.classList.toggle("open"); };
     document.getElementById("search-input").oninput = (e) => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#msg-stream .msg").forEach((el) => { el.style.display = !q || el.innerText.toLowerCase().includes(q) ? "" : "none"; }); };
     document.getElementById("close-search").onclick = () => { searchBar.classList.remove("open"); document.querySelectorAll("#msg-stream .msg").forEach((el) => el.style.display = ""); };
@@ -823,7 +857,7 @@ body #att-scan.ycHide{display:none!important}
       syncActionBtn();
     }
     function attachRoom() {
-      if(!store.registeredAt)return;
+      if(!registered())return;
       roomMetaRef?.off();applyAccess({});
       roomMetaRef=db.ref(`${DB_ROOT}/${getRoomId()}/meta`);
       roomMetaRef.on("value",snap=>applyAccess(snap.val()||{}));
@@ -860,7 +894,7 @@ body #att-scan.ycHide{display:none!important}
 
     async function sendMsg(extra = {}) {
       const text = (extra.text ?? msgInp.value).trim(), img = extra.imageUrl || pendingImg || "", audio = pendingAudio || "";
-      if(!store.registeredAt||blocked||(text&&access.text===false)||(img&&!access.photo)||(pendingFile&&!access.file)||(extra.lat&&!access.location)||(audio&&!access.audio))return setBanner("Permission required / अनुमति ज़रूरी है","err");
+      if(!registered()||blocked||(text&&access.text===false)||(img&&!access.photo)||(pendingFile&&!access.file)||(extra.lat&&!access.location)||(audio&&!access.audio))return setBanner("Permission required / अनुमति ज़रूरी है","err");
       const links=text.match(/(?:https?:\/\/|www\.)[^\s]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}[^\s]*/gi)||[];
       if(/(?:javascript|data|file|intent):/i.test(text)||links.some(link=>{
         try{const u=new URL(link);return !access.links||u.protocol!=="https:"||u.username||u.password||u.port||!["yeskpn.in","www.yeskpn.in"].includes(u.hostname)}catch{return true}
@@ -903,7 +937,7 @@ body #att-scan.ycHide{display:none!important}
       db.ref("chatsConfig/autoReplyEnabled").on("value", (s) => { if (s.val() !== null) autoReplyEnabled = Boolean(s.val()); });
       addEventListener("yc-stop",()=>{if(vcActive)stopCall();setRing(false)});let callWatch;
       function watchCalls(){
-      if(!store.registeredAt)return;
+      if(!registered())return;
       callWatch?.off();callWatch=db.ref(`${CALL_ROOT}/${getRoomId()}`);
       callWatch.on("value", async (s) => { const v = s.val(); if (!v||blocked){setRing(false);document.getElementById("vc-ring").style.display="none";return} if (v.status === "ringing" && Date.now()-Number(v.updatedAt)<90000 && v.from === "admin" && !vcActive) { ui("vc-ring-lbl").textContent=v.voiceOnly?"Incoming voice call":"Incoming video call";document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true); } else if (v.answer && vcPc && !vcPc.currentRemoteDescription) await vcPc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
       } window.addEventListener("yc-room",watchCalls);watchCalls();
@@ -973,7 +1007,7 @@ function askExit(){
  const box=sheetBox('बाहर निकलें? / Exit YaroChat?');
  choice(box,'रुकें · Stay',()=>{});
  choice(box,'बाहर निकलें · Exit',()=>{
-   leaving=true;visitorPulse(false);window.dispatchEvent(new Event("yc-stop"));
+   sessionStorage.removeItem(sessionKey);leaving=true;visitorPulse(false);window.dispatchEvent(new Event("yc-stop"));
    if(window===top&&history.length>2)history.go(-2);
    else{window.close();setTimeout(()=>{document.body.replaceChildren();const end=sheetBox('YaroChat');end.oncancel=e=>e.preventDefault();choice(end,'फिर खोलें · Open',()=>location.reload())},90)}
  })
@@ -1003,7 +1037,7 @@ ui('ycClock').onclick=()=>{
 };
 
 function visitorPulse(active=true){
- if(!store.registeredAt||blocked)return;
+ if(!registered()||blocked)return;
  db.ref(DB_ROOT+'/'+getRoomId()+'/meta/visitorUntil').set(active&&!leaving&&!document.hidden?Date.now()+45000:0).catch(()=>{})
 }
 function showAgent(){
@@ -1012,7 +1046,7 @@ function showAgent(){
  status.style.color=on?"#adffbe":"";
 }
 function expireTimed(){
- if(!store.registeredAt)return;
+ if(!registered())return;
  for(const [key,time] of expiry)if(time>0&&time<=Date.now()-dayCount(liveMeta)*86400000){
   db.ref(DB_ROOT+'/'+getRoomId()+'/messages/'+key).remove().then(()=>expiry.delete(key)).catch(()=>{})
  }
@@ -1181,7 +1215,7 @@ const add=(id,fn)=>{let b=btn('',fn);b.id=id;b.className='menu-row';menu.append(
 const more=add('ycMore',()=>page('more')),settings=add('ycSettings',()=>page('settings')),back=add('ycBack',()=>page('main'))
 const group=add('ycGroup',()=>{menu.classList.remove('open');const who=prompt('ग्रुप के लिए सदस्यों के नाम / Member names');if(who?.trim())draft('Group request / ग्रुप अनुरोध — '+who)})
 if(desk)group.remove()
-const version='2.1.0',update=add('ycUpdate',()=>check(true))
+const version='2.1.1',update=add('ycUpdate',()=>check(true))
 async function check(manual){
  try{
  const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
