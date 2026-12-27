@@ -465,43 +465,46 @@ body #att-scan.ycHide{display:none!important}
   <div id="qr-scan-modal" class="modal"><div class="modal-card" onclick="event.stopPropagation()"><h3 style="margin:0 0 6px;">Scan QR</h3><video id="qr-video" playsinline muted></video><p id="scan-status" style="margin:8px 0 0;font-size:12px;color:var(--muted);"></p><button id="close-qr-scan" type="button" style="margin-top:12px;width:100%;border:none;background:#DC2626;color:#FFF;border-radius:9px;padding:9px;font-weight:600;">Close</button></div></div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     window.addEventListener("error", (e) => { console.error("Visitor Error:", e.message); });
     const UPI_ID = "kpndubey43@axl", UPI_NAME = "Kamlesh Dubey", DB_ROOT = "chats_yarochat_web", CALL_ROOT = "calls_yarochat_web";
     const firebaseConfig = {
-      apiKey: "AIzaSyC0b8RFDm-F1yAUjBSW1fJZgWD-YAWm3zk",
-      authDomain: "yarochat-a5794.firebaseapp.com",
-      databaseURL: "https://yarochat-a5794-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "yarochat-a5794",
-      storageBucket: "yarochat-a5794.firebasestorage.app",
-      messagingSenderId: "79872821389",
-      appId: "1:79872821389:web:3d6a4eb421bc5b7f3fbac4"
-    };
+    "apiKey": "AIzaSyBfBfXG6QTrOY28WJiGk_J_GUHzaUyISww",
+    "authDomain": "yarochat-live.firebaseapp.com",
+    "databaseURL": "https://yarochat-live-default-rtdb.firebaseio.com",
+    "projectId": "yarochat-live",
+    "storageBucket": "yarochat-live.firebasestorage.app",
+    "messagingSenderId": "724896511525",
+    "appId": "1:724896511525:web:f2cf0d11238d5802e171cc",
+    "measurementId": "G-KMKHXM3XYT"
+};
     function esc(value){return String(value||"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")}
-    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
+    const guestApp=firebase.initializeApp(firebaseConfig,"YaroGuest");
+    const guestAuth=guestApp.auth(),db=guestApp.database();
+    const ready=new Promise((resolve)=>{const off=guestAuth.onAuthStateChanged(()=>{off();resolve()})});
 
-    const STORE_KEY = "yc_visitor_store_v14";
+    const STORE_KEY = "yc_live_store_22";
     const store=(()=>{
       try{const saved=JSON.parse(localStorage.getItem(STORE_KEY));if(saved&&typeof saved==='object'&&!Array.isArray(saved))return saved}catch{}
       return {name:'',phone:'',lang:'en-IN',theme:'light',days:7}
     })();
-    const sessionKey='yc.live.registration.v211.'+((navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'app':'web')
+    const sessionKey='yc.live.registration.v220.'+((navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'app':'web')
     const validName=n=>typeof n==='string'&&n.trim().length>=2&&/\p{L}/u.test(n)
     const validPhone=p=>typeof p==='string'&&/^[6-9]\d{9}$/.test(p)
     const signature=()=>JSON.stringify([store.registeredAt,store.name,store.phone,store.email,store.anonId])
     let approved=null
     if(performance.getEntriesByType('navigation')[0]?.type==='reload')approved=sessionStorage.getItem(sessionKey)
-    const registered=()=>!!approved&&approved===signature()&&validName(store.name)&&(validPhone(store.phone)||(store.phone===""&&/^g_[a-f0-9-]{36}$/.test(store.anonId)))&&Number.isFinite(store.registeredAt)&&store.registeredAt>0&&!store.customRoom
-    if(!registered()){
+    const registered=()=>guestAuth.currentUser?.isAnonymous&&guestAuth.currentUser.uid===store.anonId&&!!approved&&approved===signature()&&validName(store.name)&&(validPhone(store.phone)||store.phone==="")&&Number.isFinite(store.registeredAt)&&store.registeredAt>0&&!store.customRoom
+    if(!approved){
       approved=null;sessionStorage.removeItem(sessionKey)
       Object.assign(store,{name:'',phone:'',email:'',address:'',avatar:'',location:null,customRoom:'',registeredAt:0})
     }
     const unlockChat=()=>{if(registered()){document.querySelector('.wrap').removeAttribute('inert');document.getElementById('reg-gate').classList.add('hidden')}}
     const saveStore = () => localStorage.setItem(STORE_KEY, JSON.stringify(store));
     const normPhone = (p) => String(p || "").replace(/\D/g,"").slice(-10);
-    const getRoomId = () => store.customRoom ? store.customRoom : (normPhone(store.phone).length === 10 ? `visitor_${normPhone(store.phone)}` : `visitor_${store.anonId}`);
+    const getRoomId = () => "visitor_"+store.anonId;
 
     const banner = document.getElementById("banner"), setBanner = (m, c="ok") => { banner.textContent = m; banner.className = c; };
     const msgInp = document.getElementById("msg-input");
@@ -683,7 +686,12 @@ body #att-scan.ycHide{display:none!important}
         );
       }
 
-      const isRegistered = registered();
+      if(approved)ready.then(async()=>{
+        if(!registered())return;
+        const meta=(await db.ref(DB_ROOT+"/"+getRoomId()+"/meta").once("value")).val();
+        if(meta?.registeredAt===store.registeredAt&&!meta.banned&&!formView.classList.contains("active")){unlockChat();attachRoom()}
+      }).catch(()=>{});
+      const isRegistered = false;
       if (isRegistered) {
         unlockChat();
         updateSummary();
@@ -747,8 +755,17 @@ body #att-scan.ycHide{display:none!important}
         if(regButton.disabled||!formView.classList.contains("active")||!store.termsAcceptedAt)return;
         regButton.disabled=true;
         try {
-          const anonId=phone?'':'g_'+crypto.randomUUID();
-          const roomId='visitor_'+(phone||anonId), visitorName=name||'Guest '+(phone?phone.slice(-4):anonId.slice(2,8));
+          await ready;
+          await guestAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+          if(guestAuth.currentUser && !approved){
+            const prior=await db.ref(DB_ROOT+'/visitor_'+guestAuth.currentUser.uid+'/meta').once('value');
+            if(prior.val()?.banned){errEl.textContent="चैट बंद है / Blocked";return}
+            if(prior.exists())await guestAuth.signOut();
+          }
+          const user=guestAuth.currentUser||(await guestAuth.signInAnonymously()).user;
+          if(!user.isAnonymous)throw Error("Guest sign in failed");
+          const anonId=user.uid;
+          const roomId='visitor_'+anonId, visitorName=name||'Guest '+(phone?phone.slice(-4):anonId.slice(2,8));
           const old=await db.ref(DB_ROOT+"/"+roomId+"/meta/banned").once("value");
           if(old.val()===true){errEl.textContent="यह नंबर ब्लॉक है। / This number is blocked.";return}
         const registeredAt=Date.now();
@@ -947,7 +964,7 @@ body #att-scan.ycHide{display:none!important}
       if(!registered())return;
       callWatch?.off();callWatch=db.ref(`${CALL_ROOT}/${getRoomId()}`);
       callWatch.on("value", async (s) => { const v = s.val(); if (!v||blocked){setRing(false);document.getElementById("vc-ring").style.display="none";return} if (v.status === "ringing" && Date.now()-Number(v.updatedAt)<90000 && v.from === "admin" && !vcActive) { ui("vc-ring-lbl").textContent=v.voiceOnly?"Incoming voice call":"Incoming video call";document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true); } else if (v.answer && vcPc && !vcPc.currentRemoteDescription) await vcPc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
-      } window.addEventListener("yc-room",watchCalls);watchCalls();
+      } window.addEventListener("yc-room",watchCalls);
     })();
 (()=>{
 const el=id=>document.getElementById(id),gate=el('reg-gate'),vv=window.visualViewport;
@@ -1059,7 +1076,7 @@ function expireTimed(){
  }
 }
 addEventListener('yc-room',()=>visitorPulse());document.addEventListener('visibilitychange',()=>visitorPulse());
-addEventListener('pagehide',()=>visitorPulse(false));applyAccess({});attachRoom();visitorPulse();
+addEventListener('pagehide',()=>visitorPulse(false));applyAccess({});
 setInterval(()=>{visitorPulse();showAgent();expireTimed()},20000);
 ui('requestAccess').onclick=()=>{
  ui('v-menu').classList.remove('open');const box=sheetBox('अनुमति माँगें / Request access');
@@ -1232,7 +1249,7 @@ const add=(id,fn)=>{let b=btn('',fn);b.id=id;b.className='menu-row';menu.append(
 const more=add('ycMore',()=>page('more')),settings=add('ycSettings',()=>page('settings')),back=add('ycBack',()=>page('main'))
 const group=add('ycGroup',()=>{menu.classList.remove('open');const who=prompt('ग्रुप के लिए सदस्यों के नाम / Member names');if(who?.trim())draft('Group request / ग्रुप अनुरोध — '+who)})
 if(desk)group.remove()
-const version='2.1.3',update=add('ycUpdate',()=>check(true))
+const version='2.2.0',update=add('ycUpdate',()=>check(true))
 async function check(manual){
  try{
  const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
