@@ -297,7 +297,7 @@ body #att-scan.ycHide{display:none!important}
 #preview-name{min-width:0}
 
 #reg-gate.restoring .reg-shell{display:none}
-.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.2';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
+.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.3';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
 body .version23{font-size:12px;flex:none}
 body #v-menu{width:min(222px,66vw)!important;max-height:min(80dvh,calc(100dvh - 85px))!important;padding:5px!important;border-radius:15px!important}
 body #v-menu>button{font-size:16px!important;line-height:1.35!important;padding:9px 11px!important;min-height:43px;overflow-wrap:anywhere}
@@ -328,6 +328,20 @@ body #languages button{font-weight:550;line-height:1.5}
 #rules-drawer .rule-card small{font-size:13px;line-height:1.5}
 #rules-drawer .rule-card{padding:12px;text-align:left}
 body #v-menu .menu-row{overflow-wrap:anywhere}
+
+body #v-menu{width:min(202px,69vw)!important;padding:4px!important;border-radius:14px!important;gap:0}
+body #v-menu>button,body #v-menu .menu-row:has(#palette){
+ padding:7px 10px!important;margin:0!important;min-height:42px;font-size:16px!important;line-height:1.45!important;font-weight:520}
+body #v-menu :is(button span:not(.chip),#palTitle,#palette,#lang24){font-size:16px!important;line-height:1.45!important;font-weight:520!important}
+body #v-menu .menu-row:has(#palette){justify-content:flex-start;gap:12px;padding-block:4px!important}
+body #v-menu #palette{padding:4px 7px;max-width:70%;flex:1}
+body #v-menu :is(#ycMore,#ycSettings,#ycBack,#ycUpdate){font-weight:680!important}
+body #v-menu :is(#ycMore,#ycSettings):not(.ycHide){display:flex;align-items:center;justify-content:flex-start;gap:0}
+body #v-menu :is(#ycMore,#ycSettings)::after{content:"";margin-left:auto;margin-right:4px;width:7px;height:7px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
+body #v-menu #ycExit{margin:0!important;border-radius:0 0 10px 10px}
+body #v-menu #ycBack{top:-4px}
+body #v-menu .lang-row:not(.ycHide){margin:2px 5px}
+body #v-menu #lang24{padding:6px}
 </style>
 </head>
 <body>
@@ -778,7 +792,7 @@ body #v-menu .menu-row{overflow-wrap:anywhere}
       }
       const loading=document.createElement('button')
       loading.className='reg-primary-btn'
-      loading.textContent='YaroChat · v2.3.2 …'
+      loading.textContent='YaroChat · v2.3.3 …'
       loading.onclick=()=>location.reload()
       gate.prepend(loading);gate.classList.add('restoring')
       const retry=()=>loading.textContent='फिर कोशिश करें · Retry ↻'
@@ -1323,10 +1337,10 @@ const liveStats=(()=>{
  const label=document.createElement('label'),toggle=document.createElement('input'),info=document.createElement('span');
  label.style.cssText='display:flex;align-items:center;gap:10px;text-align:left;color:#395e55;font-size:13px;line-height:1.45;margin:0 auto 16px';
  toggle.type='checkbox';toggle.id='usageConsent';toggle.checked=enabled();label.append(toggle,info);
- const menu=document.createElement('button');menu.type='button';menu.id='analyticsOption';document.getElementById('m-site').before(menu);
+
  function refresh(){
   const text=({'hi-IN':'वैकल्पिक · Google Analytics + Tag Manager से उपयोग गिनने दें','mr-IN':'ऐच्छिक · Google Analytics + Tag Manager ला वापर मोजू द्या'})[store.lang]||'Optional · Allow usage measurement with Google Analytics + Tag Manager';
-  info.textContent=text;menu.textContent='Google Analytics + Tag Manager · '+(enabled()?'ON':'OFF');
+  info.textContent=text;
  }
  function send(name){
   if(!enabled()||!frame)return;
@@ -1348,7 +1362,7 @@ const liveStats=(()=>{
   }
  }
  function change(){localStorage.setItem(key,toggle.checked?'yes':'no');sync()}
- toggle.onchange=change;menu.onclick=()=>{toggle.checked=!enabled();change()};
+ toggle.onchange=change;
  addEventListener('storage',e=>{if(e.key===key||!e.key)sync()});
  document.getElementById('reg-extra').append(label);document.addEventListener('click',e=>{if(e.target.id==='go')refresh()});sync();
  return send
@@ -1444,7 +1458,7 @@ const logout24=add('logout24',()=>{
  if(confirm(label('Sign out? Guest chats cannot be restored by phone alone.','क्या वाकई साइन आउट करना चाहते हैं? केवल नंबर से पुरानी चैट वापस नहीं मिलेगी।','साइन आउट करायचे? फक्त नंबरवरून जुने चॅट परत मिळणार नाही.')))leaveLive()
 })
 const loc24=add('loc24',()=>{menu.classList.remove('open');document.dispatchEvent(new Event('yc-location'))})
-const version='2.3.2',update=add('ycUpdate',()=>check(true))
+const version='2.3.3',update=add('ycUpdate',()=>check(true))
 async function check(manual){
  try{
  const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
@@ -1455,7 +1469,7 @@ async function check(manual){
  }else if(manual)alert('YaroChat '+version+' · Up to date')
  }catch{if(manual)alert('अपडेट जाँच नहीं हो सकी / Check connection')}
 }
-update.textContent='YaroChat '+version+' · संवाद  ↻';check(false)
+update.textContent='YaroChat '+version+'  ↻';check(false)
 const root='requestQueue act-info act-select m-profile m-search requestAccess ycGroup ycSettings ycMore ycExit'.split(' ')
 const alertBtn24=add('alerts24',async()=>{
  if(alerts24()){localStorage.removeItem(alertKey24);clearRing24()}
@@ -1469,7 +1483,7 @@ const alertBtn24=add('alerts24',async()=>{
  }
  page('settings')
 })
-const cfg='alerts24 logout24 loc24 ycSound chooseMenu analyticsOption act-rules act-lock act-logout ycUpdate'.split(' ')
+const cfg='alerts24 logout24 loc24 ycSound chooseMenu act-rules act-lock act-logout ycUpdate'.split(' ')
 menu.prepend(back);menu.append(group.isConnected?group:settings,settings,more,$('ycExit'))
 function page(p){
  $('ycExit').textContent=label('Exit','बाहर निकलें','बाहेर पडा')
@@ -1499,10 +1513,10 @@ function page(p){
  $('requestAccess').textContent=label('Request access','अनुमति माँगें','परवानगी मागा')
  $('m-profile').textContent=label('My profile','मेरी प्रोफ़ाइल','माझे प्रोफाइल')
  alertBtn24.textContent=label('Phone alerts','फ़ोन सूचनाएँ','फोन सूचना')+(alerts24()?' · ON':' · OFF')
- more.textContent='›  '+label('More','और विकल्प','आणखी')
- settings.textContent='›  '+label('Settings','सेटिंग्स','सेटिंग्ज')
+ more.textContent=label('More','और विकल्प','आणखी')
+ settings.textContent=label('Settings','सेटिंग्स','सेटिंग्ज')
  group.textContent=label('Request new group','नए ग्रुप का अनुरोध','नवीन गटाची विनंती')
- back.textContent='‹  '+(p==='settings'?settings:more).textContent.slice(1).trim()
+ back.textContent='‹  '+(p==='settings'?settings:more).textContent.trim()
  for(const el of menu.children){
  let t=root.includes(el.id)?'main':cfg.includes(el.id)||el.matches('.lang-row,:has(#palette)')?'settings':'more'
  el.classList.toggle('ycHide',el===back?p==='main':t!==p)

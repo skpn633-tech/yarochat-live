@@ -5,6 +5,10 @@ function render(){
 const k=select.value,c=data[k],a=document.querySelector("article"),nav=document.querySelector("nav");document.documentElement.lang=k;document.title="YaroChat Live • "+c[0][id];a.replaceChildren();nav.replaceChildren();
 const h=document.createElement("h1");h.textContent=c[0][id];a.append(h);
 for(const index of [[1,2,3,4,7],[5,6],[7]][id]){const p=document.createElement("p");p.textContent=c[index];a.append(p)}
+const opt=document.createElement('label'),check=document.createElement('input');
+check.type='checkbox';check.checked=localStorage.getItem('yaroLiveStatsV2')==='yes';
+check.onchange=()=>localStorage.setItem('yaroLiveStatsV2',check.checked?'yes':'no');
+opt.append(check,({hi:' Google Analytics और Tag Manager से उपयोग मापने की अनुमति दें',mr:' Google Analytics आणि Tag Manager द्वारे वापर मोजण्यास अनुमती द्या'})[k]||' Allow usage measurement with Google Analytics and Tag Manager');a.append(opt);
 for(const [i,name] of ["privacy","terms","delete"].entries()){const x=document.createElement("a");x.textContent=c[0][i];x.href=name+".html?lang="+k;nav.append(x)}
 const x=document.createElement("a");x.href="https://www.yeskpn.in/p/contact-us.html";x.textContent=c[0][4]+" · yeskpn.in";nav.append(x)
 }select.onchange=render;render()</script></html>
