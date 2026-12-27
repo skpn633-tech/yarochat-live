@@ -1,11 +1,11 @@
 {
-  "name": "YaroChat",
-  "short_name": "YaroChat",
+  "name": "YaroChat Live",
+  "short_name": "Yaro Live",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#156B3B",
-  "theme_color": "#156B3B",
+  "background_color": "#ecf5f1",
+  "theme_color": "#075e54",
   "icons": [
     {
       "src": "./yarochat-192.png",
@@ -17,7 +17,7 @@
       "src": "./yarochat-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }

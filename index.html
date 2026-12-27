@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <title>YaroChat • yeskpn.in</title>
-  <link rel="icon" type="image/png" href="./yarochat-192.png" />
+  <link rel="icon" type="image/png" href="./yarochat-192.png?v=2" />
+  <link rel="apple-touch-icon" href="./yarochat-192.png?v=2" />
+  <meta name="apple-mobile-web-app-title" content="Yaro Live" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#156B3B" />
+  <meta name="theme-color" content="#075e54" />
   <style>
     :root { --bg:#EFEAE2; --card:#FFF; --text:#16201A; --muted:#475569; --border:#DCE7DF; --mine:#D9FDD3; --hdr:linear-gradient(90deg,#156B3B,#1D8348); --sheet:#FFFFFF; --accent:#156B3B; --danger:#DC2626; }
     body.theme-dim { --bg:#1B242B; --card:#24303A; --text:#E6EDF3; --muted:#9FB0C0; --border:#334350; --mine:#1F4E3A; --hdr:linear-gradient(90deg,#104C2B,#17663B); --sheet:#24303A; }
@@ -119,14 +122,44 @@
     .reg-checks label { display:flex; align-items:flex-start; gap:8px; cursor:pointer; line-height:1.35; }
     .reg-err { color:#B91C1C; font-size:12.5px; min-height:18px; margin-bottom:6px; text-align:left; font-weight:600; }
     .reg-footer-note { margin-top:14px; padding-top:11px; border-top:1px dashed #CBD5E1; font-size:12px; color:#475569; line-height:1.5; text-align:left; }
+
+:root{--hdr:linear-gradient(105deg,#065449,#007461);--accent:#007660}
+.auth-screen,#reg-gate{background:linear-gradient(160deg,#075e54,#008069 32%,#e9f4ef 32.1%)}
+.auth-card,.reg-shell{border:0;border-radius:26px;box-shadow:0 14px 50px #003e3224}
+.auth-card img,.reg-logo{width:94px;height:94px;border-radius:26px;border:0;box-shadow:0 6px 16px #014c352b}
+.auth-card .btn,.reg-primary-btn{background:#007660;color:white;min-height:48px;border-radius:14px;font-size:16px}
+button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
+html,body{overscroll-behavior:none;height:100%;overflow:hidden}
+:root{--vh:100dvh;--vt:0px}
+.wrap,#reg-gate,#lock-modal{height:var(--vh);top:var(--vt);bottom:auto}
+.wrap{position:relative;width:100%;max-width:720px;overflow:hidden}
+#reg-gate{display:block;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch;padding:max(12px,env(safe-area-inset-top)) 12px max(22px,env(safe-area-inset-bottom));scroll-padding-block:18px;overflow-anchor:none;background:linear-gradient(165deg,#075e54,#00846c 215px,#e6f1eb 216px)}
+#reg-gate.hidden{display:none}.reg-shell{margin:0 auto;max-width:490px;padding:20px;box-shadow:0 12px 34px #06332b21;border:0}
+#reg-gate:has(#reg-welcome-view:not([style*="none"])) .reg-shell{margin-top:max(0px,calc((var(--vh) - 410px)/2))}
+.reg-field{margin-bottom:16px}.reg-field label{font-size:14px;color:#183d38}.reg-input,.reg-phone-box{border-radius:12px;background:#f8fbfa;border:1px solid #cbded7}
+.reg-input:focus,.reg-phone-box:focus-within{outline:3px solid #0aa58328;border-color:#008069}
+input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-width:0;scroll-margin-block:12px}
+#reg-phone{width:100%;letter-spacing:.07em;color:#122d28}.reg-primary-btn,.reg-lang-btn.active{background:#008069;border-color:#008069}.reg-checks label{font-size:13px;line-height:1.5}
+
+.reg-lang-bar,#v-menu [data-lang],#v-menu [data-theme],.menu-row:has(#ret-select),.reg-field:has(#reg-address),.reg-field:has(#reg-email),#m-settings,#m-group,#hdr-phone-btn,#hdr-video-btn{display:none!important}
+.choose{display:block;margin-left:auto;padding:9px 14px;border:1px solid #ccded8;border-radius:12px;background:white;color:#075e54;font-weight:650}
+.reg-title{color:#073f36;font-size:25px}.reg-sub{line-height:1.6}.reg-chip{background:#e4f6ee;color:#006552}
+#languages{width:min(100%,490px);max-height:85dvh;margin:auto auto 0;padding:14px 0 max(10px,env(safe-area-inset-bottom));border-radius:23px 23px 0 0;border:0;background:#241c31;color:white}
+#languages::backdrop{background:#09162b99}
+#languages button{display:flex;justify-content:space-between;width:100%;background:none;color:white;padding:18px 26px;border:0;border-bottom:1px solid #50455e;font-size:18px}
+#languages button[aria-pressed=true]{color:#cb9cff}#languages span{color:#33d894}
+#languages #go{justify-content:center;background:#9551d7;font-weight:700}
+#languages:before{content:"";display:block;margin:0 auto 8px;background:#807789;height:4px;border-radius:5px;width:45px}
+
+#v-menu{max-height:75dvh;overflow:auto;overscroll-behavior:contain}
   </style>
 </head>
 <body>
   <!-- WhatsApp-style Registration Gate -->
   <div id="reg-gate" aria-modal="true" role="dialog">
-    <div class="reg-shell">
+    <div class="reg-shell"><button type="button" class="choose" id="choose"></button>
       <div id="reg-welcome-view" class="reg-welcome-view">
-        <img class="reg-logo" src="./yarochat-192.png" alt="YaroChat" />
+        <img class="reg-logo" src="./yarochat-192.png?v=2" alt="YaroChat" />
         <div class="reg-chip">YaroChat • yeskpn.in</div>
         <h1 class="reg-title" id="rw-title">Welcome to YaroChat</h1>
         <p class="reg-sub" id="rw-sub">For support, questions, or information, please complete your registration first. Your details and location may be recorded for safety.</p>
@@ -151,14 +184,14 @@
 
         <div class="reg-field">
           <label for="reg-name"><span id="lbl-reg-name">Full Name</span> <span class="req-star">*</span></label>
-          <input id="reg-name" class="reg-input" type="text" required placeholder="Enter your full name" />
+          <input id="reg-name" autocomplete="name" class="reg-input" type="text" required placeholder="Enter your full name" />
         </div>
 
         <div class="reg-field">
           <label for="reg-phone"><span id="lbl-reg-phone">Mobile Number</span> <span class="req-star">*</span></label>
           <div class="reg-phone-box">
             <span class="reg-prefix">+91</span>
-            <input id="reg-phone" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number" />
+            <input id="reg-phone" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="10-digit mobile number" />
           </div>
           <div id="reg-sms-otp-slot" class="reg-otp-slot">
             <input id="reg-sms-otp" class="reg-input" type="text" inputmode="numeric" maxlength="6" placeholder="SMS OTP (for later)" />
@@ -183,7 +216,7 @@
         <div class="reg-field">
           <label id="lbl-reg-avatar">Profile / ID Image (Optional)</label>
           <div class="reg-avatar-row">
-            <img id="reg-avatar-prev" class="reg-avatar-prev" src="./yarochat-192.png" alt="Preview" />
+            <img id="reg-avatar-prev" class="reg-avatar-prev" src="./yarochat-192.png?v=2" alt="Preview" />
             <input id="reg-avatar-file" type="file" accept="image/*" style="font-size:12px;max-width:100%;" />
           </div>
         </div>
@@ -215,8 +248,8 @@
   <div class="wrap">
     <header>
       <div class="hdr-left">
-        <button id="back-btn" class="back-btn" type="button">&#8592;</button>
-        <img src="./yarochat-192.png" alt="YaroChat" />
+        <button id="back-btn" class="back-btn" type="button"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <img src="./yarochat-192.png?v=2" alt="YaroChat" />
         <div style="min-width:0;">
           <strong id="hdr-title" style="display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">YaroChat Support</strong>
           <small><span id="status-dot" class="dot"></span><span id="status-text">yeskpn.in &bull; Offline</span></small>
@@ -238,11 +271,11 @@
       <div class="menu-sep"></div>
       <button id="m-settings" type="button">Settings (Group / Live / Video Call)</button>
       <div class="menu-sep"></div>
-      <button data-lang="en-IN" type="button">English</button>
+      <button id="chooseMenu" type="button"></button><button data-lang="en-IN" type="button">English</button>
       <button data-lang="hi-IN" type="button">हिन्दी</button>
       <button data-lang="mr-IN" type="button">मराठी</button>
       <div class="menu-sep"></div>
-      <button data-theme="light" type="button">Theme: White</button>
+      <div class="menu-row"><label for="palette" id="palTitle">Theme</label><select id="palette"></select></div><button data-theme="light" type="button">Theme: White</button>
       <button data-theme="dim" type="button">Theme: Dim</button>
       <button data-theme="dark" type="button">Theme: Black</button>
       <div class="menu-sep"></div>
@@ -250,13 +283,14 @@
       <button id="m-backup" type="button">Export Backup</button>
       <button id="m-keep" type="button">Request Permanent Keep</button>
       <button id="m-clear" type="button">Clear All Chat</button>
+      <button type="button" id="share-live">WhatsApp · YaroChat Live</button>
       <button id="m-site" type="button">Open yeskpn.in</button>
     </div>
 
     <div id="setup-box">
       <div class="grid3">
         <input id="v-name" type="text" placeholder="Your name" />
-        <input id="v-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit phone" />
+        <input id="v-phone" readonly type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit phone" />
         <button id="save-profile" class="btn-g" type="button">Save</button>
       </div>
       <div id="profile-summary" style="font-size:12px;color:var(--muted);"></div>
@@ -338,6 +372,7 @@
       messagingSenderId: "79872821389",
       appId: "1:79872821389:web:3d6a4eb421bc5b7f3fbac4"
     };
+    function esc(value){return String(value||"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")}
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
@@ -361,7 +396,7 @@
 
     const REG_I18N = {
       "en-IN": {
-        back: "← Back", badge: "Secure Registration",
+        back: "‹ Back", badge: "Secure Registration",
         nameLbl: "Full Name", namePh: "Enter your full name",
         phoneLbl: "Mobile Number", phonePh: "10-digit mobile number",
         emailLbl: "Email ID (Optional / Ready for OTP later)", emailPh: "name@example.com",
@@ -380,7 +415,7 @@
         done: "Registration completed."
       },
       "hi-IN": {
-        back: "← वापस", badge: "सुरक्षित रजिस्ट्रेशन",
+        back: "‹ वापस", badge: "सुरक्षित रजिस्ट्रेशन",
         nameLbl: "पूरा नाम", namePh: "अपना सही नाम लिखें",
         phoneLbl: "मोबाइल नंबर", phonePh: "10 अंकों का नंबर",
         emailLbl: "ईमेल आईडी (वैकल्पिक / बाद में OTP के लिए तैयार)", emailPh: "name@example.com",
@@ -399,7 +434,7 @@
         done: "रजिस्ट्रेशन पूरा हो गया।"
       },
       "mr-IN": {
-        back: "← मागे", badge: "सुरक्षित नोंदणी",
+        back: "‹ मागे", badge: "सुरक्षित नोंदणी",
         nameLbl: "पूर्ण नाव", namePh: "तुमचे खरे नाव लिहा",
         phoneLbl: "मोबाईल नंबर", phonePh: "10 अंकी मोबाईल नंबर",
         emailLbl: "ईमेल आयडी (ऐच्छिक / नंतर OTP साठी तयार)", emailPh: "name@example.com",
@@ -449,7 +484,7 @@
       const locText = document.getElementById("reg-loc-text");
       const avatarPrev = document.getElementById("reg-avatar-prev");
       let regAvatar = store.avatar || "";
-      let regLoc = store.location || { source: "pending", label: "Checking" };
+      let regLoc = store.location || { source: "none", label: "" };
       let regLang = "en-IN";
 
       if (YC_OTP_CONFIG.REQUIRE_EMAIL_OTP) document.getElementById("reg-email-otp-slot").classList.add("active");
@@ -458,6 +493,13 @@
       function applyRegLang(lang) {
         regLang = REG_I18N[lang] ? lang : "en-IN";
         const r = REG_I18N[regLang];
+        const copy={
+          "hi-IN":["यारो चैट में आपका स्वागत है","सहायता के लिए अपना नाम और मोबाइल नंबर दर्ज करें।","रजिस्ट्रेशन शुरू करें","फ़ोटो और स्थान साझा करना आपकी मर्ज़ी है।","‹ वापस","केवल 10 अंक दर्ज करें। +91 पहले से जुड़ा है।"],
+          "mr-IN":["यारो चॅटमध्ये आपले स्वागत आहे","मदतीसाठी आपले नाव आणि मोबाइल क्रमांक द्या.","नोंदणी सुरू करा","फोटो आणि स्थान शेअर करणे ऐच्छिक आहे.","‹ मागे","फक्त १० अंक टाका. +91 आधीच जोडले आहे."],
+          "en-IN":["Welcome to YaroChat","Enter your name and mobile number to start a support chat.","Get started","Sharing a photo or location is optional.","‹ Back","Enter 10 digits only. +91 is already included."]
+        }[regLang];
+        ["rw-title","rw-sub","open-reg-form-btn","rw-note"].forEach((id,i)=>document.getElementById(id).textContent=copy[i]);
+        r.back=copy[4];r.note=copy[5];r.errPhone=copy[5];
         document.getElementById("back-to-welcome-btn").textContent = r.back;
         document.getElementById("rf-badge").textContent = r.badge;
         document.getElementById("lbl-reg-name").textContent = r.nameLbl;
@@ -479,7 +521,9 @@
         if (regLoc.source === "ip") locText.textContent = `${r.locApprox} ${regLoc.label}`;
         else if (regLoc.source === "gps") locText.textContent = `GPS: ${regLoc.label}`;
         else if (regLoc.source === "unavailable") locText.textContent = r.locDenied;
-        else locText.textContent = r.locChecking;
+        else locText.textContent = "—";
+        document.getElementById("lbl-reg-loc").textContent=({"hi-IN":"स्थान (वैकल्पिक)","mr-IN":"स्थान (पर्यायी)"})[regLang]||"Location (optional)";
+        document.getElementById("reg-retry-loc").textContent=({"hi-IN":"स्थान साझा करें","mr-IN":"स्थान शेअर करा"})[regLang]||"Share location";
         document.querySelectorAll(".reg-lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.regLang === regLang));
       }
 
@@ -503,19 +547,7 @@
       async function detectLocation() {
         const r = REG_I18N[regLang] || REG_I18N["en-IN"];
         locText.textContent = r.locChecking;
-        const ipFallback = async () => {
-          try {
-            const res = await fetch("https://ipapi.co/json/", { cache: "no-store" });
-            if (!res.ok) throw new Error("ip");
-            const j = await res.json();
-            const label = [j.city, j.region, j.country_name].filter(Boolean).join(", ") || "Approximate area";
-            regLoc = { source: "ip", label, city: j.city || "", region: j.region || "" };
-            locText.textContent = `${r.locApprox} ${label}`;
-          } catch {
-            regLoc = { source: "unavailable", label: "Unavailable" };
-            locText.textContent = r.locDenied;
-          }
-        };
+        const ipFallback=()=>{regLoc={source:"unavailable",label:"Unavailable"};locText.textContent=r.locDenied};
         if (!navigator.geolocation) return ipFallback();
         navigator.geolocation.getCurrentPosition(
           (pos) => {
@@ -535,15 +567,15 @@
         updateSummary();
       } else {
         gate.classList.remove("hidden");
-        applyRegLang("en-IN");
-        detectLocation();
+        applyRegLang(store.lang || "en-IN");
+        gate.scrollTop=0;
       }
 
       document.getElementById("open-reg-form-btn").onclick = () => {
         welcomeView.style.display = "none";
         formView.classList.add("active");
         applyRegLang(store.lang || "en-IN");
-        detectLocation();
+        gate.scrollTop=0;
       };
       document.getElementById("back-to-welcome-btn").onclick = () => {
         formView.classList.remove("active");
@@ -575,7 +607,7 @@
         e.preventDefault();
         const r = REG_I18N[regLang] || REG_I18N["en-IN"];
         const name = document.getElementById("reg-name").value.trim();
-        const phone = normPhone(document.getElementById("reg-phone").value);
+        const phone = document.getElementById("reg-phone").value.trim();
         const email = document.getElementById("reg-email").value.trim();
         const address = document.getElementById("reg-address").value.trim();
         const okTruth = document.getElementById("reg-chk-truth").checked;
@@ -583,7 +615,7 @@
         const okLog = document.getElementById("reg-chk-log").checked;
 
         if (name.length < 2) return (errEl.textContent = r.errName);
-        if (phone.length !== 10) return (errEl.textContent = r.errPhone);
+        if (!/^[6-9]\d{9}$/.test(phone)) return (errEl.textContent = r.errPhone);
         if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (errEl.textContent = r.errEmail);
         if (!okTruth || !okRules || !okLog) return (errEl.textContent = r.errChecks);
 
@@ -646,7 +678,7 @@
     document.getElementById("m-settings").onclick = () => { vMenu.classList.remove("open"); document.getElementById("settings-modal").classList.add("open"); };
     document.getElementById("close-settings").onclick = () => document.getElementById("settings-modal").classList.remove("open");
     document.getElementById("join-group-btn").onclick = () => { store.customRoom = document.getElementById("group-room-inp").value.trim().replace(/\s+/g,"_"); saveStore(); attachRoom(); document.getElementById("settings-modal").classList.remove("open"); };
-    document.getElementById("m-clear").onclick = async () => { vMenu.classList.remove("open"); try { await db.ref(`${DB_ROOT}/${getRoomId()}/messages`).remove(); document.getElementById("msg-stream").innerHTML = ""; setBanner("Cleared", "ok"); } catch (e) { setBanner("Delete failed: " + e.message, "err"); } };
+    document.getElementById("m-clear").onclick = async () => { vMenu.classList.remove("open"); if(!confirm("सभी संदेश हटाएँ? / Delete all messages?"))return; try { await db.ref(`${DB_ROOT}/${getRoomId()}/messages`).remove(); document.getElementById("msg-stream").innerHTML = ""; setBanner("Cleared", "ok"); } catch (e) { setBanner("Delete failed: " + e.message, "err"); } };
     document.getElementById("m-backup").onclick = () => { vMenu.classList.remove("open"); const rows = [...document.querySelectorAll("#msg-stream .msg")].map((el) => el.innerText); const blob = new Blob([JSON.stringify({ room:getRoomId(), name:store.name, phone:store.phone, email:store.email, address:store.address, location:store.location, messages:rows }, null, 2)], { type:"application/json" }); const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = `${getRoomId()}-backup.json`; a.click(); URL.revokeObjectURL(u); };
     document.getElementById("m-keep").onclick = () => { vMenu.classList.remove("open"); sendMsg({ text:"Request: Keep chat permanently." }); };
     document.getElementById("m-site").onclick = () => window.open("https://www.yeskpn.in", "_blank", "noopener");
@@ -668,7 +700,7 @@
     const pBar = document.getElementById("preview-bar"), pThumb = document.getElementById("preview-thumb"), pAudio = document.getElementById("preview-audio"), pName = document.getElementById("preview-name");
     const actionBtn = document.getElementById("action-btn"), micSvg = document.getElementById("mic-svg"), sendSvg = document.getElementById("send-svg");
     let pendingImg = null, pendingFile = null, pendingAudio = null, msgsRef = null, readRef = null, mediaRec = null, audioChunks = [], recSec = 0, recInt = null;
-    const syncActionBtn = () => { const hasContent = Boolean(msgInp.value.trim() || pendingImg || pendingFile || pendingAudio); micSvg.style.display = hasContent ? "none" : "block"; sendSvg.style.display = hasContent ? "block" : "none"; actionBtn.classList.toggle("rec", Boolean(mediaRec && mediaRec.state === "recording")); };
+    const syncActionBtn = () => { const hasContent = !access.audio || Boolean(msgInp.value.trim() || pendingImg || pendingFile || pendingAudio); micSvg.style.display = hasContent ? "none" : "block"; sendSvg.style.display = hasContent ? "block" : "none"; actionBtn.classList.toggle("rec", Boolean(mediaRec && mediaRec.state === "recording")); };
     msgInp.oninput = syncActionBtn;
     const resetMedia = () => { pendingImg = pendingFile = pendingAudio = null; pThumb.style.display = pAudio.style.display = pBar.style.display = "none"; syncActionBtn(); };
     document.getElementById("clear-media").onclick = resetMedia;
@@ -686,11 +718,27 @@
       if (mediaRec && mediaRec.state === "recording") { mediaRec.stop(); return; }
       try { const s = await navigator.mediaDevices.getUserMedia({ audio:true }); audioChunks = []; recSec = 0; mediaRec = new MediaRecorder(s); mediaRec.ondataavailable = (e) => e.data.size && audioChunks.push(e.data); mediaRec.onstop = () => { s.getTracks().forEach((t) => t.stop()); clearInterval(recInt); recBar.style.display = "none"; syncActionBtn(); if (!audioChunks.length) return; const r = new FileReader(); r.onload = () => { pendingAudio = r.result; pAudio.src = pendingAudio; pAudio.style.display = "block"; pName.textContent = "Voice"; pBar.style.display = "flex"; syncActionBtn(); }; r.readAsDataURL(new Blob(audioChunks, { type:"audio/webm" })); }; mediaRec.start(); recBar.style.display = "flex"; syncActionBtn(); recInt = setInterval(() => { recSec++; recTimer.textContent = `${String(Math.floor(recSec/60)).padStart(2,"0")}:${String(recSec%60).padStart(2,"0")}`; }, 1000); } catch { setBanner("Mic denied", "err"); }
     }
-    actionBtn.onclick = () => { if (msgInp.value.trim() || pendingImg || pendingFile || pendingAudio) sendMsg(); else toggleRecord(); };
+    actionBtn.onclick = () => { if (msgInp.value.trim() || pendingImg || pendingFile || pendingAudio) sendMsg(); else if(access.audio&&!blocked)toggleRecord(); };
     document.getElementById("stop-rec-btn").onclick = () => mediaRec?.stop(); document.getElementById("cancel-rec-btn").onclick = () => { audioChunks = []; mediaRec?.stop(); resetMedia(); };
 
     function refreshTicks() { document.querySelectorAll("#msg-stream .msg.visitor .tick").forEach((el) => { const ok = Number(el.dataset.ts || 0) <= adminReadAt; el.textContent = ok ? "✓✓" : "✓"; el.classList.toggle("read", ok); }); }
+    let roomMetaRef,access={},blocked=false;
+    function applyAccess(meta){
+      access=meta.permissions||{};blocked=meta.banned===true;
+      const allow={photo:['cam-btn','att-photo','att-cam'],file:['att-doc'],location:['att-loc'],video:['hdr-video-btn']};
+      for(const [key,ids] of Object.entries(allow))for(const id of ids)
+        document.getElementById(id).style.setProperty('display',access[key]&&!blocked?(id.startsWith('att')?'flex':'grid'):'none','important');
+      msgInp.disabled=blocked||access.text===false;
+      actionBtn.disabled=blocked;
+      if(blocked)setBanner('Chat blocked / चैट बंद है','err');
+      syncActionBtn();
+    }
     function attachRoom() {
+      if(!store.registeredAt)return;
+      roomMetaRef?.off();applyAccess({});
+      roomMetaRef=db.ref(`${DB_ROOT}/${getRoomId()}/meta`);
+      roomMetaRef.on("value",snap=>applyAccess(snap.val()||{}));
+      window.dispatchEvent(new Event('yc-room'));
       if (msgsRef) msgsRef.off(); if (readRef) readRef.off();
       const stream = document.getElementById("msg-stream"); stream.innerHTML = ""; msgNodes.clear(); const id = getRoomId();
       readRef = db.ref(`${DB_ROOT}/${id}/meta/adminReadAt`); readRef.on("value", (s) => { adminReadAt = Number(s.val() || 0); refreshTicks(); });
@@ -698,22 +746,30 @@
       msgsRef.on("child_added", (s) => {
         const m = s.val(), key = s.key; if (!m || !key) return;
         const d = document.createElement("div"); d.className = `msg ${m.senderRole === "admin" ? "admin" : "visitor"}`;
+        for(const field of ["text","visitorName","fileName","imageUrl","audioData","fileData","lat","lng"])
+          if(m[field])m[field]=esc(m[field]);
+        m.createdAt=Number(m.createdAt)||0;
         if (m.text) d.innerHTML += `<div>${m.text}</div>`; if (m.imageUrl) d.innerHTML += `<img class="media-img" src="${m.imageUrl}" />`;
         if (m.audioData) d.innerHTML += `<audio controls src="${m.audioData}" style="max-width:220px;margin-top:5px;"></audio>`;
-        if (m.fileData && m.fileName) d.innerHTML += `<a class="file-link" href="${m.fileData}" download="${m.fileName}">${m.fileName}</a>`;
+        if (/^data:[^,]*;base64,/i.test(m.fileData) && m.fileName) d.innerHTML += `<a class="file-link" href="${m.fileData}" download="${m.fileName}">${m.fileName}</a>`;
         if (m.lat) d.innerHTML += `<a class="file-link" target="_blank" href="https://maps.google.com/?q=${m.lat},${m.lng}">Maps</a>`;
         const tick = m.senderRole === "visitor" ? `<span class="tick ${(m.createdAt||0)<=adminReadAt?"read":""}" data-ts="${m.createdAt||0}">${(m.createdAt||0)<=adminReadAt?"✓✓":"✓"}</span>` : "";
-        d.innerHTML += `<div class="meta-row"><span>${m.visitorName || store.name || "Visitor"}</span>${tick}</div>`;
+        d.innerHTML += `<div class="meta-row"><span>${m.visitorName || esc(store.name) || "Visitor"}</span>${tick}</div>`;
         let pressTimer = null; const askDel = () => { d.classList.add("selected"); if (confirm("Delete?")) { db.ref(`${DB_ROOT}/${id}/messages/${key}`).remove().catch((e) => setBanner("Delete failed: " + e.message, "err")); } else d.classList.remove("selected"); };
         d.addEventListener("touchstart", () => { pressTimer = setTimeout(askDel, 550); }); d.addEventListener("touchend", () => clearTimeout(pressTimer)); d.addEventListener("contextmenu", (e) => { e.preventDefault(); askDel(); });
         msgNodes.set(key, d); stream.appendChild(d); document.getElementById("messages").scrollTop = 1e9;
       });
       msgsRef.on("child_removed", (s) => { msgNodes.get(s.key)?.remove(); msgNodes.delete(s.key); });
     }
-    attachRoom();
+    applyAccess({});attachRoom();
 
     async function sendMsg(extra = {}) {
       const text = (extra.text ?? msgInp.value).trim(), img = extra.imageUrl || pendingImg || "", audio = pendingAudio || "";
+      if(!store.registeredAt||blocked||(text&&access.text===false)||(img&&!access.photo)||(pendingFile&&!access.file)||(extra.lat&&!access.location)||(audio&&!access.audio))return setBanner("Permission required / अनुमति ज़रूरी है","err");
+      const links=text.match(/(?:https?:\/\/|www\.)[^\s]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}[^\s]*/gi)||[];
+      if(/(?:javascript|data|file|intent):/i.test(text)||links.some(link=>{
+        try{const u=new URL(link);return !access.links||u.protocol!=="https:"||u.username||u.password||u.port||!["yeskpn.in","www.yeskpn.in"].includes(u.hostname)}catch{return true}
+      }))return setBanner("Link blocked / लिंक की अनुमति नहीं है","err");
       if (!text && !img && !pendingFile && !audio && !extra.lat) return;
       const now = Date.now(), id = getRoomId();
       try { await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", senderRole:"visitor", createdAt:now }); await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), visitorEmail:store.email||"", visitorAddress:store.address||"", location:store.location||null, locationLabel:store.location?.label||"", sourceName:"yeskpn.in", sourceType:"website", lastMessage:text||(audio?"Audio":"Media"), updatedAt:now }); const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"]; const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : ""); if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.innerHTML = `<div>${reply}</div>`; document.getElementById("msg-stream").appendChild(b); } if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok"); } catch (e) { setBanner("Send failed: " + e.message, "err"); }
@@ -749,8 +805,56 @@
 
       db.ref("chatsConfig/presence").on("value", (s) => { adminOnline = s.val()?.status === "live"; document.getElementById("status-dot").classList.toggle("live", adminOnline); applyLang(); });
       db.ref("chatsConfig/autoReplyEnabled").on("value", (s) => { if (s.val() !== null) autoReplyEnabled = Boolean(s.val()); });
-      db.ref(CALL_ROOT).on("value", async (s) => { const v = (s.val() || {})[getRoomId()]; if (!v) return; if (v.status === "ringing" && v.from === "admin" && !vcActive) { document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true); } else if (v.answer && vcPc && !vcPc.currentRemoteDescription) await vcPc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
+      let callWatch;
+      function watchCalls(){
+      if(!store.registeredAt)return;
+      callWatch?.off();callWatch=db.ref(`${CALL_ROOT}/${getRoomId()}`);
+      callWatch.on("value", async (s) => { const v = s.val(); if (!v||blocked) return; if (v.status === "ringing" && v.from === "admin" && !vcActive) { document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true); } else if (v.answer && vcPc && !vcPc.currentRemoteDescription) await vcPc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
+      } window.addEventListener("yc-room",watchCalls);watchCalls();
     })();
+(()=>{
+const el=id=>document.getElementById(id),gate=el('reg-gate'),vv=window.visualViewport;
+function fit(){
+ document.documentElement.style.setProperty('--vh',(vv?.height||innerHeight)+'px');
+ document.documentElement.style.setProperty('--vt',(vv?.offsetTop||0)+'px');
+ if(gate.contains(document.activeElement))requestAnimationFrame(()=>document.activeElement.scrollIntoView({block:'nearest'}));
+}
+vv?.addEventListener('resize',fit);vv?.addEventListener('scroll',fit);fit();
+const dlg=document.createElement('dialog');dlg.id='languages';dlg.setAttribute('aria-label','Language');document.body.append(dlg);
+const langs={'en-IN':'English','hi-IN':'हिन्दी','mr-IN':'मराठी'};
+function refresh(){
+ const text=(langs[store.lang]||'English')+'  ⌄';
+ el('choose').textContent=text;el('chooseMenu').textContent='◎  '+text;
+ const palette=el("palette"),labels=({"hi-IN":["थीम","हल्की","धुंधली","गहरी"],"mr-IN":["थीम","फिकट","मंद","गडद"]})[store.lang]||["Theme","Light","Dim","Dark"];
+ el("palTitle").textContent=labels[0];palette.replaceChildren(...["light","dim","dark"].map((v,i)=>new Option(labels[i+1],v)));palette.value=store.theme||"light";
+ palette.onchange=()=>applyTheme(palette.value);
+ document.documentElement.lang=store.lang||'en-IN';
+}
+function choose(){
+ vMenu.classList.remove('open');let next=store.lang||'en-IN';
+ function draw(){
+ dlg.replaceChildren();
+ for(const [key,label] of Object.entries(langs)){
+ const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',key===next);
+ const mark=document.createElement('span');mark.textContent=key===next?'✔':'○';b.append(mark);
+ b.onclick=()=>{next=key;draw();dlg.querySelector('[aria-pressed=true]').focus()};dlg.append(b);
+ }
+ const go=document.createElement('button');go.id='go';go.textContent=({'hi-IN':'जारी रखें','mr-IN':'पुढे जा'})[next]||'Continue';
+ go.onclick=()=>{document.querySelector('[data-reg-lang="'+next+'"]').click();refresh();dlg.close()};dlg.append(go);
+ }
+ draw();dlg.showModal();
+}
+el("share-live").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("YaroChat Live https://skpn633-tech.github.io/yarochat-live/"),"_blank","noopener,noreferrer");
+el('choose').onclick=el('chooseMenu').onclick=choose;refresh();
+if(window===top){
+ if(!history.state?.yc)history.pushState({yc:true},'');
+ addEventListener('popstate',()=>{
+ if(el('reg-form-view').classList.contains('active')&&!gate.classList.contains('hidden'))el('back-to-welcome-btn').click();
+ else if(confirm(({'hi-IN':'यारो चैट से बाहर निकलें?','mr-IN':'यारो चॅट बंद करायचे?'})[store.lang]||'Exit YaroChat?')){history.back();return}
+ history.pushState({yc:true},'');
+ });
+}
+})();
   </script>
 </body>
 </html>
