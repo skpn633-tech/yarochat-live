@@ -2008,6 +2008,14 @@ async function api236(action,fields={}){
  const user=isDesk236?auth.currentUser:guestAuth.currentUser
  if(!user||(isDesk236&&!pinUnlocked))throw Error('Sign in required')
  const token=await user.getIdToken()
+ if(['send','verify','session'].includes(action)){
+ const url='https://script.google.com/macros/s/AKfycbxt7eInyBniD5mn5zndE7ybIJwo4_HvVdpsf7IOeMNSQxLk8XZxFsOgmH-Ni1OIWPZG/exec'
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url))throw Error('Email service not configured.')
+ const reply=await fetch(url,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...fields,action,token}),signal:AbortSignal.timeout(40000)})
+ const json=await reply.json().catch(()=>({error:'Email service unavailable. Please try again.'}))
+ if(!reply.ok||json.error||(action==='send'&&!json.sent&&!json.verified)||(action==='session'&&typeof json.email!=='string')||(action==='verify'&&!json.verified))throw Error(json.error||'Email service unavailable.')
+ return json
+ }
  let res
  try{res=await fetch('https://us-central1-yarochat-live.cloudfunctions.net/yaro236',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({...fields,action}),signal:AbortSignal.timeout(40000)})}catch{}
  if(!res||res.status===404)throw Error(lang236('Server unavailable. Please contact support.','सर्वर उपलब्ध नहीं है। सहायता से संपर्क करें।','सर्व्हर उपलब्ध नाही. मदतीसाठी संपर्क करा.'))
