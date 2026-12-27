@@ -297,7 +297,7 @@ body #att-scan.ycHide{display:none!important}
 #preview-name{min-width:0}
 
 #reg-gate.restoring .reg-shell{display:none}
-.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.4';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
+.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.5';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
 body .version23{font-size:12px;flex:none}
 body #v-menu{width:min(222px,66vw)!important;max-height:min(80dvh,calc(100dvh - 85px))!important;padding:5px!important;border-radius:15px!important}
 body #v-menu>button{font-size:16px!important;line-height:1.35!important;padding:9px 11px!important;min-height:43px;overflow-wrap:anywhere}
@@ -363,6 +363,29 @@ body #v-menu #lang24{padding:6px}
 #messages.picking234 .msg:not(.photo234){padding-left:26px}
 #messages .picked234{outline:2px solid #008069;outline-offset:1px;border-radius:12px}
 #messages.picking234 :is(audio,video){pointer-events:none}
+#messages .msg[data-key234]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#messages .msg.picked234{background:#abead8!important;color:#063529!important;outline:3px solid #008b73;box-shadow:0 0 0 4px #039f7c26!important}
+#messages .picked234 .media-img{filter:brightness(.66) saturate(.8)}
+#messages .picked234 .box234{width:23px;height:23px;accent-color:#00654e}
+#messages .media-img{cursor:zoom-in}
+#media234{gap:1px;flex-wrap:wrap;padding-inline:3px}
+#media234 button{padding:3px;min-width:36px}
+#media234 button[hidden]{display:none!important}
+@media(max-width:360px){#media234 button{min-width:30px;padding:2px}#media234 strong{font-size:13px}}
+dialog.view235[open]{display:flex;flex-direction:column;position:fixed;inset:0;width:100vw;height:100dvh;max-height:none;max-width:none;margin:0;padding:0;border:none;background:#071217;color:white}
+.view235>div:first-child{display:flex;padding:max(6px,env(safe-area-inset-top)) 10px 6px;align-items:center}
+.view235 button{color:white;background:transparent;border:0;min-width:46px;height:46px;font-size:26px}
+.view235 button:first-child{margin-right:auto}
+.view235 svg{width:24px;height:24px}
+.view235>div:last-child{flex:1;overflow:auto;min-height:0}
+.view235 img{width:100%;height:100%;object-fit:contain;display:block}
+.view235 img.zoom235{width:220%;height:auto;max-width:none}
+#v-menu #logout24{color:#bb382f!important;font-weight:650}
+#info-modal .modal-card{max-height:86dvh;overflow:auto}
+#perm235{color:#067962;font-size:17px;display:block;padding:12px 0}
+#exit235{position:fixed;z-index:200;bottom:85px;left:50%;transform:translateX(-50%);max-width:90vw;border:0;border-radius:14px;background:#073d36;color:white;padding:12px 16px;overflow-wrap:anywhere}
+#exit235:empty{display:none}
+@media(max-width:820px),(pointer:coarse){body #back-btn{display:none!important}body .hdr-left{padding-left:5px}}
 </style>
 </head>
 <body>
@@ -465,7 +488,7 @@ body #v-menu #lang24{padding:6px}
         <img src="./yarochat-192.png?v=2" alt="YaroChat" />
         <div style="min-width:0;">
           <strong id="hdr-title" style="display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">YaroChat Support</strong>
-          <small><span id="status-dot" style="display:none" class="dot"></span><span id="status-text">yeskpn.in</span></small>
+          <small><span id="status-dot" style="display:none" class="dot"></span><span id="status-text"></span></small>
         </div>
       </div>
       <div class="hdr-actions"><button type="button" id="ycClock" aria-label="Auto delete">◷ 24h</button>
@@ -597,20 +620,42 @@ body #v-menu #lang24{padding:6px}
       try{const saved=JSON.parse(localStorage.getItem(STORE_KEY));if(saved&&typeof saved==='object'&&!Array.isArray(saved))return saved}catch{}
       return {name:'',phone:'',lang:'en-IN',theme:'light',days:7}
     })();
-    const ready=readyAuth.then(()=>guestAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL))
+    const ready=readyAuth.then(async()=>{
+      await guestAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+      if(!guestAuth.currentUser&&store.anonId&&store.registeredAt){
+        await new Promise(resolve=>setTimeout(resolve,1200))
+      }
+    })
     let signingOut=false
     async function leaveLive(remote=false){
       if(signingOut)return
       signingOut=true
-      const path=DB_ROOT+'/'+getRoomId()+'/meta/visitorUntil'
+      const path=DB_ROOT+'/'+getRoomId()
       approved=null
       document.querySelector('.wrap').inert=true
       window.dispatchEvent(new Event('yc-stop'))
-      if(!remote)await Promise.race([db.ref(path).set(-1).catch(()=>{}),new Promise(r=>setTimeout(r,1200))])
+      if(!remote){
+       const now=Date.now(),ref=db.ref(path),key=ref.child('messages').push().key
+       const patch={'meta/visitorUntil':-1,'meta/updatedAt':now,'meta/lastMessage':'साइन आउट · Signed out'}
+       if(!blocked&&access.text!==false)patch['messages/'+key]={senderRole:'visitor',type:'text',visitorName:store.name,text:'साइन आउट · Signed out',timed:true,createdAt:now}
+       const ok=await Promise.race([ref.update(patch).then(()=>true).catch(()=>false),new Promise(r=>setTimeout(()=>r(false),4500))])
+       if(!ok)alert('एडमिन तक सूचना की पुष्टि नहीं हुई। इस डिवाइस से साइन आउट हो रहा है।')
+      }
       try{await guestAuth.signOut();localStorage.removeItem(STORE_KEY)}
       finally{location.reload()}
     }
     guestAuth.onAuthStateChanged(()=>{if(approved&&guestAuth.currentUser?.uid!==store.anonId)location.reload()})
+    window.addEventListener('storage',e=>{
+      if(e.key!==STORE_KEY||!approved||signingOut)return
+      if(!e.newValue)return location.reload()
+      try{
+        const fresh=JSON.parse(e.newValue)
+        if(fresh.anonId!==store.anonId)return location.reload()
+        if(fresh.phone!==store.phone||fresh.email!==store.email||fresh.name!==store.name){
+          Object.assign(store,fresh);approved=signature();paintProfile()
+        }
+      }catch{}
+    })
     const validName=n=>typeof n==='string'&&n.trim().length>=2&&/\p{L}/u.test(n)
     const validPhone=p=>typeof p==='string'&&/^[6-9]\d{9}$/.test(p)
     const signature=()=>JSON.stringify([store.registeredAt,store.name,store.phone,store.email,store.anonId])
@@ -695,8 +740,8 @@ body #v-menu #lang24{padding:6px}
     function applyLang() {
       const t = I18N[store.lang] || I18N["en-IN"];
       document.documentElement.lang = store.lang;
-      document.getElementById("hdr-title").textContent=store.name||"YaroChat Live";
-      document.getElementById("status-text").textContent = "yeskpn.in";
+      document.getElementById("hdr-title").textContent="YaroChat Live";
+      document.getElementById("status-text").textContent = "";
       document.getElementById("welcome-title").textContent = t.welcome; document.getElementById("welcome-sub").textContent = t.sub; msgInp.placeholder = t.ph;
       ["profile","group","autofill","search","qr","settings","backup","keep","clear","site"].forEach((k) => { const el = document.getElementById("m-"+k); if (el) el.textContent = t[k]; });
       document.getElementById("m-ret-lbl").textContent = t.ret;
@@ -813,7 +858,7 @@ body #v-menu #lang24{padding:6px}
       }
       const loading=document.createElement('button')
       loading.className='reg-primary-btn'
-      loading.textContent='YaroChat · v2.3.4 …'
+      loading.textContent='YaroChat · v2.3.5 …'
       loading.onclick=()=>location.reload()
       gate.prepend(loading);gate.classList.add('restoring')
       const retry=()=>loading.textContent='फिर कोशिश करें · Retry ↻'
@@ -823,12 +868,23 @@ body #v-menu #lang24{padding:6px}
         if(u?.isAnonymous){
           const m=(await db.ref(DB_ROOT+'/visitor_'+u.uid+'/meta').once('value')).val()
           if(m?.revokedAt||m?.visitorUntil===-1)return leaveLive(true)
-          if(m?.registeredAt&&m.visitorName&&m.visitorPhone){
+          if(m?.registeredAt&&m.visitorPhone){
+            if(!m.visitorName)m.visitorName='Guest '+normPhone(m.visitorPhone).slice(-4)
             Object.assign(store,{anonId:u.uid,name:m.visitorName,phone:normPhone(m.visitorPhone),email:m.visitorEmail||'',address:m.visitorAddress||'',avatar:m.visitorAvatar||'',location:m.location||null,registeredAt:m.registeredAt,customRoom:''})
             approved=signature()
             if(!registered())throw Error('Invalid session')
             saveStore();applyLang();paintProfile();renderFaqs();updateSummary();unlockChat();attachRoom()
           }
+        }
+        if(!approved&&store.registeredAt&&store.anonId&&(!u||u.uid===store.anonId)){
+          clearTimeout(timer)
+          loading.textContent='सत्र फिर जाँचें · Retry'
+          const help=document.createElement('div')
+          help.style.cssText='background:white;color:#14382c;border-radius:16px;padding:16px;margin-top:12px'
+          help.textContent='पुराना सत्र नहीं मिला। उसी ब्राउज़र में इंटरनेट जाँचकर फिर प्रयास करें। / Saved session unavailable. Retry in the original browser.'
+          const reset=document.createElement('button');reset.className='reg-primary-btn';reset.textContent='लॉगआउट · Log out'
+          reset.onclick=()=>{if(confirm('इस डिवाइस से लॉगआउट करें? केवल नंबर से पुरानी चैट वापस नहीं आएगी।'))leaveLive(true)}
+          help.append(reset);gate.append(help);return
         }
         if(!approved){
           Object.assign(store,{name:'',phone:'',email:'',address:'',avatar:'',location:null,customRoom:'',registeredAt:0})
@@ -1018,7 +1074,12 @@ body #v-menu #lang24{padding:6px}
       roomMetaRef=db.ref(`${DB_ROOT}/${getRoomId()}/meta`);
       roomMetaRef.on("value",snap=>{
         const m=snap.val()
-        if(!m?.registeredAt&&registered()&&!signingOut){leaveLive(true);return}
+        if(!m?.registeredAt&&registered()&&!signingOut){
+          if(m?.revokedAt||m?.visitorUntil===-1)return leaveLive(true)
+          liveMeta={};blocked=true;msgInp.disabled=true;actionBtn.disabled=true
+          setBanner('खाता लोड नहीं हुआ। कनेक्शन जाँचें और फिर खोलें।','err')
+          return
+        }
         applyAccess(m||{})
       });
       window.dispatchEvent(new Event('yc-room'));
@@ -1041,7 +1102,7 @@ body #v-menu #lang24{padding:6px}
         const tick = m.senderRole === "visitor" ? `<span class="tick ${(m.createdAt||0)<=adminReadAt?"read":""}" data-ts="${m.createdAt||0}">${(m.createdAt||0)<=adminReadAt?"✓✓":"✓"}</span>` : "";
         d.innerHTML += `<div class="meta-row"><span>${m.visitorName || esc(store.name) || "Visitor"}</span>${tick}</div>`;
         let pressTimer = null; const askDel = () => { d.classList.add("selected"); if (confirm("Delete?")) { db.ref(`${DB_ROOT}/${id}/messages/${key}`).remove().catch((e) => setBanner("Delete failed: " + e.message, "err")); } else d.classList.remove("selected"); };
-        const react=()=>m.imageUrl||m.audioData||m.fileData?window.select234(d):window.reactMenu(d,id,key,askDel);
+        const react=()=>window.select234(d);
         d.addEventListener("touchstart",()=>{pressTimer=setTimeout(()=>{d.classList.add("held234");react()},500)});
         for(const ev of ["touchmove","touchend","touchcancel"])d.addEventListener(ev,()=>clearTimeout(pressTimer));
         d.oncontextmenu=e=>{e.preventDefault();clearTimeout(pressTimer);react()};window.paintReaction(d,m);
@@ -1184,7 +1245,7 @@ soundLabel();ui('ycSound').onclick=()=>{localStorage.setItem(soundKey,localStora
 let leaving=false;
 function askExit(){
  if(document.querySelector('dialog[open]'))return;
- const box=sheetBox('बाहर निकलें? / Exit YaroChat?');
+ const box=sheetBox(tr('Exit YaroChat?','क्या आप बाहर निकलना चाहते हैं?','तुम्हाला बाहेर पडायचे आहे का?'));box.id='exitConfirm235';
  choice(box,'रुकें · Stay',()=>{});
  choice(box,'बाहर निकलें · Exit',()=>{
    leaving=true;visitorPulse(false);window.dispatchEvent(new Event("yc-stop"));
@@ -1194,10 +1255,22 @@ function askExit(){
 }
 ui('ycExit').onclick=()=>{ui('v-menu').classList.remove('open');askExit()};
 if(window===top){
- if(!history.state?.yc)history.pushState({yc:true},'');
+ function armBack235(){if(!history.state?.yc)history.pushState({yc:true},'')}
+ armBack235()
+ window.addEventListener('pageshow',e=>{if(e.persisted){leaving=false;armBack235();visitorPulse()}})
  window.addEventListener('popstate',()=>{
    if(leaving)return;history.pushState({yc:true},'');
-   if(document.querySelector('dialog[open]')){document.querySelector('dialog[open]').close();return}
+   const topDialog=Array.from(document.querySelectorAll('dialog[open]')).pop()
+   if(topDialog){topDialog.close();return}
+   if(document.querySelector('.ycReact')){document.dispatchEvent(new Event('pointerdown'));return}
+   if(ui('qr-scan-modal').classList.contains('open')){stopScan();return}
+   const modal=document.querySelector('.modal.open')
+   if(modal){modal.classList.remove('open');return}
+   if(ui('attach-sheet').classList.contains('open')){ui('attach-sheet').classList.remove('open');return}
+   if(ui('v-menu').classList.contains('open')&&!ui('ycBack').classList.contains('ycHide')){ui('ycBack').click();return}
+   if(ui('media234').classList.contains('active')){window.clear234();return}
+   if(ui('search-bar').classList.contains('open')){ui('close-search').click();return}
+   if(ui('vc-full').style.display==='flex'){ui('vc-min').click();return}
    if(ui('v-menu').classList.contains('open')){ui('v-menu').classList.remove('open');return}
    if(ui("reg-form-view").classList.contains("active")&&!ui("reg-gate").classList.contains("hidden")){ui("back-to-welcome-btn").click();return}
    askExit()
@@ -1223,7 +1296,7 @@ function visitorPulse(active=true){
 var connected24;
 function showAgent(){
  const status=document.getElementById("status-text"),on=Number(liveMeta.agentUntil)>Date.now();
- status.textContent=on?({"hi-IN":"✔ ऑनलाइन · सीधे चैट करें","mr-IN":"✔ ऑनलाइन · थेट चॅट करा"})[store.lang]||"✔ Online · Chat now":connected24===undefined?"yeskpn.in":connected24?({"hi-IN":"आप ऑनलाइन हैं","mr-IN":"तुम्ही ऑनलाइन आहात"})[store.lang]||"You're online":({"hi-IN":"ऑफ़लाइन","mr-IN":"ऑफलाइन"})[store.lang]||"Offline";
+ status.textContent=on?({"hi-IN":"✔ ऑनलाइन · सीधे चैट करें","mr-IN":"✔ ऑनलाइन · थेट चॅट करा"})[store.lang]||"✔ Online · Chat now":connected24===undefined?"":connected24?({"hi-IN":"आप ऑनलाइन हैं","mr-IN":"तुम्ही ऑनलाइन आहात"})[store.lang]||"You're online":({"hi-IN":"ऑफ़लाइन","mr-IN":"ऑफलाइन"})[store.lang]||"Offline";
  status.style.color=on?"#adffbe":"";
 }
 function expireTimed(){
@@ -1267,7 +1340,7 @@ function renderDecision(d,m){
 }
 function paintProfile(){
  const title=ui('hdr-title'),image=document.querySelector('.hdr-left img')
- title.textContent=store.name||'YaroChat Live';title.title=title.textContent
+ title.textContent='YaroChat Live';title.title=title.textContent
  image.src=store.avatar||'./yarochat-192.png?v=2'
 }
 function profile(){
@@ -1286,7 +1359,7 @@ function profile(){
  for(const [key,label,type] of [['name',tr('Name','नाम','नाव'),'text'],['phone',tr('Mobile · +91','मोबाइल · +91','मोबाईल · +91'),'tel'],['email',tr('Email','ईमेल','ईमेल'),'email'],['address',tr('City / Address','शहर / पता','शहर / पत्ता'),'text']]){
  const l=document.createElement('label'),f=document.createElement('input')
  l.textContent=label;f.type=type;f.value=store[key]||'';f.id='profile-'+key;f.maxLength=key==='name'?60:180
- if(type==='tel'){f.inputMode='numeric';f.maxLength=10;f.readOnly=true;f.title='Sign out to change number'}
+ if(type==='tel'){f.inputMode='numeric';f.maxLength=10;f.required=true;f.oninput=()=>f.value=f.value.replace(/\D/g,'').slice(0,10)}
  l.append(f);box.append(l);fields[key]=f
  }
  const err=document.createElement('div');err.role='alert';err.style.color='#ce4545';box.append(err)
@@ -1294,8 +1367,9 @@ function profile(){
  choice(box,tr('Cancel','वापस','मागे'),()=>{})
  const save=choice(box,tr('Save changes','बदलाव सेव करें','बदल जतन करा'),async()=>{
  const name=fields.name.value.trim(),phone=fields.phone.value.trim(),email=fields.email.value.trim(),address=fields.address.value.trim()
- if(phone!==store.phone||!validName(name)||(phone&&!validPhone(phone))||(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))throw Error(fail())
+ if(!validName(name)||!validPhone(phone)||(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))throw Error(fail())
  if(!registered()||blocked)throw Error('Access denied')
+ if(phone!==store.phone&&!confirm(tr('Correct the phone on this same chat? For another account, sign out.','इसी चैट का नंबर सुधारें? दूसरा खाता बनाने के लिए साइन आउट करें।','याच चॅटचा क्रमांक दुरुस्त करायचा? दुसऱ्या खात्यासाठी साइन आउट करा.')))return
  await db.ref(DB_ROOT+'/'+getRoomId()+'/meta').update({visitorName:name,visitorPhone:phone,visitorEmail:email,visitorAvatar:avatar,visitorAddress:address,updatedAt:Date.now()})
  Object.assign(store,{name,phone,email,address,avatar});approved=signature();saveStore();paintProfile()
  })
@@ -1460,6 +1534,11 @@ if(!desk){
 const badge=$('hdr-fb-badge')
 for(const [node,k] of [[trigger,'dots'],[$('hdr-video-btn'),'video'],[$('hdr-phone-btn'),'phone'],[$('cam-btn'),'cam'],[$('emoji-btn'),'smile'],[$('pin-btn'),'pin']])node.innerHTML=icon(k)
 if(badge)trigger.append(badge)
+if(navigator.maxTouchPoints||matchMedia('(pointer:coarse)').matches){
+ const em=$('emoji-btn')
+ em.title='Keyboard · Emoji'
+ em.onclick=e=>{e.preventDefault();$('attach-sheet').classList.remove('open');input.focus();navigator.virtualKeyboard?.show?.()}
+}
 const grid=document.querySelector('.attach-grid')
 function draft(text){$('attach-sheet').classList.remove('open');if(text){input.value+=text;input.focus();syncActionBtn()}}
 function tile(id,label,fn){
@@ -1489,7 +1568,13 @@ const logout24=add('logout24',()=>{
  if(confirm(label('Sign out? Guest chats cannot be restored by phone alone.','क्या वाकई साइन आउट करना चाहते हैं? केवल नंबर से पुरानी चैट वापस नहीं मिलेगी।','साइन आउट करायचे? फक्त नंबरवरून जुने चॅट परत मिळणार नाही.')))leaveLive()
 })
 const loc24=add('loc24',()=>{menu.classList.remove('open');document.dispatchEvent(new Event('yc-location'))})
-const version='2.3.4',update=add('ycUpdate',()=>check(true))
+const full235=add('full235',async()=>{
+ menu.classList.remove('open')
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{alert(label('Install from the browser menu for full screen','पूरी स्क्रीन के लिए ब्राउज़र मेन्यू से ऐप इंस्टॉल करें','पूर्ण स्क्रीनसाठी ब्राउझर मेनूमधून अ‍ॅप इन्स्टॉल करा'))}
+})
+menu.append(full235,logout24)
+const version='2.3.5',update=add('ycUpdate',()=>check(true))
 async function check(manual){
  try{
  const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
@@ -1501,7 +1586,7 @@ async function check(manual){
  }catch{if(manual)alert('अपडेट जाँच नहीं हो सकी / Check connection')}
 }
 update.textContent='YaroChat '+version+'  ↻';check(false)
-const root='requestQueue act-info act-select m-profile m-search requestAccess ycGroup ycSettings ycMore ycExit'.split(' ')
+const root='logout24 full235 requestQueue act-info act-select m-profile m-search requestAccess ycGroup ycSettings ycMore ycExit'.split(' ')
 const alertBtn24=add('alerts24',async()=>{
  if(alerts24()){localStorage.removeItem(alertKey24);clearRing24()}
  else{
@@ -1515,7 +1600,7 @@ const alertBtn24=add('alerts24',async()=>{
  page('settings')
 })
 const cfg='alerts24 logout24 loc24 ycSound chooseMenu act-rules act-lock act-logout ycUpdate'.split(' ')
-menu.prepend(back);menu.append(group.isConnected?group:settings,settings,more,$('ycExit'))
+menu.prepend(back);menu.append(group.isConnected?group:settings,settings,more,full235,logout24,$('ycExit'))
 function page(p){
  $('ycExit').textContent=label('Exit','बाहर निकलें','बाहेर पडा')
  if(!desk){
@@ -1539,10 +1624,11 @@ function page(p){
  }
  })
  }
- logout24.textContent=label('Sign out','साइन आउट','साइन आउट')
+ full235.textContent=document.fullscreenElement?label('Exit full screen','पूरी स्क्रीन बंद करें','पूर्ण स्क्रीन बंद करा'):label('Full screen','पूरी स्क्रीन','पूर्ण स्क्रीन')
+ logout24.textContent=label('Log out','लॉगआउट','लॉगआउट')
  loc24.textContent=label('Share my location','स्थान साझा करें','स्थान शेअर करा')
  $('requestAccess').textContent=label('Request access','अनुमति माँगें','परवानगी मागा')
- $('m-profile').textContent=label('My profile','मेरी प्रोफ़ाइल','माझे प्रोफाइल')
+ $('m-profile').textContent=label('Edit profile','प्रोफ़ाइल बदलें','प्रोफाइल बदला')
  alertBtn24.textContent=label('Phone alerts','फ़ोन सूचनाएँ','फोन सूचना')+(alerts24()?' · ON':' · OFF')
  more.textContent=label('More','और विकल्प','आणखी')
  settings.textContent=label('Settings','सेटिंग्स','सेटिंग्ज')
@@ -1587,8 +1673,8 @@ const rows=()=>Array.from(feed.querySelectorAll('.msg[data-key234]')).filter(d=>
 const count234=document.createElement('strong')
 const close234=btn('×',()=>{chosen.clear();paint234()})
 const all234=btn('',()=>{const list=rows(),all=list.every(d=>chosen.has(d));chosen.clear();if(!all)list.forEach(d=>chosen.add(d));paint234()})
-const save234=btn('',async()=>{
- const list=[...chosen].map(d=>items.get(d)).filter(x=>x?.url)
+const save234=btn('',()=>downloadItems([...chosen].map(d=>items.get(d)).filter(x=>x?.url)))
+async function downloadItems(list){
  const denied=list.find(x=>!desk&&!access[x.permission])
  if(denied)return requests([denied.permission])
  for(const item of list){
@@ -1604,7 +1690,7 @@ const save234=btn('',async()=>{
    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
   }catch{alert(label('Download failed','डाउनलोड नहीं हुआ','डाउनलोड झाले नाही'));return}
  }
-})
+}
 save234.id='download234';save234.title='Download';save234.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-6-6 6 6 6-6M4 17v4h16v-4"/></svg>'
 const trash234=btn('',async()=>{
  const id=room(),patch={}
@@ -1619,7 +1705,62 @@ const react234=btn('☺',()=>{
  window.reactMenu(d,item.id,item.key,()=>{window.select234(d);trash234.click()})
 })
 react234.title='React'
-bar234.append(close234,count234,all234,react234,save234,trash234)
+function mediaFile(item){
+ const match=/^data:([^;,]+)[^,]*;base64,(.*)$/i.exec(item.url)
+ if(!match)throw Error('Download this item first')
+ const type=match[1],ext=type.split('/')[1]?.replace(/^jpeg$/,'jpg')||'bin'
+ const raw=atob(match[2]),data=new Uint8Array(raw.length)
+ for(let i=0;i<raw.length;i++)data[i]=raw.charCodeAt(i)
+ return new File([data],item.name||'YaroChat-'+item.key+'.'+ext,{type})
+}
+function share235(list){
+ if(!list.length||list.some(x=>x.id!==room())||(desk?!pinUnlocked:blocked||!registered()))return
+ const denied=list.find(x=>x.url&&!desk&&!access[x.permission])
+ if(denied)return requests([denied.permission])
+ const text=list.map(x=>x.text).filter(Boolean).join('\n')
+ const payload={}
+ if(text)payload.text=text
+ try{
+  const files=list.filter(x=>x.url).map(mediaFile)
+  if(files.length)payload.files=files
+  if(navigator.share&&(!navigator.canShare||navigator.canShare(payload))){
+   navigator.share(payload).then(()=>close234.click()).catch(e=>{if(e.name!=='AbortError')fallback()})
+   return
+  }
+ }catch{}
+ fallback()
+ function fallback(){
+  const box=sheetBox(label('Share','शेयर करें','शेअर करा'))
+  if(text){
+   choice(box,'WhatsApp · Text',()=>window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener,noreferrer'))
+   choice(box,label('Copy text','टेक्स्ट कॉपी करें','मजकूर कॉपी करा'),()=>navigator.clipboard.writeText(text))
+  }
+  if(list.some(x=>x.url))choice(box,label('Download to share','डाउनलोड करके शेयर करें','डाउनलोड करून शेअर करा'),()=>downloadItems(list.filter(x=>x.url)))
+  choice(box,'×',()=>{})
+ }
+}
+const shareButton=btn('',()=>share235(rows().filter(d=>chosen.has(d)).map(d=>items.get(d))))
+shareButton.id='share235';shareButton.title='Share';shareButton.setAttribute('aria-label','Share')
+shareButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6-4m-6 7 6 4"/></svg>'
+function view235(url,item){
+ const box=document.createElement('dialog');box.className='view235'
+ const image=document.createElement('img');image.src=url;image.alt='Photo'
+ const controls=document.createElement('div')
+ const exit=btn('×',()=>box.close())
+ const zoom=btn('＋',()=>{image.classList.toggle('zoom235');zoom.textContent=image.classList.contains('zoom235')?'−':'＋'})
+ image.onclick=()=>zoom.click()
+ controls.append(exit,zoom)
+ if(item){
+  const dl=btn('',()=>{box.close();downloadItems([item])})
+  dl.title='Download';dl.innerHTML=save234.innerHTML
+  const sh=btn('',()=>{box.close();share235([item])});sh.title='Share';sh.innerHTML=shareButton.innerHTML
+  controls.append(sh,dl)
+ }
+ const viewport=document.createElement('div');viewport.append(image)
+ box.append(controls,viewport);document.body.append(box);box.onclose=()=>box.remove();box.showModal()
+}
+window.view235=view235
+bar234.append(close234,count234,all234,react234,shareButton,save234,trash234)
 function paint234(){
  for(const d of chosen)if(!d.isConnected||items.get(d).id!==room())chosen.delete(d)
  const active=chosen.size>0
@@ -1643,13 +1784,14 @@ window.setup234=(d,id,key,m)=>{
  d.dataset.key234=key
  const photo=d.querySelector('.media-img'),file=d.querySelector('a[download]'),audio=d.querySelector('audio')
  const url=photo?.src||file?.href||audio?.src
- items.set(d,{id,key,url,name:file?.download,permission:photo?'photo':file?'file':'audio'})
+ const text=[d.querySelector('.msg-head>div')?.textContent??(m.text?d.firstElementChild?.textContent:''),d.querySelector('a[href*="google.com/maps"]')?.href].filter(Boolean).join(' ')
+ items.set(d,{id,key,url,text,name:file?.download,permission:photo?'photo':file?'file':'audio'})
  const box=document.createElement('input');box.type='checkbox';box.className='box234';box.setAttribute('aria-label','Select')
  d.append(box)
  if(url){
   d.classList.add('asset234')
   if(photo){
-   photo.draggable=false;d.classList.add('photo234')
+   photo.onclick=()=>view235(url,items.get(d));photo.draggable=false;d.classList.add('photo234')
    if(!m.text)d.classList.add('bare234')
   }
   if(file){
@@ -1660,6 +1802,8 @@ window.setup234=(d,id,key,m)=>{
     player.controls=true;player.preload='metadata';player.src=url;player.playsInline=true;file.before(player)
    }
   }
+ }
+ {
   let timer
   const stop=()=>clearTimeout(timer)
   d.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)timer=setTimeout(()=>{ignoreUntil=Date.now()+1500;window.select234(d)},500)})
@@ -1671,6 +1815,7 @@ window.setup234=(d,id,key,m)=>{
  d.addEventListener('touchend',()=>{if(d.classList.contains('held234')){ignoreUntil=Date.now()+700;d.classList.remove('held234')}})
  d.addEventListener('click',e=>{
   if(!chosen.size)return
+  if(e.target.tagName==='A')e.preventDefault()
   e.stopImmediatePropagation()
   if(Date.now()<ignoreUntil)return
   if(chosen.has(d))chosen.delete(d);else chosen.add(d)
@@ -1755,7 +1900,9 @@ window.recordNote=async()=>{
  }catch(e){clean();alert('Microphone unavailable / माइक की अनुमति जाँचें')}
 }
 const picker=$(desk?'img-inp':'img-input');picker.multiple=true
-picker.onchange=async()=>{
+const camera235=$(desk?'cam-inp':'cam-input')
+picker.onchange=camera235.onchange=e=>prepare235(e.target)
+async function prepare235(picker){
  const files=Array.from(picker.files),target=room();picker.value=''
  if(!files.length)return
  if(files.length>10||files.some(f=>!f.type.startsWith('image/')||f.size>15000000))return alert('अधिकतम 10 फोटो · 15 MB each')
@@ -1779,12 +1926,19 @@ picker.onchange=async()=>{
  try{
   for(const f of files){
    if(!box.open)return
-   const im=await createImageBitmap(f),c=document.createElement('canvas'),ratio=Math.min(1,1100/Math.max(im.width,im.height))
-   c.width=im.width*ratio;c.height=im.height*ratio;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close()
-   const data=c.toDataURL('image/jpeg',.78),el=btn('',()=>{item.skip=!item.skip;refresh()}),item={data,el}
+   let im
+   try{im=await createImageBitmap(f)}catch{
+    const url=URL.createObjectURL(f)
+    try{im=new Image();im.src=url;await im.decode()}finally{URL.revokeObjectURL(url)}
+   }
+   const c=document.createElement('canvas'),ratio=Math.min(1,1600/Math.max(im.width,im.height))
+   c.width=im.width*ratio;c.height=im.height*ratio;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close?.()
+   let quality=.86,data=c.toDataURL('image/jpeg',quality);while(data.length>950000&&quality>.31){quality-=.1;data=c.toDataURL('image/jpeg',quality)}
+   const el=btn('',()=>{item.skip=!item.skip;refresh()}),item={data,el}
    el.style.backgroundImage='url('+data+')';items.push(item);gallery.append(el);refresh()
   }
-  box.append(btn('Cancel',()=>box.close()),remove,go)
+  const preview=btn(label('View','देखें','पहा'),()=>window.view235(items.find(i=>!i.skip)?.data||items[0].data))
+  box.append(btn('Cancel',()=>box.close()),preview,remove,go)
  }catch{box.close();alert('Photo could not be opened')}
 }
 const reactions=['👍','❤️','😂','😮','😢','🙏','🎉']
