@@ -1388,6 +1388,7 @@ function profile(){
  l.textContent=label;f.type=type;f.value=store[key]||'';f.id='profile-'+key;f.maxLength=key==='name'?60:180
  if(type==='email')f.readOnly=true; if(type==='tel'){f.inputMode='numeric';f.maxLength=10;f.required=true;f.oninput=()=>f.value=f.value.replace(/\D/g,'').slice(0,10)}
  l.append(f);box.append(l);fields[key]=f
+ if(type==='email'||type==='tel'){const badge=document.createElement('small');badge.style.color=type==='email'?'#007448':'#995400';badge.textContent=type==='email'?'✓ Email verified':'Phone · Unverified';box.append(badge)}
  }
  const err=document.createElement('div');err.role='alert';err.style.color='#ce4545';box.append(err)
  const fail=()=>tr('Check name, phone and email','नाम, 10 अंक का नंबर और ईमेल जाँचें','नाव, १० अंकी क्रमांक आणि ईमेल तपासा')
@@ -1589,6 +1590,7 @@ const language=()=>String(desk?prefs.lang:store.lang).slice(0,2)
 function label(en,hi,mr){return ({hi,mr})[language()]||en}
 const add=(id,fn)=>{let b=btn('',fn);b.id=id;b.className='menu-row';menu.append(b);return b}
 const more=add('ycMore',()=>page('more')),settings=add('ycSettings',()=>page('settings')),back=add('ycBack',()=>page('main'))
+add('myDevices236',()=>{menu.classList.remove('open');devices236()}).textContent='Devices · डिवाइस'
 const group=add('ycGroup',()=>{menu.classList.remove('open');groups236()})
 const logout24=add('logout24',()=>{
  if(confirm(label('Sign out? Guest chats cannot be restored by phone alone.','क्या वाकई साइन आउट करना चाहते हैं? केवल नंबर से पुरानी चैट वापस नहीं मिलेगी।','साइन आउट करायचे? फक्त नंबरवरून जुने चॅट परत मिळणार नाही.')))leaveLive()
@@ -1615,7 +1617,7 @@ async function check(manual){
  }catch{if(manual)alert('अपडेट जाँच नहीं हो सकी / Check connection')}
 }
 update.textContent='YaroChat '+version+'  ↻';check(false);window.addEventListener('pageshow',()=>check(false));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false)})
-const root='logout24 full235 requestQueue act-info act-select m-profile m-search requestAccess ycGroup ycSettings ycMore ycExit'.split(' ')
+const root='logout24 full235 requestQueue act-info act-select m-profile m-search requestAccess myDevices236 ycGroup ycSettings ycMore ycExit'.split(' ')
 const alertBtn24=add('alerts24',async()=>{
  if(alerts24()){await push236(false).catch(()=>{});localStorage.removeItem(alertKey24);clearRing24()}
  else{
@@ -2196,7 +2198,7 @@ function labels236(){
  card236.firstChild.textContent=L('Accept terms & data use','शर्तें और डेटा उपयोग स्वीकार करें','अटी आणि डेटा वापर स्वीकारा')+' · '+list236.filter(x=>x.checked).length+'/3'
  document.getElementById('all236').textContent=L('Accept all 3','तीनों स्वीकार करें','तिन्ही स्वीकारा')
  by236('submit-btn').textContent=sent236?'Verify & start chat':L('Send email OTP','ईमेल OTP भेजें','ईमेल OTP पाठवा')
- by236('send-email-otp').textContent='Resend code'
+ timer236()
 }
 for(const x of list236)x.oninvalid=()=>card236.open=true
 checks236.onchange=labels236
@@ -2210,8 +2212,8 @@ mail236.oninput=reset236
 by236('send-email-otp').onclick=async()=>{
  const btn=by236('send-email-otp')
  if(!list236.every(x=>x.checked)){card236.open=true;return}
- btn.disabled=true
- try{await api236('send',{email:sent236,consent:true});fill236('');by236('err').textContent='OTP sent';code236.focus()}catch(e){by236('err').textContent=e.message}finally{btn.disabled=false}
+ btn.dataset.busy='yes';btn.disabled=true
+ try{await api236('send',{email:sent236,consent:true});sentNow236();fill236('');by236('err').textContent='OTP sent';code236.focus()}catch(e){by236('err').textContent=e.message}finally{btn.dataset.busy='';timer236()}
 }
 document.addEventListener('click',()=>setTimeout(labels236,0))
 labels236()
@@ -2221,13 +2223,44 @@ async function otpFlow236(email){
  if(sent236!==email){
  const result=await api236('send',{email,consent:true})
  if(result.verified)return true
- sent236=email;head236.querySelector('strong').textContent=email;otp236.hidden=false;labels236();code236.focus();return false
+ sentNow236();sent236=email;head236.querySelector('strong').textContent=email;otp236.hidden=false;labels236();code236.focus();return false
  }
  if(code236.value.length!==6)throw Error('Enter all six digits.')
- return (await api236('verify',{email,code:code236.value,consent:true})).verified
+ const response=await api236('verify',{email,code:code236.value,device:deviceLabel236(),consent:true});if(response.alertFailed)alert('Sign-in alert could not be delivered.');return response.verified
  }catch(e){by236('err').textContent=/[^\x00-\x7F]/.test(e.message)?'Service unavailable. Please try again.':e.message;return false}
 }
 
+function timer236(){
+ const btn=by236('send-email-otp')
+ const left=Math.max(0,Math.ceil((Number(sessionStorage.getItem('otp236Until')||0)-Date.now())/1000))
+ btn.disabled=left>0||btn.dataset.busy==='yes'
+ btn.textContent=left?'Resend in '+left+'s':'Resend code'
+}
+function sentNow236(){sessionStorage.setItem('otp236Until',Date.now()+60000);timer236()}
+setInterval(()=>{if(!otp236.hidden)timer236()},500)
+function deviceLabel236(){
+ const ua=navigator.userAgent
+ return ['Android','iPhone','iPad','Windows','Mac','Linux'].find(k=>ua.includes(k))||'Browser'
+}
+async function devices236(){
+ const box=sheetBox(lang236('Devices','डिवाइस','उपकरणे'))
+ choice(box,'× Close',()=>{})
+ const note=document.createElement('p');box.append(note)
+ note.textContent='Loading…'
+ try{
+ const {devices}=await api236('devices')
+ note.textContent=lang236('Browser sessions for this email','इस ईमेल के ब्राउज़र सत्र','या ईमेलची ब्राउझर सत्रे')
+ for(const d of devices){
+ const p=document.createElement('p')
+ p.textContent=d.label+' · '+stamp236(d.at)+' · '+(d.online?'Online':'Offline')+(d.current?' · This device':'')
+ box.append(p)
+ if(!d.current)choice(box,'Sign out · लॉगआउट',async()=>{
+ if(confirm('Sign out '+d.label+' · '+stamp236(d.at)+'?'))await api236('logoutDevice',{deviceId:d.deviceId})
+ devices236()
+ })
+ }
+ }catch(e){note.textContent=e.message}
+}
 </script>
 </body>
 </html>
