@@ -405,6 +405,13 @@ body .hdr-actions #hdr-phone-btn,body .hdr-actions #hdr-video-btn{color:#09854e!
 .g236 .post236{border-radius:13px;background:#eaf6ef;color:#11332a;padding:10px;margin:6px 0;overflow-wrap:anywhere}
 .g236 img{max-width:100%;border-radius:10px}.g236 main{max-height:34dvh;overflow:auto;display:block}
 .g236 button{margin:5px 0!important;white-space:normal;overflow-wrap:anywhere}
+#reg-form-view:has(#otp236:not([hidden])) > :not(#otp236,#reg-err,#reg-submit-btn){display:none!important}
+#reg-gate:has(#otp236:not([hidden])) .reg-shell > :not(#reg-form-view):not(:has(#reg-form-view)){display:none!important}
+#otp236 .cells236{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;width:min(100%,248px)}
+#otp236 .cells236 span{font:bold 22px/43px Arial;color:#005845;background:#ebf9f3;border:1px solid #a4d9c8;border-radius:8px}
+#otp236 .cells236:focus-within .next236{outline:2px solid #00816d}
+#otp236 .cells236 input{position:absolute;inset:0;opacity:.01;width:100%;height:100%;padding:0;cursor:text;font-size:18px}
+#otp236 button{font-size:14px}
 </style>
 </head>
 <body>
@@ -2159,13 +2166,37 @@ const otp236=by236('email-otp-slot'),code236=by236('email-otp'),mail236=by236('e
 otp236.id='otp236';otp236.className='';otp236.hidden=true;code236.autocomplete='one-time-code';code236.placeholder='OTP'
 by236('extra').before(mail236.closest('.reg-field'));card236.after(otp236)
 by236('name').required=mail236.required=true
+otp236.lang='en'
+const head236=document.createElement('div')
+head236.innerHTML='<div style="display:flex;align-items:center;justify-content:center;gap:10px;font-size:23px;font-weight:750;color:#075448"><img width="58" height="58" src="./yarochat-192.png" alt="YARO" style="border-radius:50%;box-shadow:0 0 0 3px #a7ebbd">YARO Chat</div><h2 style="font-size:21px;margin:18px 0 5px">Verify your email</h2>Enter the 6-digit code sent to<br><strong style="overflow-wrap:anywhere"></strong><p>Valid for 5 minutes</p>'
+otp236.prepend(head236)
+const cells236=document.createElement('div')
+cells236.className='cells236'
+code236.before(cells236)
+cells236.append(code236)
+code236.setAttribute('aria-label','6-digit verification code')
+code236.placeholder=''
+const boxes236=Array.from({length:6},()=>{const b=document.createElement('span');b.ariaHidden='true';cells236.append(b);return b})
+function fill236(value){
+ code236.value=value.replace(/\D/g,'').slice(0,6)
+ boxes236.forEach((b,i)=>{b.textContent=code236.value[i]||'';b.classList.toggle('next236',i===code236.value.length)})
+}
+code236.oninput=()=>fill236(code236.value)
+code236.onpaste=e=>{e.preventDefault();fill236(e.clipboardData.getData('text'))}
+code236.onfocus=()=>code236.select()
+const actions236=document.createElement('div')
+otp236.append(actions236)
+function action236(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;actions236.append(b)}
+action236('Paste code',async()=>{try{fill236(await navigator.clipboard.readText());code236.focus()}catch{code236.focus();by236('err').textContent='Press and hold the code field, then choose Paste.'}})
+actions236.append(by236('send-email-otp'))
+action236('Edit email',()=>{reset236();by236('err').textContent='';mail236.focus()})
 let sent236=''
 function labels236(){
  const L=lang236
  card236.firstChild.textContent=L('Accept terms & data use','शर्तें और डेटा उपयोग स्वीकार करें','अटी आणि डेटा वापर स्वीकारा')+' · '+list236.filter(x=>x.checked).length+'/3'
  document.getElementById('all236').textContent=L('Accept all 3','तीनों स्वीकार करें','तिन्ही स्वीकारा')
- by236('submit-btn').textContent=sent236?L('Verify OTP & chat','OTP जाँचें और चैट करें','OTP तपासा आणि चॅट करा'):L('Send email OTP','ईमेल OTP भेजें','ईमेल OTP पाठवा')
- by236('send-email-otp').textContent=L('Resend','फिर भेजें','पुन्हा पाठवा')
+ by236('submit-btn').textContent=sent236?'Verify & start chat':L('Send email OTP','ईमेल OTP भेजें','ईमेल OTP पाठवा')
+ by236('send-email-otp').textContent='Resend code'
 }
 for(const x of list236)x.oninvalid=()=>card236.open=true
 checks236.onchange=labels236
@@ -2174,13 +2205,13 @@ for(const key of ['audio','video']){
  const b=document.createElement('button');b.type='button';b.textContent=key==='audio'?'🎙 Mic · Optional':'📷 Camera · Optional';card236.append(b)
  b.onclick=async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({[key]:true});stream.getTracks().forEach(t=>t.stop());b.textContent+=' ✓';b.disabled=true}catch{alert('Permission unavailable · अनुमति नहीं मिली')}}
 }
-const reset236=()=>{sent236='';otp236.hidden=true;code236.value='';labels236()}
+const reset236=()=>{sent236='';otp236.hidden=true;fill236('');labels236()}
 mail236.oninput=reset236
 by236('send-email-otp').onclick=async()=>{
  const btn=by236('send-email-otp')
  if(!list236.every(x=>x.checked)){card236.open=true;return}
  btn.disabled=true
- try{await api236('send',{email:sent236,consent:true});code236.value='';by236('err').textContent='OTP sent';code236.focus()}catch(e){by236('err').textContent=e.message}finally{btn.disabled=false}
+ try{await api236('send',{email:sent236,consent:true});fill236('');by236('err').textContent='OTP sent';code236.focus()}catch(e){by236('err').textContent=e.message}finally{btn.disabled=false}
 }
 document.addEventListener('click',()=>setTimeout(labels236,0))
 labels236()
@@ -2190,10 +2221,11 @@ async function otpFlow236(email){
  if(sent236!==email){
  const result=await api236('send',{email,consent:true})
  if(result.verified)return true
- sent236=email;otp236.hidden=false;labels236();code236.focus();return false
+ sent236=email;head236.querySelector('strong').textContent=email;otp236.hidden=false;labels236();code236.focus();return false
  }
+ if(code236.value.length!==6)throw Error('Enter all six digits.')
  return (await api236('verify',{email,code:code236.value,consent:true})).verified
- }catch(e){by236('err').textContent=e.message;return false}
+ }catch(e){by236('err').textContent=/[^\x00-\x7F]/.test(e.message)?'Service unavailable. Please try again.':e.message;return false}
 }
 
 </script>
