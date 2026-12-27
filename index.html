@@ -297,7 +297,7 @@ body #att-scan.ycHide{display:none!important}
 #preview-name{min-width:0}
 
 #reg-gate.restoring .reg-shell{display:none}
-.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.1';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
+.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.2';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
 body .version23{font-size:12px;flex:none}
 body #v-menu{width:min(222px,66vw)!important;max-height:min(80dvh,calc(100dvh - 85px))!important;padding:5px!important;border-radius:15px!important}
 body #v-menu>button{font-size:16px!important;line-height:1.35!important;padding:9px 11px!important;min-height:43px;overflow-wrap:anywhere}
@@ -313,6 +313,21 @@ body #languages,body dialog.access24{width:min(220px,65vw);border-radius:16px;ma
 body #languages button,body dialog.access24 button{font-size:16px;padding:10px 12px;min-height:43px;margin:0;border-radius:9px;text-align:left}
 body dialog.access24 h3{font-size:17px;padding:8px;margin:0 0 5px}
 @media(max-width:500px){#reg-gate .reg-shell{max-width:350px;padding:14px}}
+
+@font-face{font-family:YCInter;src:url('./inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:YCDeva;src:url('./noto-sans-devanagari.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0900-097F,U+A8E0-A8FF,U+20B9}
+body,body :is(button,input,select,textarea,dialog,option,label,.version23,#hdr-title,.msg,.rule-card strong,.rule-card small),body .reg-shell:before,body .auth-card:before{font-family:YCInter,YCDeva,system-ui,sans-serif!important;font-synthesis:none}
+body #v-menu>button{font-weight:520;line-height:1.45!important;padding-block:9px!important}
+body #v-menu #ycBack,body #v-menu #ycSettings{font-weight:650}
+body #v-menu #ycSettings:before{content:'⚙︎';margin-right:7px;color:#09896d}
+body #v-menu #ycMore,body #v-menu #ycSettings{white-space:pre-wrap}
+body .reg-field label,body #reg-form-view .reg-checks label{font-size:14px;line-height:1.48}
+body #rw-title{font-weight:740;line-height:1.35}
+body #languages button{font-weight:550;line-height:1.5}
+#rules-drawer .rule-card strong{font-size:16px;line-height:1.45}
+#rules-drawer .rule-card small{font-size:13px;line-height:1.5}
+#rules-drawer .rule-card{padding:12px;text-align:left}
+body #v-menu .menu-row{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -763,7 +778,7 @@ body dialog.access24 h3{font-size:17px;padding:8px;margin:0 0 5px}
       }
       const loading=document.createElement('button')
       loading.className='reg-primary-btn'
-      loading.textContent='YaroChat · v2.3.1 …'
+      loading.textContent='YaroChat · v2.3.2 …'
       loading.onclick=()=>location.reload()
       gate.prepend(loading);gate.classList.add('restoring')
       const retry=()=>loading.textContent='फिर कोशिश करें · Retry ↻'
@@ -1300,7 +1315,7 @@ ui('back-btn').onclick=askExit;
    store.termsAcceptedAt=Date.now();store.policyVersion=1;
    if(old)old.call(action,e)
  };
- const review=document.createElement('button');review.type='button';review.textContent='Privacy · Terms';review.onclick=()=>{el('v-menu').classList.remove('open');window.open('./privacy.html?lang='+store.lang.slice(0,2),'_blank','noopener')};el('v-menu').append(review);
+ const review=document.createElement('button');review.type='button';review.id='legal24';review.textContent='Privacy · Terms';review.onclick=()=>{el('v-menu').classList.remove('open');window.open('./privacy.html?lang='+store.lang.slice(0,2),'_blank','noopener')};el('v-menu').append(review);
 })();
 const liveStats=(()=>{
  const key='yaroLiveStatsV2',enabled=()=>localStorage.getItem(key)==='yes';
@@ -1429,7 +1444,7 @@ const logout24=add('logout24',()=>{
  if(confirm(label('Sign out? Guest chats cannot be restored by phone alone.','क्या वाकई साइन आउट करना चाहते हैं? केवल नंबर से पुरानी चैट वापस नहीं मिलेगी।','साइन आउट करायचे? फक्त नंबरवरून जुने चॅट परत मिळणार नाही.')))leaveLive()
 })
 const loc24=add('loc24',()=>{menu.classList.remove('open');document.dispatchEvent(new Event('yc-location'))})
-const version='2.3.1',update=add('ycUpdate',()=>check(true))
+const version='2.3.2',update=add('ycUpdate',()=>check(true))
 async function check(manual){
  try{
  const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
@@ -1457,6 +1472,28 @@ const alertBtn24=add('alerts24',async()=>{
 const cfg='alerts24 logout24 loc24 ycSound chooseMenu analyticsOption act-rules act-lock act-logout ycUpdate'.split(' ')
 menu.prepend(back);menu.append(group.isConnected?group:settings,settings,more,$('ycExit'))
 function page(p){
+ $('ycExit').textContent=label('Exit','बाहर निकलें','बाहेर पडा')
+ if(!desk){
+ $('share-live').textContent=label('Share on WhatsApp','WhatsApp पर भेजें','WhatsApp वर पाठवा')
+ if($('scanMore'))$('scanMore').textContent=label('Scan QR','QR स्कैन करें','QR स्कॅन करा')
+ if($('legal24'))$('legal24').textContent=label('Privacy and terms','गोपनीयता और शर्तें','गोपनीयता आणि अटी')
+ }else{
+ const rows=[
+ ['संदेश और सफ़ाई','संदेश कितने दिन रखें','संदेश आणि साफसफाई','संदेश किती दिवस ठेवायचे'],
+ ['ब्लॉक हटाएँ','इस चैट को फिर चालू करें','ब्लॉक काढा','हे चॅट पुन्हा सुरू करा'],
+ ['सूचनाएँ और रिंगटोन','संदेश और कॉल की आवाज़','सूचना आणि रिंगटोन','संदेश आणि कॉलचा आवाज'],
+ ['साइट और APK लिंक','वेबसाइट और ऐप के लिंक','साइट आणि APK लिंक','वेबसाइट आणि अ‍ॅपच्या लिंक'],
+ ['गोपनीयता और PIN','ऐप लॉक होने का समय','गोपनीयता आणि PIN','अ‍ॅप लॉक होण्याची वेळ'],
+ ['भुगतान का QR कोड','UPI, खाता और IFSC','पेमेंटचा QR कोड','UPI, खाते आणि IFSC']]
+ document.querySelectorAll('#rules-drawer .rule-card').forEach((card,i)=>{
+ if(!rows[i])return
+ const [h,d,m,n]=rows[i]
+ for(const [key,hi,mr] of [['strong',h,m],['small',d,n]]){
+ const text=card.querySelector(key)
+ if(text){text.dataset.en??=text.textContent;text.textContent=label(text.dataset.en,hi,mr)}
+ }
+ })
+ }
  logout24.textContent=label('Sign out','साइन आउट','साइन आउट')
  loc24.textContent=label('Share my location','स्थान साझा करें','स्थान शेअर करा')
  $('requestAccess').textContent=label('Request access','अनुमति माँगें','परवानगी मागा')
