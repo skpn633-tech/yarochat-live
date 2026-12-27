@@ -297,7 +297,7 @@ body #att-scan.ycHide{display:none!important}
 #preview-name{min-width:0}
 
 #reg-gate.restoring .reg-shell{display:none}
-.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.3';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
+.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.4';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
 body .version23{font-size:12px;flex:none}
 body #v-menu{width:min(222px,66vw)!important;max-height:min(80dvh,calc(100dvh - 85px))!important;padding:5px!important;border-radius:15px!important}
 body #v-menu>button{font-size:16px!important;line-height:1.35!important;padding:9px 11px!important;min-height:43px;overflow-wrap:anywhere}
@@ -342,6 +342,27 @@ body #v-menu #ycExit{margin:0!important;border-radius:0 0 10px 10px}
 body #v-menu #ycBack{top:-4px}
 body #v-menu .lang-row:not(.ycHide){margin:2px 5px}
 body #v-menu #lang24{padding:6px}
+#media234{display:none;background:#075e54;color:white;align-items:center;padding:3px 6px;gap:4px;flex:none}
+#media234.active{display:flex}
+#media234 button{border:none;background:transparent;color:white;font-size:15px;padding:6px;min-width:40px;min-height:42px}
+#media234 button:first-child{font-size:25px}
+#media234 button[title=React]{font:24px system-ui!important}
+#messages.picking234 .del-one{display:none}
+@media(max-width:360px){#media234 button{min-width:32px;padding:3px;font-size:13px}}
+#media234 strong{margin-right:auto}
+#media234 svg{vertical-align:middle;width:23px;height:23px}
+#messages .asset234 .del-one,#messages .photo234 .meta,#messages .photo234 .meta-row,#messages .bare234 .msg-head{display:none}
+#messages .photo234{background:transparent!important;box-shadow:none!important;padding:0!important;border:0!important}
+#messages .asset234{position:relative;user-select:none;-webkit-touch-callout:none}
+#messages .photo234 img.media-img{display:block;margin:0;border-radius:12px;max-width:100%;height:auto;-webkit-touch-callout:none}
+#messages .photo234:not(.bare234)>div:first-child{background:var(--ycBg);color:var(--ycInk);padding:6px;border-radius:9px;margin-bottom:3px}
+#messages .asset234 :is(audio,video){width:min(220px,58vw);max-width:100%;max-height:38vh;display:block}
+#messages .box234{display:none}
+#messages.picking234 .msg{position:relative;cursor:pointer}
+#messages.picking234 .box234{display:block;position:absolute;top:3px;left:3px;width:19px;height:19px;margin:0;accent-color:#008069;z-index:2;cursor:pointer}
+#messages.picking234 .msg:not(.photo234){padding-left:26px}
+#messages .picked234{outline:2px solid #008069;outline-offset:1px;border-radius:12px}
+#messages.picking234 :is(audio,video){pointer-events:none}
 </style>
 </head>
 <body>
@@ -513,7 +534,7 @@ body #v-menu #lang24{padding:6px}
         <button class="att-item" id="att-doc" type="button"><div class="att-icon ic-doc">DOC</div><span id="l-doc">Document</span></button>
         <button class="att-item" id="att-photo" type="button"><div class="att-icon ic-photo">IMG</div><span id="l-photo">Photos</span></button>
         <button class="att-item" id="att-cam" type="button"><div class="att-icon ic-cam">CAM</div><span id="l-cam">Camera</span></button>
-        <button class="att-item" id="att-loc" type="button"><div class="att-icon ic-loc">GPS</div><span id="l-loc">Location</span></button>
+        <button class="att-item" id="att-loc" style="display:flex!important" type="button"><div class="att-icon ic-loc">GPS</div><span id="l-loc">Location</span></button>
         <button class="att-item" id="att-scan" type="button"><div class="att-icon ic-scan">QR</div><span id="l-scan">Scan QR</span></button>
         <button class="att-item" id="att-qr" type="button"><div class="att-icon ic-qr">UPI</div><span id="l-qr">UPI QR / Pay</span></button>
       </div>
@@ -529,7 +550,7 @@ body #v-menu #lang24{padding:6px}
     <form id="chat-form" class="input-bar">
       <input id="img-input" type="file" accept="image/*" style="display:none;" />
       <input id="cam-input" type="file" accept="image/*" capture="environment" style="display:none;" />
-      <input id="file-input" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,.zip" style="display:none;" />
+      <input id="file-input" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,.zip,video/*,audio/*" style="display:none;" />
       <div class="pill-box">
         <button id="pin-btn" class="pill-icon" type="button" title="Attach"><svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5z"/></svg></button>
         <input id="msg-input" type="text" enterkeyhint="send" placeholder="Type a message..." autocomplete="off" />
@@ -792,7 +813,7 @@ body #v-menu #lang24{padding:6px}
       }
       const loading=document.createElement('button')
       loading.className='reg-primary-btn'
-      loading.textContent='YaroChat · v2.3.3 …'
+      loading.textContent='YaroChat · v2.3.4 …'
       loading.onclick=()=>location.reload()
       gate.prepend(loading);gate.classList.add('restoring')
       const retry=()=>loading.textContent='फिर कोशिश करें · Retry ↻'
@@ -962,10 +983,10 @@ body #v-menu #lang24{padding:6px}
     document.getElementById("att-photo").onclick = () => { sheet.classList.remove("open"); if(!access.photo)return requests(["photo"]);imgInput.click(); };
     document.getElementById("att-cam").onclick = () => { sheet.classList.remove("open"); camInput.click(); };
     document.getElementById("cam-btn").onclick = () => !blocked && (access.photo?camInput.click():ui("requestAccess").click());
-    document.getElementById("att-loc").onclick = () => { sheet.classList.remove("open"); navigator.geolocation?.getCurrentPosition((p) => sendMsg({ lat:p.coords.latitude.toFixed(6), lng:p.coords.longitude.toFixed(6), text:"Location" })); };
+
     const handleImage = (f) => { if (!f) return; const r = new FileReader(); r.onload = (ev) => { const im = new Image(); im.onload = () => { const s = im.width > 800 ? 800/im.width : 1, c = document.createElement("canvas"); c.width = im.width*s; c.height = im.height*s; c.getContext("2d").drawImage(im,0,0,c.width,c.height); pendingImg = c.toDataURL("image/jpeg",0.72); pThumb.src = pendingImg; pThumb.style.display = "block"; pName.textContent = f.name; pBar.style.display = "flex"; syncActionBtn(); }; im.src = ev.target.result; }; r.readAsDataURL(f); };
     imgInput.onchange = (e) => handleImage(e.target.files?.[0]); camInput.onchange = (e) => handleImage(e.target.files?.[0]);
-    fileInput.onchange = (e) => { const f = e.target.files?.[0]; e.target.value='';if(!f)return;if(f.size>900*1024)return alert('अधिकतम फ़ाइल आकार / Maximum file size 900 KB');if(pendingImg||pendingAudio)return alert('पहले पिछला अटैचमेंट हटाएँ / Clear previous attachment'); const r = new FileReader(); r.onload = () => { pendingFile = { name:f.name, data:r.result }; pName.textContent = f.name; pBar.style.display = "flex"; syncActionBtn(); }; r.readAsDataURL(f); };
+    fileInput.onchange = (e) => { const f = e.target.files?.[0]; e.target.value='';if(!f)return;if(f.size>900*1024)return alert('अधिकतम फ़ाइल आकार / Maximum 900 KB');if(pendingImg||pendingAudio)return alert('पहले पिछला अटैचमेंट हटाएँ / Clear previous attachment'); const r = new FileReader(); r.onload = () => { pendingFile = { name:f.name, data:r.result }; pName.textContent = f.name; pBar.style.display = "flex"; syncActionBtn(); }; r.readAsDataURL(f); };
 
     const recBar = document.getElementById("rec-bar"), recTimer = document.getElementById("rec-timer");
     function toggleRecord(){window.recordNote()}
@@ -978,13 +999,13 @@ body #v-menu #lang24{padding:6px}
     const openedAt=Date.now();let liveMeta={};const expiry=new Map();
     function applyAccess(meta){
       if(meta.revokedAt||meta.visitorUntil===-1){leaveLive(true);return}
-      liveMeta=meta;clockLabel(meta);showAgent();
+      const firstPresence=!liveMeta.registeredAt&&meta.registeredAt;liveMeta=meta;if(firstPresence&&!meta.banned)queueMicrotask(()=>visitorPulse());clockLabel(meta);showAgent();
       access=meta.permissions||{};blocked=meta.banned===true;
-      const allow={voice:['hdr-phone-btn'],photo:['att-cam'],location:['att-loc'],video:['hdr-video-btn']};
+      const allow={voice:['hdr-phone-btn'],photo:['att-cam'],video:['hdr-video-btn']};
       for(const [key,ids] of Object.entries(allow))for(const id of ids)
         document.getElementById(id).style.setProperty('display',access[key]&&!blocked?(id.startsWith('att')?'flex':'grid'):'none','important');
       msgInp.disabled=blocked||access.text===false;
-      for(const [id,k] of [['att-photo','photo'],['att-doc','file']]){
+      for(const [id,k] of [['att-photo','photo'],['att-doc','file'],['att-loc','location']]){
         const b=document.getElementById(id);b.classList.toggle('needsAccess',!access[k]);b.disabled=blocked
       }
       actionBtn.disabled=blocked;
@@ -995,7 +1016,11 @@ body #v-menu #lang24{padding:6px}
       if(!registered())return;
       roomMetaRef?.off();applyAccess({});
       roomMetaRef=db.ref(`${DB_ROOT}/${getRoomId()}/meta`);
-      roomMetaRef.on("value",snap=>applyAccess(snap.val()||{}));
+      roomMetaRef.on("value",snap=>{
+        const m=snap.val()
+        if(!m?.registeredAt&&registered()&&!signingOut){leaveLive(true);return}
+        applyAccess(m||{})
+      });
       window.dispatchEvent(new Event('yc-room'));
       if (msgsRef) msgsRef.off(); if (readRef) readRef.off();
       const stream = document.getElementById("msg-stream"); stream.innerHTML = ""; msgNodes.clear(); const id = getRoomId();
@@ -1012,15 +1037,15 @@ body #v-menu #lang24{padding:6px}
         if (m.text) d.innerHTML += `<div>${m.text}</div>`; if (m.imageUrl) d.innerHTML += `<img class="media-img" src="${m.imageUrl}" />`;
         if (m.audioData) d.innerHTML += `<audio controls src="${m.audioData}" style="max-width:220px;margin-top:5px;"></audio>`;
         if (/^data:[^,]*;base64,/i.test(m.fileData) && m.fileName) d.innerHTML += `<a class="file-link" href="${m.fileData}" download="${m.fileName}">${m.fileName}</a>`;
-        if (m.lat) d.innerHTML += `<a class="file-link" target="_blank" href="https://maps.google.com/?q=${m.lat},${m.lng}">Maps</a>`;
+        if (m.lat) d.innerHTML += `<a class="file-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lng}" rel="noopener noreferrer">📍 Google Maps</a>`;
         const tick = m.senderRole === "visitor" ? `<span class="tick ${(m.createdAt||0)<=adminReadAt?"read":""}" data-ts="${m.createdAt||0}">${(m.createdAt||0)<=adminReadAt?"✓✓":"✓"}</span>` : "";
         d.innerHTML += `<div class="meta-row"><span>${m.visitorName || esc(store.name) || "Visitor"}</span>${tick}</div>`;
         let pressTimer = null; const askDel = () => { d.classList.add("selected"); if (confirm("Delete?")) { db.ref(`${DB_ROOT}/${id}/messages/${key}`).remove().catch((e) => setBanner("Delete failed: " + e.message, "err")); } else d.classList.remove("selected"); };
-        const react=()=>window.reactMenu(d,id,key,askDel);
-        d.addEventListener("touchstart",()=>{pressTimer=setTimeout(react,500)});
+        const react=()=>m.imageUrl||m.audioData||m.fileData?window.select234(d):window.reactMenu(d,id,key,askDel);
+        d.addEventListener("touchstart",()=>{pressTimer=setTimeout(()=>{d.classList.add("held234");react()},500)});
         for(const ev of ["touchmove","touchend","touchcancel"])d.addEventListener(ev,()=>clearTimeout(pressTimer));
         d.oncontextmenu=e=>{e.preventDefault();clearTimeout(pressTimer);react()};window.paintReaction(d,m);
-        renderDecision(d,m);msgNodes.set(key, d); stream.appendChild(d); document.getElementById("messages").scrollTop = 1e9;
+        renderDecision(d,m);window.setup234(d,id,key,m);msgNodes.set(key, d); stream.appendChild(d); document.getElementById("messages").scrollTop = 1e9;
       });
       msgsRef.on("child_changed",s=>{const d=msgNodes.get(s.key);window.paintReaction(d,s.val());renderDecision(d,s.val())});
       msgsRef.on("child_removed", (s) => { msgNodes.get(s.key)?.remove(); msgNodes.delete(s.key); });
@@ -1192,7 +1217,7 @@ ui('ycClock').onclick=()=>{
 };
 
 function visitorPulse(active=true){
- if(!registered()||blocked)return;
+ if(!registered()||blocked||!liveMeta.registeredAt)return;
  db.ref(DB_ROOT+'/'+getRoomId()+'/meta/visitorUntil').set(active&&!leaving&&!document.hidden?Date.now()+45000:0).catch(()=>{})
 }
 var connected24;
@@ -1444,8 +1469,14 @@ if(desk)tile('cam','Camera',()=>{$('attach-sheet').classList.remove('open');$('c
 tile('quick','Quick reply',()=>{draft('');let box=sheetBox('Quick reply');for(let x of ['नमस्ते 🙏','कृपया थोड़ी देर रुकें।','धन्यवाद!','Thank you!'])choice(box,x,()=>draft(x));choice(box,'Back',()=>{})})
 tile('event','Event',()=>{const title=prompt('Event / कार्यक्रम और समय');if(title)draft('📅 '+title)})
 tile('poll','Poll',()=>{const q=prompt('Poll / सवाल');if(q)draft('📊 '+q+'\n1. हाँ / Yes\n2. नहीं / No\nजवाब में 1 या 2 लिखें।')})
+if(!desk)tile('clip234','Video',()=>{
+ $('attach-sheet').classList.remove('open')
+ if(!access.file)return requests(['file'])
+ const pick=document.createElement('input');pick.type='file';pick.accept='video/*'
+ pick.onchange=()=>fileInput.onchange({target:pick});pick.click()
+})
 for(const b of grid.querySelectorAll('button')){
- const k=b.id.slice(4);b.firstElementChild.innerHTML=icon(({photo:'img',scan:'qr'})[k]||k)
+ const k=b.id.slice(4);b.firstElementChild.innerHTML=icon(({photo:'img',scan:'qr',clip234:'video'})[k]||k)
  b.firstElementChild.style.cssText='color:'+({doc:'#9676f4',cam:'#ec527e',quick:'#eda323',loc:'#08af87',event:'#ef4786',poll:'#ee9822'}[k]||'#308de5')+'!important'
 }
 const language=()=>String(desk?prefs.lang:store.lang).slice(0,2)
@@ -1458,7 +1489,7 @@ const logout24=add('logout24',()=>{
  if(confirm(label('Sign out? Guest chats cannot be restored by phone alone.','क्या वाकई साइन आउट करना चाहते हैं? केवल नंबर से पुरानी चैट वापस नहीं मिलेगी।','साइन आउट करायचे? फक्त नंबरवरून जुने चॅट परत मिळणार नाही.')))leaveLive()
 })
 const loc24=add('loc24',()=>{menu.classList.remove('open');document.dispatchEvent(new Event('yc-location'))})
-const version='2.3.3',update=add('ycUpdate',()=>check(true))
+const version='2.3.4',update=add('ycUpdate',()=>check(true))
 async function check(manual){
  try{
  const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
@@ -1549,6 +1580,122 @@ if(!desk){
  sc.textContent='Scan QR';scan.classList.add('ycHide')
 }
 const room=()=>desk?currentRoom:getRoomId()
+;(()=>{
+const feed=$('messages'),bar234=document.createElement('div'),chosen=new Set(),items=new WeakMap()
+bar234.id='media234';feed.before(bar234)
+const rows=()=>Array.from(feed.querySelectorAll('.msg[data-key234]')).filter(d=>d.getClientRects().length)
+const count234=document.createElement('strong')
+const close234=btn('×',()=>{chosen.clear();paint234()})
+const all234=btn('',()=>{const list=rows(),all=list.every(d=>chosen.has(d));chosen.clear();if(!all)list.forEach(d=>chosen.add(d));paint234()})
+const save234=btn('',async()=>{
+ const list=[...chosen].map(d=>items.get(d)).filter(x=>x?.url)
+ const denied=list.find(x=>!desk&&!access[x.permission])
+ if(denied)return requests([denied.permission])
+ for(const item of list){
+  if(item.id!==room()||(desk?!pinUnlocked:!registered()||blocked))return
+  try{
+   const url=item.url
+   if(!/^data:[^,]*;base64,/i.test(url)&&!/^https:\/\/api\.qrserver\.com\//.test(url))throw Error()
+   const blob=await (await fetch(url)).blob()
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(blob)
+   const ext=({jpeg:'jpg','x-m4a':'m4a'})[blob.type.split('/')[1]]||blob.type.split('/')[1]?.split(';')[0]||'bin'
+   a.download=item.name?.replace(/[\\/]/g,'_')||'YaroChat-'+item.key+'.'+ext
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+  }catch{alert(label('Download failed','डाउनलोड नहीं हुआ','डाउनलोड झाले नाही'));return}
+ }
+})
+save234.id='download234';save234.title='Download';save234.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-6-6 6 6 6-6M4 17v4h16v-4"/></svg>'
+const trash234=btn('',async()=>{
+ const id=room(),patch={}
+ for(const d of chosen){const item=items.get(d);if(item.id!==id)return;patch[item.key]=null}
+ if(!chosen.size||!confirm(label('Delete selected messages?','चुने हुए संदेश हटाएँ?','निवडलेले संदेश हटवायचे?')+' ('+chosen.size+')'))return
+ try{await db.ref(DB_ROOT+'/'+id+'/messages').update(patch);if(id===room())close234.click()}catch{alert('Delete failed')}
+})
+trash234.id='delete234';trash234.title='Delete';trash234.innerHTML=icon('trash')
+const react234=btn('☺',()=>{
+ const d=[...chosen][0],item=items.get(d)
+ close234.click()
+ window.reactMenu(d,item.id,item.key,()=>{window.select234(d);trash234.click()})
+})
+react234.title='React'
+bar234.append(close234,count234,all234,react234,save234,trash234)
+function paint234(){
+ for(const d of chosen)if(!d.isConnected||items.get(d).id!==room())chosen.delete(d)
+ const active=chosen.size>0
+ feed.classList.toggle('picking234',active);bar234.classList.toggle('active',active)
+ react234.hidden=chosen.size!==1;count234.textContent=chosen.size
+ all234.textContent=label('Select all','सभी चुनें','सर्व निवडा')
+ save234.hidden=![...chosen].some(d=>items.get(d).url)
+ for(const d of feed.querySelectorAll('.msg[data-key234]')){
+  d.classList.toggle('picked234',chosen.has(d))
+  d.querySelector('.box234').checked=chosen.has(d)
+ }
+}
+window.clear234=()=>close234.click()
+window.select234=d=>{
+ if(!d.isConnected||!items.has(d))return
+ if(desk&&selectMode)$('sel-cancel-btn').click()
+ chosen.add(d);paint234()
+}
+new MutationObserver(()=>{if(chosen.size)paint234()}).observe($('msg-stream')||feed,{childList:true})
+window.setup234=(d,id,key,m)=>{
+ d.dataset.key234=key
+ const photo=d.querySelector('.media-img'),file=d.querySelector('a[download]'),audio=d.querySelector('audio')
+ const url=photo?.src||file?.href||audio?.src
+ items.set(d,{id,key,url,name:file?.download,permission:photo?'photo':file?'file':'audio'})
+ const box=document.createElement('input');box.type='checkbox';box.className='box234';box.setAttribute('aria-label','Select')
+ d.append(box)
+ if(url){
+  d.classList.add('asset234')
+  if(photo){
+   photo.draggable=false;d.classList.add('photo234')
+   if(!m.text)d.classList.add('bare234')
+  }
+  if(file){
+   file.removeAttribute('href');file.removeAttribute('download');file.tabIndex=0
+   file.onclick=()=>window.select234(d)
+   if(/^data:(video|audio)\//i.test(url)){
+    const player=document.createElement(url.startsWith('data:video/')?'video':'audio')
+    player.controls=true;player.preload='metadata';player.src=url;player.playsInline=true;file.before(player)
+   }
+  }
+  let timer
+  const stop=()=>clearTimeout(timer)
+  d.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)timer=setTimeout(()=>{ignoreUntil=Date.now()+1500;window.select234(d)},500)})
+  for(const k of ['pointerup','pointercancel','pointerleave'])d.addEventListener(k,stop)
+ }
+ let ignoreUntil=0
+ d.addEventListener('pointerdown',()=>{ignoreUntil=0})
+ d.addEventListener('contextmenu',()=>{ignoreUntil=Date.now()+700})
+ d.addEventListener('touchend',()=>{if(d.classList.contains('held234')){ignoreUntil=Date.now()+700;d.classList.remove('held234')}})
+ d.addEventListener('click',e=>{
+  if(!chosen.size)return
+  e.stopImmediatePropagation()
+  if(Date.now()<ignoreUntil)return
+  if(chosen.has(d))chosen.delete(d);else chosen.add(d)
+  paint234()
+ },true)
+}
+$('att-loc').onclick=async()=>{
+ $('attach-sheet').classList.remove('open')
+ if(!desk&&!access.location)return requests(['location'])
+ const id=room(),allowed=()=>room()===id&&(desk?pinUnlocked:registered()&&!blocked&&access.location)
+ if(!id||!allowed())return
+ if(!confirm(label('Send your current location once?','अभी की लोकेशन एक बार भेजें?','आत्ताचे स्थान एकदा पाठवायचे?')))return
+ const b=$('att-loc');b.disabled=true
+ try{
+  const pos=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:true,maximumAge:0,timeout:20000}))
+  if(!allowed())return
+  const {latitude,longitude,accuracy}=pos.coords
+  const text=label('Current location','वर्तमान लोकेशन','सध्याचे स्थान')+' · ±'+Math.ceil(accuracy)+' m'
+  const ref=db.ref(DB_ROOT+'/'+id),now=Date.now()
+  const msg={type:'location',lat:latitude.toFixed(7),lng:longitude.toFixed(7),text,senderRole:desk?'admin':'visitor',visitorName:desk?'yeskpn.in':store.name,timed:true,createdAt:now}
+  await ref.update({['messages/'+ref.child('messages').push().key]:msg,'meta/lastMessage':text,'meta/updatedAt':now})
+ }catch{alert(label('Location not sent. Check GPS and permissions.','लोकेशन नहीं गई। GPS और अनुमति जाँचें।','स्थान पाठवले नाही. GPS आणि परवानगी तपासा.'))}
+ finally{b.disabled=!desk&&blocked}
+}
+})();
 let busy=false
 window.recordNote=async()=>{
  if(busy||!room())return
