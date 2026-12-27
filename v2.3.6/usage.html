@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>YaroChat Live</title>
+<script>
+(()=>{
+ const id='G-KMKHXM3XYT',enabled=()=>localStorage.getItem('yaroLiveStatsV2')==='yes';
+ if(parent===window||!enabled()||location.search||location.hash)return;
+ window.dataLayer=[];
+ function tag(){dataLayer.push(arguments)}
+ tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ tag('js',new Date());
+ tag('set',{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:'yaro_live',cookie_path:'/yarochat-live/',cookie_domain:'none',cookie_expires:7776000,page_location:'https://skpn633-tech.github.io/yarochat-live/',page_title:'YaroChat Live',page_referrer:''});
+ const events=['sign_up','chat_message_sent','utthara_open'];
+ addEventListener('message',e=>{
+  if(e.source===parent&&e.origin===location.origin&&events.includes(e.data)&&enabled())tag('event',e.data,{send_to:id})
+ });
+ dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+ const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtm.js?id=GTM-T95HVVNP';document.head.append(script);
+ parent.postMessage('yc-stats-ready',location.origin)
+})();
+</script></html>

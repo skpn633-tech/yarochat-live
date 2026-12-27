@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+  <title>YaroChat Live • yeskpn.in</title>
+  <link rel="icon" type="image/png" href="./yarochat-192.png?v=2" />
+  <link rel="apple-touch-icon" href="./yarochat-192.png?v=2" />
+  <meta name="apple-mobile-web-app-title" content="YaroChat Live" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#075e54" />
+  <style>
+    :root { --bg:#EFEAE2; --card:#FFF; --text:#16201A; --muted:#475569; --border:#DCE7DF; --mine:#D9FDD3; --hdr:linear-gradient(90deg,#156B3B,#1D8348); --sheet:#FFFFFF; --accent:#156B3B; --danger:#DC2626; }
+    body.theme-dim { --bg:#1B242B; --card:#24303A; --text:#E6EDF3; --muted:#9FB0C0; --border:#334350; --mine:#1F4E3A; --hdr:linear-gradient(90deg,#104C2B,#17663B); --sheet:#24303A; }
+    body.theme-dark { --bg:#0B141A; --card:#1F2C34; --text:#E9EDEF; --muted:#8696A0; --border:#2A3942; --mine:#005C4B; --hdr:linear-gradient(90deg,#0B3D22,#125431); --sheet:#1F2C34; }
+    * { box-sizing:border-box; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    html, body { margin:0; width:100%; height:100dvh; background:var(--bg); color:var(--text); overflow:hidden; }
+    .wrap { max-width:560px; margin:0 auto; height:100%; display:flex; flex-direction:column; background:var(--bg); position:relative; overflow:hidden; }
+    header { background:var(--hdr); color:#FFF; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0; z-index:25; }
+    .hdr-left, .hdr-actions { display:flex; align-items:center; gap:6px; min-width:0; }
+    .back-btn, .menu-btn, .hdr-icon-btn { border:none; background:rgba(255,255,255,0.16); color:#FFF; border-radius:50%; width:34px; height:34px; font-size:16px; cursor:pointer; display:grid; place-items:center; }
+    header img { width:36px; height:36px; border-radius:50%; object-fit:cover; background:#FFF; }
+    header small { display:flex; align-items:center; gap:5px; color:#DFF7C2; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#EF4444; display:inline-block; }
+    .dot.live { background:#22C55E; }
+
+    #v-menu { display:none; position:fixed; top:56px; right:12px; width:280px; background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:14px; z-index:95; padding:6px 0; max-height:80vh; overflow-y:auto; box-shadow:0 12px 34px rgba(0,0,0,0.32); }
+    #v-menu.open { display:block; }
+    #v-menu button { width:100%; border:none; background:transparent; color:inherit; padding:9px 14px; text-align:left; font-size:13px; cursor:pointer; }
+    #v-menu button.active { background:rgba(21,107,59,0.16); font-weight:600; }
+    .menu-row { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; font-size:13px; }
+    .menu-sep { height:1px; background:var(--border); margin:4px 0; }
+    #setup-box { padding:10px 12px; background:var(--card); border-bottom:1px solid var(--border); display:none; flex-direction:column; gap:8px; }
+    #setup-box.open { display:flex; }
+    .grid3 { display:grid; grid-template-columns:1fr 1fr auto; gap:6px; }
+    input, select { border:1px solid var(--border); border-radius:9px; padding:7px 9px; font-size:13px; background:var(--card); color:var(--text); min-width:0; }
+    .btn-g { border:none; border-radius:9px; background:var(--accent); color:#FFF; padding:8px 12px; font-weight:600; cursor:pointer; }
+    #search-bar { display:none; padding:6px 12px; background:var(--card); border-bottom:1px solid var(--border); gap:6px; }
+    #search-bar.open { display:flex; }
+    #banner { display:none; padding:6px 12px; font-size:12px; font-weight:600; text-align:center; }
+    #banner.ok { display:block; background:#DCFCE7; color:#14532D; }
+    #banner.warn { display:block; background:#FEF3C7; color:#92400E; }
+    #banner.err { display:block; background:#FEE2E2; color:#991B1B; }
+
+    #messages { flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:9px; }
+    .welcome-card { position:relative; background:var(--card); border-radius:14px; padding:12px 36px 12px 14px; border-left:4px solid var(--accent); }
+    .close-welcome { position:absolute; top:8px; right:8px; border:none; background:transparent; color:var(--muted); font-size:16px; cursor:pointer; }
+    .opt-grid { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .opt-btn { border:1px solid #93C5FD; background:rgba(59,130,246,0.12); color:inherit; border-radius:999px; padding:5px 10px; font-size:12px; font-weight:600; cursor:pointer; }
+    #faq-box { display:none; margin-top:8px; }
+    #faq-box.open { display:block; }
+
+    .msg { max-width:82%; padding:8px 11px; border-radius:12px; font-size:14px; word-break:break-word; box-shadow:0 1px 2px rgba(0,0,0,0.08); user-select:none; }
+    .msg.visitor { align-self:flex-end; background:var(--mine); border-top-right-radius:3px; }
+    .msg.admin, .msg.bot { align-self:flex-start; background:var(--card); border-top-left-radius:3px; }
+    .msg.selected { outline:2px solid var(--danger); }
+    .msg img.media-img { width:220px; max-width:100%; border-radius:8px; margin-top:5px; display:block; }
+    .file-link { display:inline-block; margin-top:5px; padding:6px 10px; border-radius:8px; background:rgba(21,107,59,0.12); color:inherit; text-decoration:none; font-size:12px; font-weight:600; }
+    .meta-row { display:flex; justify-content:flex-end; gap:5px; opacity:0.75; font-size:10px; margin-top:3px; }
+    .tick.read { color:#0284C7; font-weight:800; opacity:1; }
+
+    #attach-sheet { display:none; position:absolute; left:10px; right:10px; bottom:68px; background:var(--sheet); border:1px solid var(--border); border-radius:18px; padding:16px 12px 14px; z-index:60; box-shadow:0 12px 32px rgba(0,0,0,0.28); }
+    #attach-sheet.open { display:block; }
+    .attach-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px 8px; text-align:center; }
+    .att-item { border:none; background:transparent; color:var(--text); cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; padding:4px; font-size:12px; font-weight:500; }
+    .att-icon { width:52px; height:52px; border-radius:16px; display:grid; place-items:center; font-size:13px; font-weight:700; color:#FFF; }
+    .ic-doc { background:linear-gradient(135deg,#6366F1,#4F46E5); }
+    .ic-photo { background:linear-gradient(135deg,#EC4899,#DB2777); }
+    .ic-cam { background:linear-gradient(135deg,#0EA5E9,#0284C7); }
+    .ic-loc { background:linear-gradient(135deg,#10B981,#059669); }
+    .ic-scan { background:linear-gradient(135deg,#F59E0B,#D97706); }
+    .ic-qr { background:linear-gradient(135deg,#0D9488,#0F766E); }
+
+    #preview-bar { display:none; align-items:center; gap:8px; padding:6px 12px; background:var(--card); border-top:1px solid var(--border); font-size:12px; }
+    #rec-bar { display:none; align-items:center; gap:8px; padding:7px 12px; background:#FEE2E2; color:#991B1B; font-size:13px; font-weight:600; }
+    .input-bar { display:flex; align-items:center; gap:6px; padding:8px 8px calc(10px + env(safe-area-inset-bottom)); flex-shrink:0; }
+    .pill-box { flex:1; display:flex; align-items:center; gap:4px; background:var(--card); border-radius:26px; padding:4px 10px; min-width:0; box-shadow:0 2px 6px rgba(0,0,0,0.12); }
+    .pill-box input[type="text"] { flex:1; border:none; outline:none; background:transparent; padding:8px 4px; font-size:15px; color:var(--text); min-width:0; }
+    .pill-icon { border:none; background:transparent; color:var(--muted); width:34px; height:34px; border-radius:50%; cursor:pointer; display:grid; place-items:center; flex-shrink:0; }
+    .pill-icon svg, .action-circle svg { width:20px; height:20px; fill:currentColor; display:block; }
+    .pill-icon.listening, .action-circle.rec { color:#FFF; background:var(--danger); }
+    .action-circle { border:none; background:var(--accent); color:#FFF; width:46px; height:46px; border-radius:50%; cursor:pointer; display:grid; place-items:center; flex-shrink:0; }
+
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.68); z-index:110; align-items:center; justify-content:center; padding:16px; }
+    .modal.open { display:flex; }
+    .modal-card { background:var(--card); color:var(--text); border-radius:18px; padding:18px; width:100%; max-width:380px; text-align:center; max-height:85vh; overflow-y:auto; }
+    #qr-video { width:100%; border-radius:12px; background:#000; max-height:260px; }
+    .autofill-item { width:100%; text-align:left; border:1px solid var(--border); background:transparent; color:var(--text); border-radius:10px; padding:9px 11px; margin-top:6px; cursor:pointer; font-size:13px; }
+
+    /* WhatsApp-style Registration Gate */
+    #reg-gate { position:fixed; inset:0; z-index:300; background:linear-gradient(180deg,#0F5132 0%,#156B3B 36%,#EFEAE2 36%,#EFEAE2 100%); display:flex; align-items:center; justify-content:center; padding:16px; overflow-y:auto; }
+    #reg-gate.hidden { display:none; }
+    .reg-shell { width:100%; max-width:440px; background:#FFF; color:#16201A; border-radius:22px; padding:22px 20px; box-shadow:0 20px 50px rgba(0,0,0,0.28); border:1px solid #DCE7DF; }
+    .reg-welcome-view { text-align:center; padding:8px 2px; }
+    .reg-logo { width:78px; height:78px; border-radius:50%; object-fit:cover; border:3px solid #156B3B; margin:0 auto 12px; display:block; background:#F1F5F9; }
+    .reg-chip { display:inline-block; background:#DCFCE7; color:#14532D; font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+    .reg-title { margin:0 0 6px; font-size:22px; font-weight:800; color:#111827; }
+    .reg-sub { margin:0 0 16px; font-size:13.5px; color:#475569; line-height:1.5; }
+    .reg-primary-btn { width:100%; border:none; border-radius:12px; background:#156B3B; color:#FFF; padding:13px 16px; font-size:15px; font-weight:700; cursor:pointer; box-shadow:0 6px 16px rgba(21,107,59,0.28); }
+    .reg-secondary-btn { border:1px solid #156B3B; background:#FFF; color:#156B3B; border-radius:10px; padding:8px 12px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .reg-form-view { display:none; }
+    .reg-form-view.active { display:block; }
+    .reg-top-bar { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .reg-back { border:none; background:#F1F5F9; color:#0F172A; border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .reg-lang-bar { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; }
+    .reg-lang-btn { border:1.5px solid #CBD5E1; background:#F8FAFC; color:#0F172A; border-radius:10px; padding:7px 8px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .reg-lang-btn.active { border-color:#156B3B; background:#DCFCE7; color:#14532D; }
+    .reg-field { margin-bottom:11px; text-align:left; }
+    .reg-field label { display:block; font-size:12.5px; font-weight:700; color:#1E293B; margin-bottom:4px; }
+    .req-star { color:#DC2626; }
+    .reg-input { width:100%; border:1.5px solid #CBD5E1; border-radius:11px; padding:10px 12px; font-size:14px; background:#FFF; color:#0F172A; }
+    .reg-phone-box { display:flex; align-items:center; border:1.5px solid #CBD5E1; border-radius:11px; overflow:hidden; background:#FFF; }
+    .reg-prefix { padding:10px 12px; background:#F1F5F9; color:#0F172A; font-weight:800; font-size:14px; border-right:1px solid #CBD5E1; }
+    .reg-phone-box input { flex:1; border:none; outline:none; padding:10px 12px; font-size:14px; background:transparent; color:#0F172A; }
+    .reg-otp-slot { display:none; gap:6px; margin-top:6px; }
+    .reg-otp-slot.active { display:flex; }
+    .reg-avatar-row { display:flex; align-items:center; gap:12px; }
+    .reg-avatar-prev { width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid #156B3B; background:#F1F5F9; }
+    .reg-loc-card { background:#F8FAFC; border:1px solid #CBD5E1; border-radius:12px; padding:10px 12px; font-size:12.5px; color:#334155; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .reg-checks { display:grid; gap:7px; margin:12px 0; font-size:12.5px; color:#1E293B; text-align:left; }
+    .reg-checks label { display:flex; align-items:flex-start; gap:8px; cursor:pointer; line-height:1.35; }
+    .reg-err { color:#B91C1C; font-size:12.5px; min-height:18px; margin-bottom:6px; text-align:left; font-weight:600; }
+    .reg-footer-note { margin-top:14px; padding-top:11px; border-top:1px dashed #CBD5E1; font-size:12px; color:#475569; line-height:1.5; text-align:left; }
+
+:root{--hdr:linear-gradient(105deg,#065449,#007461);--accent:#007660}
+.auth-screen,#reg-gate{background:linear-gradient(160deg,#075e54,#008069 32%,#e9f4ef 32.1%)}
+.auth-card,.reg-shell{border:0;border-radius:26px;box-shadow:0 14px 50px #003e3224}
+.auth-card img,.reg-logo{width:94px;height:94px;border-radius:26px;border:0;box-shadow:0 6px 16px #014c352b}
+.auth-card .btn,.reg-primary-btn{background:#007660;color:white;min-height:48px;border-radius:14px;font-size:16px}
+button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
+html,body{overscroll-behavior:none;height:100%;overflow:hidden}
+:root{--vh:100dvh;--vt:0px}
+.wrap,#reg-gate,#lock-modal{height:var(--vh);top:var(--vt);bottom:auto}
+.wrap{position:relative;width:100%;max-width:720px;overflow:hidden}
+#reg-gate{display:block;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch;padding:max(12px,env(safe-area-inset-top)) 12px max(22px,env(safe-area-inset-bottom));scroll-padding-block:18px;overflow-anchor:none;background:linear-gradient(165deg,#075e54,#00846c 215px,#e6f1eb 216px)}
+#reg-gate.hidden{display:none}.reg-shell{margin:0 auto;max-width:490px;padding:20px;box-shadow:0 12px 34px #06332b21;border:0}
+#reg-gate:has(#reg-welcome-view:not([style*="none"])) .reg-shell{margin-top:max(0px,calc((var(--vh) - 540px)/2))}
+.reg-field{margin-bottom:16px}.reg-field label{font-size:14px;color:#183d38}.reg-input,.reg-phone-box{border-radius:12px;background:#f8fbfa;border:1px solid #cbded7}
+.reg-input:focus,.reg-phone-box:focus-within{outline:3px solid #0aa58328;border-color:#008069}
+input,textarea,.reg-phone-box input,#msg-input{font-size:16px!important;min-width:0;scroll-margin-block:12px}
+#reg-phone{width:100%;letter-spacing:.07em;color:#122d28}.reg-primary-btn,.reg-lang-btn.active{background:#008069;border-color:#008069}.reg-checks label{font-size:13px;line-height:1.5}
+
+.reg-lang-bar,#v-menu [data-lang],#v-menu [data-theme],.menu-row:has(#ret-select),.reg-field:has(#reg-address),#m-settings,#m-group,#hdr-phone-btn,#hdr-video-btn{display:none!important}
+.choose{display:block;margin-left:auto;padding:9px 14px;border:1px solid #ccded8;border-radius:12px;background:white;color:#075e54;font-weight:650}
+.reg-title{color:#073f36;font-size:25px}.reg-sub{line-height:1.6}.reg-chip{background:#e4f6ee;color:#006552}
+#languages{width:min(100%,490px);max-height:85dvh;margin:auto auto 0;padding:14px 0 max(10px,env(safe-area-inset-bottom));border-radius:23px 23px 0 0;border:0;background:#241c31;color:white}
+#languages::backdrop{background:#09162b99}
+#languages button{display:flex;justify-content:space-between;width:100%;background:none;color:white;padding:18px 26px;border:0;border-bottom:1px solid #50455e;font-size:18px}
+#languages button[aria-pressed=true]{color:#cb9cff}#languages span{color:#33d894}
+#languages #go{justify-content:center;background:#9551d7;font-weight:700}
+#languages:before{content:"";display:block;margin:0 auto 8px;background:#807789;height:4px;border-radius:5px;width:45px}
+
+#v-menu{max-height:75dvh;overflow:auto;overscroll-behavior:contain}
+
+.yc-dialog{border:0;width:min(90vw,365px);background:var(--card);color:var(--text);border-radius:22px;padding:20px;box-shadow:0 18px 60px #00291d33;max-height:82dvh;overflow:auto}
+.yc-dialog::backdrop{background:#031f2399}.yc-dialog h3{margin:0 0 14px}
+.yc-dialog button{background:#e9f5ef;color:#005b4c;font-weight:650;display:block;border:none;width:100%;padding:13px;border-radius:13px;margin-top:7px}
+.yc-dialog button:last-child{background:#006954;color:white}
+#ycClock{border:1px solid #ffffff66;border-radius:16px;background:#ffffff14;color:#fff;font-size:12px;white-space:nowrap;padding:7px;flex:none}
+#v-menu{max-height:72dvh;overflow:auto;overscroll-behavior:contain}
+#pin-inp{text-align:left;direction:ltr}#act-live{display:none!important}
+@keyframes yaroGlow{0%,100%{box-shadow:0 6px 20px #00785d25;opacity:1}50%{box-shadow:0 0 0 8px #0eb98312,0 10px 28px #079e7250;opacity:.91}}
+#reg-welcome-view .reg-logo{animation:yaroGlow 3.8s ease-in-out infinite;width:112px;height:112px;border-radius:30px;margin:8px auto 26px;border:none}
+#reg-welcome-view .reg-chip,#reg-welcome-view #rw-note{display:none}
+#rw-title{font-size:clamp(20px,6vw,28px);letter-spacing:-.6px;color:#083e36;line-height:1.3;margin:0 0 10px}
+#rw-sub{font-size:14px;color:#51655f;margin:0 auto 20px;line-height:1.6;max-width:300px}
+#legalLinks,#formLegal{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+#legalLinks button,#formLegal button{border:0;background:none;padding:5px 0;color:#00735c;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:14px}
+#legalLinks i,#formLegal i{background:#81ab9c;width:4px;height:4px;border-radius:50%}
+#reg-welcome-view #choose,#reg-welcome-view .langs button{display:block;margin:0 auto 16px;width:100%;border:1px solid #c4dfd5;border-radius:14px;padding:13px;background:#f4faf7;color:#006f56;font-size:16px;font-weight:650}
+#reg-welcome-view .langs{display:block!important;width:100%;margin:0}
+#open-reg-form-btn{background:#00765e;min-height:50px;box-shadow:0 5px 14px #00765e22;border-radius:14px}
+#legalBox{width:min(91vw,420px);padding:24px;border:none;border-radius:22px;color:#123930;background:white;line-height:1.65;max-height:80dvh;overflow:auto}
+#legalBox::backdrop{background:#002a2399}#legalBox h2{margin-top:0;font-size:21px}
+#legalBox button{width:100%;background:#00765e;color:white;border:0;padding:13px;border-radius:12px}
+@keyframes ycPanel{from{transform:translateX(100%);opacity:.2}to{transform:translateX(0);opacity:1}}
+#adminMenu[open],#v-menu.open{animation:ycPanel .21s ease-out}
+#adminMenu[open]{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:18px 0 0 18px;max-width:min(360px,92vw)}
+@media(prefers-reduced-motion:reduce){#reg-welcome-view .reg-logo,#v-menu.open,#adminMenu[open]{animation:none}}
+body .ycHide,#v-menu .menu-sep,#hdr-qr-btn,#info-btn{display:none!important}
+body{--ycInk:#203839;--ycBg:#fff;--ycGreen:#00785c}
+body:is(.theme-dark,.theme-dim){--ycInk:#f1faf8;--ycBg:#1b2b31;--ycGreen:#08795d}
+body header:has(.hdr-left){background:var(--ycBg)!important;color:var(--ycInk)!important;padding:8px 6px!important;gap:3px;box-shadow:0 1px 6px #102d3014}
+.hdr-left,.hdr-actions{gap:3px!important;min-width:0}
+.hdr-left{flex:1}
+.hdr-actions{flex:none}
+.hdr-left :is(strong,small,button,.hdr-sub,#status-text,#hdr-sub-text),.hdr-actions button{color:var(--ycInk)!important}
+.hdr-actions button,.hdr-left button:not(#ycClock){background:transparent!important;border:0!important;width:clamp(34px,10vw,44px)!important;height:44px!important;padding:4px!important}
+.ycFace{position:relative;flex:none;margin-right:6px}
+.ycFace img{display:block;width:40px!important;height:40px!important;border-radius:50%;object-fit:contain}
+#ycClock{position:absolute;right:-4px;bottom:-2px;background:var(--ycBg);color:var(--ycInk)!important;width:20px;height:20px;padding:0;font-size:0;display:grid;place-items:center}
+#ycClock:after{content:'◷';font: bold 17px/18px sans-serif}
+#hdr-title{font-size:16px!important}
+.hdr-left small,.hdr-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.78}
+body svg.yci{width:23px!important;height:23px!important;fill:none!important;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+body .input-bar{padding:7px 7px max(7px,env(safe-area-inset-bottom))!important;gap:6px!important;background:transparent!important}
+body .pill-box{display:flex;align-items:center;flex:1;min-width:0;gap:0!important;padding:2px 4px!important;border-radius:30px!important;background:var(--ycBg)!important;box-shadow:0 2px 6px #142e321c}
+.pill-box button{flex:none;width:clamp(35px,10vw,44px)!important;height:42px!important;color:var(--ycInk)!important;background:transparent!important;border:none;padding:2px!important}
+.pill-box input{flex:1;width:0!important;min-width:0!important;padding:0 3px!important;font-size:16px!important;color:var(--ycInk)!important}
+#action-btn{background:var(--ycGreen)!important;width:48px;height:48px;flex:none;border-radius:50%}
+#v-menu{width:min(285px,89vw)!important;max-height:72dvh!important;border-radius:18px!important;background:var(--ycBg)!important;color:var(--ycInk)!important;padding:6px!important;box-shadow:0 6px 30px #09262336!important}
+#v-menu.open{animation:popIn .16s ease-out}
+@keyframes popIn{from{transform:translateY(-7px);opacity:.5}}
+#v-menu>button{color:inherit!important;border:0!important;font-size:15px!important;text-align:left!important;padding:11px 14px!important;width:100%;min-height:43px;background:transparent!important}
+#v-menu>button:hover{background:#05886612!important}
+#v-menu #ycExit{border-top:1px solid #8884!important;color:#cb5346!important}
+#rec-bar.recordNow{display:grid!important;grid-template-columns:48px 1fr 48px;gap:9px;background:var(--ycBg);color:var(--ycInk);padding:12px}
+.recordNow canvas{grid-column:2/4;width:100%;height:34px}
+.recordNow button{border:none;border-radius:30px;background:#81969024;color:inherit;height:46px;font-size:16px}
+.recordNow button:last-child{background:var(--ycGreen);color:white}
+body:has(.recordNow) .input-bar,body:has(#msg-input:focus) #welcome-card{display:none!important}
+#v-menu>.ycHide{display:none!important}
+.ycTray{background:var(--ycBg);text-align:center}
+.ycTray button{font-size:22px;padding:6px;background:transparent;border:none}
+#attach-sheet.open{background:var(--ycBg);color:var(--ycInk);border:0;left:3px;right:3px;border-radius:24px;animation:popIn .18s;max-height:55dvh;overflow:auto;padding:9px}
+#attach-sheet:before{content:'';display:block;background:#88999980;border-radius:8px;width:40px;height:4px;margin:1px auto 14px}
+#attach-sheet .attach-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 5px}
+#attach-sheet .attach-grid button{display:flex;flex-direction:column;align-items:center;background:transparent;color:inherit;gap:7px;border:none;font-size:12px;padding:0}
+#attach-sheet .attach-grid button>div{width:90%;border-radius:21px;height:40px;border:1px solid #85989945;display:grid;place-items:center;background:transparent}
+#attach-sheet #att-scan{display:none!important}
+.recTop{grid-column:1/-1;display:flex;align-items:center;gap:9px}
+.recTop canvas{flex:1;min-width:0}
+.recTop button{width:42px}
+.ycGallery{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.ycGallery button[data-num]{aspect-ratio:1;background-size:cover!important;background-position:center!important;text-align:right;padding:4px}
+.ycGallery button:after{content:attr(data-num);background:#123d32;color:white;padding:3px 6px;border-radius:20px}
+.ycGallery+input{font-size:16px;width:100%;padding:12px;border-radius:12px;border:1px solid #9995}
+.ycReact{position:fixed;z-index:240;left:50%;transform:translateX(-50%);width:min(375px,98vw);display:flex;padding:5px;background:var(--ycBg);border-radius:40px;box-shadow:0 4px 18px #0003}
+.ycReact button{font-size:clamp(19px,6vw,25px);height:40px;flex:1;padding:0;background:none;border:0;color:#ef4461}
+.msg.selected{outline:3px solid #12af86}
+.reactTag:not(:empty){width:fit-content;background:var(--ycBg);border-radius:18px;padding:3px 6px;margin:4px 0}
+#messages{background-image:radial-gradient(#8d86631a 1px,transparent 1.4px);background-size:15px 15px}
+.hasUpdate{position:relative}
+.hasUpdate:after{content:'↓';position:absolute;right:0;top:0;background:#00785c;color:white;border-radius:50%;font-size:13px;min-width:16px}
+#ycUpdate{font-weight:600}
+#ycBack{border-bottom:1px solid #8883!important;font-weight:600}
+#v-menu #ycBack{font-size:16px!important}
+body #att-scan.ycHide{display:none!important}
+#reg-extra{margin:0 0 10px;background:#f3f8f6;border-radius:12px;padding:0 12px}
+#reg-extra summary{padding:12px 0;color:#006c58;font-size:14px;font-weight:600;cursor:pointer}
+#reg-extra[open]{padding-bottom:1px}
+#reg-extra input,.reg-avatar-row>*{min-width:0;max-width:100%}
+#reg-extra .reg-loc-card{flex-wrap:wrap}
+#reg-gate:has(.reg-form-view.active){top:var(--vt,0px);height:var(--vh,100dvh);bottom:auto;padding: max(8px,env(safe-area-inset-top)) 9px max(12px,env(safe-area-inset-bottom))}
+#reg-gate:has(.reg-form-view.active) .reg-shell{padding:14px;margin-block:auto}
+#reg-form-view .reg-field{margin-bottom:10px}
+#reg-err:empty,#rf-note{display:none}
+#reg-form-view .reg-checks{margin:10px 0 14px}
+@media(max-height:610px){#reg-gate:has(.reg-form-view.active) .reg-shell{padding:10px 12px}#reg-form-view .reg-checks{gap:5px;margin:8px 0}#reg-form-view .reg-field{margin-bottom:7px}}
+#formLegal{margin:0;gap:7px}
+#formLegal button{font-size:13px;min-height:34px}
+@media(max-height:620px){
+#reg-welcome-view .reg-logo{width:82px;height:82px;margin:0 auto 12px}
+#reg-welcome-view #rw-sub,#reg-welcome-view #legalLinks{margin-bottom:12px}
+#reg-welcome-view{padding:0}
+}
+ .wrap[inert]{display:none!important}
+#v-menu{top:var(--menuY,58px);right:var(--menuX,8px);max-height:min(78dvh,calc(var(--vh,100dvh) - 74px))!important;transform-origin:top right}
+#v-menu button:not(.ycHide){border-radius:10px}
+#v-menu #ycSettings{justify-content:flex-start;align-items:center;display:flex}
+#v-menu #ycSettings.ycHide{display:none!important}
+#ycSettings:before{content:'⚙';font:20px system-ui;margin-right:10px;vertical-align:middle}
+#ycSettings,#requestQueue{border-top:1px solid #81948633!important}
+#ycBack{position:sticky;top:-6px;background:var(--ycBg)!important;z-index:1}
+#v-menu .menu-row:has(#palette){padding:12px}
+#v-menu select{max-width:55%}
+.hdr-left>div{flex:1;min-width:0}
+.version23{font:600 10px system-ui;color:#08735d;background:#dcf4e9;border-radius:6px;padding:2px 5px;white-space:nowrap}
+.hdr-left .name23{display:flex;align-items:center;gap:5px}
+#hdr-title{min-width:0}
+@media(max-width:370px){.name23{flex-wrap:wrap;gap:1px!important}#hdr-title{font-size:14px!important}.hdr-actions{gap:0!important}}
+.profile23{padding:18px;max-height:86dvh}
+.profile23 img{width:72px;height:72px;border-radius:50%;display:block;margin:auto;object-fit:cover}
+.profile23 label,.details23 label{display:block;margin:10px 0;font-weight:600;font-size:13px}
+.profile23 input:not([hidden]),.details23 input{width:100%;display:block;border:1px solid #879a954d;border-radius:11px;font:16px system-ui;background:transparent;color:inherit;padding:10px;margin-top:4px}
+.reqCard{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #82969450;padding-top:9px}
+.reqCard strong,.requestState{display:block;width:100%;font-size:13px;margin-top:6px}
+.reqCard button,.yc-dialog .reqCard button{background:#04765b;color:white;flex:1;font-size:13px;padding:10px 5px;border:none;border-radius:10px;margin:0}
+.reqCard button:last-child,.yc-dialog .reqCard button:last-child{color:#be3847;background:#fce6e6}
+.yc-dialog button:disabled{opacity:.55}
+#results23{font-size:14px;text-align:center;color:var(--ycInk);background:var(--ycBg);padding:14px;border-radius:14px;margin:12px}
+#messages{min-height:0}
+#messages:has(#msg-stream:empty) #welcome-card{margin-block:auto;align-self:center;width:min(100%,440px);padding:22px 18px;border-radius:22px;border:1px solid #6387772b;text-align:center;box-shadow:0 6px 26px #143b3210}
+#messages:has(#msg-stream:empty) #welcome-card:before{content:"";display:block;background:url('./yarochat-192.png') center/contain;width:54px;height:54px;border-radius:50%;margin:0 auto 12px}
+#welcome-title{font-size:17px}
+#welcome-sub{margin:7px auto 15px!important;line-height:1.5}
+#faq-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#faq-opts button{border-radius:12px;background:#00a88410;border-color:#00875c40;color:var(--ycInk);min-height:42px;font-size:13px}
+#messages:has(#msg-stream:not(:empty)) #welcome-card,#search-bar.open~#messages #welcome-card{display:none}
+#msg-stream{flex-shrink:0}
+#messages:has(#msg-stream:not(:empty)) #msg-stream{margin-top:auto}
+#attach-sheet .attach-grid button span{overflow-wrap:anywhere}
+#attach-sheet .attach-grid button.needsAccess>div:after{content:'+';font:bold 13px system-ui;color:#097e64;position:absolute;right:5px}
+#attach-sheet .attach-grid button>div{position:relative}
+#preview-bar{flex-shrink:0}
+#preview-name{min-width:0}
+
+#reg-gate.restoring .reg-shell{display:none}
+.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.6';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
+body .version23{font-size:12px;flex:none}
+body #v-menu{width:min(222px,66vw)!important;max-height:min(80dvh,calc(100dvh - 85px))!important;padding:5px!important;border-radius:15px!important}
+body #v-menu>button{font-size:16px!important;line-height:1.35!important;padding:9px 11px!important;min-height:43px;overflow-wrap:anywhere}
+body #v-menu #ycBack{background:var(--ycBg)!important;font-weight:700}
+body #v-menu .chip.alt{display:none}
+#v-menu .lang-btn{display:none}
+#v-menu .lang-row:not(.ycHide){display:block;margin:4px}
+#v-menu #lang24{width:100%;max-width:100%;border:1px solid #849a9444;border-radius:10px;padding:9px;color:inherit;background:var(--ycBg);font-size:16px}
+body #rules-drawer{width:min(310px,81vw);overflow:auto}
+#rules-drawer input,#rules-drawer select{min-width:0;max-width:100%}
+#rules-drawer .rule-panel>div{flex-wrap:wrap}
+body #languages,body dialog.access24{width:min(220px,65vw);border-radius:16px;margin:auto 10px auto auto;padding:7px;max-height:80dvh}
+body #languages button,body dialog.access24 button{font-size:16px;padding:10px 12px;min-height:43px;margin:0;border-radius:9px;text-align:left}
+body dialog.access24 h3{font-size:17px;padding:8px;margin:0 0 5px}
+@media(max-width:500px){#reg-gate .reg-shell{max-width:350px;padding:14px}}
+
+@font-face{font-family:YCInter;src:url('./inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:YCDeva;src:url('./noto-sans-devanagari.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0900-097F,U+A8E0-A8FF,U+20B9}
+body,body :is(button,input,select,textarea,dialog,option,label,.version23,#hdr-title,.msg,.rule-card strong,.rule-card small),body .reg-shell:before,body .auth-card:before{font-family:YCInter,YCDeva,system-ui,sans-serif!important;font-synthesis:none}
+body #v-menu>button{font-weight:520;line-height:1.45!important;padding-block:9px!important}
+body #v-menu #ycBack,body #v-menu #ycSettings{font-weight:650}
+body #v-menu #ycSettings:before{content:'⚙︎';margin-right:7px;color:#09896d}
+body #v-menu #ycMore,body #v-menu #ycSettings{white-space:pre-wrap}
+body .reg-field label,body #reg-form-view .reg-checks label{font-size:14px;line-height:1.48}
+body #rw-title{font-weight:740;line-height:1.35}
+body #languages button{font-weight:550;line-height:1.5}
+#rules-drawer .rule-card strong{font-size:16px;line-height:1.45}
+#rules-drawer .rule-card small{font-size:13px;line-height:1.5}
+#rules-drawer .rule-card{padding:12px;text-align:left}
+body #v-menu .menu-row{overflow-wrap:anywhere}
+
+body #v-menu{width:min(202px,69vw)!important;padding:4px!important;border-radius:14px!important;gap:0}
+body #v-menu>button,body #v-menu .menu-row:has(#palette){
+ padding:7px 10px!important;margin:0!important;min-height:42px;font-size:16px!important;line-height:1.45!important;font-weight:520}
+body #v-menu :is(button span:not(.chip),#palTitle,#palette,#lang24){font-size:16px!important;line-height:1.45!important;font-weight:520!important}
+body #v-menu .menu-row:has(#palette){justify-content:flex-start;gap:12px;padding-block:4px!important}
+body #v-menu #palette{padding:4px 7px;max-width:70%;flex:1}
+body #v-menu :is(#ycMore,#ycSettings,#ycBack,#ycUpdate){font-weight:680!important}
+body #v-menu :is(#ycMore,#ycSettings):not(.ycHide){display:flex;align-items:center;justify-content:flex-start;gap:0}
+body #v-menu :is(#ycMore,#ycSettings)::after{content:"";margin-left:auto;margin-right:4px;width:7px;height:7px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
+body #v-menu #ycExit{margin:0!important;border-radius:0 0 10px 10px}
+body #v-menu #ycBack{top:-4px}
+body #v-menu .lang-row:not(.ycHide){margin:2px 5px}
+body #v-menu #lang24{padding:6px}
+#media234{display:none;background:#075e54;color:white;align-items:center;padding:3px 6px;gap:4px;flex:none}
+#media234.active{display:flex}
+#media234 button{border:none;background:transparent;color:white;font-size:15px;padding:6px;min-width:40px;min-height:42px}
+#media234 button:first-child{font-size:25px}
+#media234 button[title=React]{font:24px system-ui!important}
+#messages.picking234 .del-one{display:none}
+@media(max-width:360px){#media234 button{min-width:32px;padding:3px;font-size:13px}}
+#media234 strong{margin-right:auto}
+#media234 svg{vertical-align:middle;width:23px;height:23px}
+#messages .asset234 .del-one,#messages .photo234 .meta,#messages .photo234 .meta-row,#messages .bare234 .msg-head{display:none}
+#messages .photo234{background:transparent!important;box-shadow:none!important;padding:0!important;border:0!important}
+#messages .asset234{position:relative;user-select:none;-webkit-touch-callout:none}
+#messages .photo234 img.media-img{display:block;margin:0;border-radius:12px;max-width:100%;height:auto;-webkit-touch-callout:none}
+#messages .photo234:not(.bare234)>div:first-child{background:var(--ycBg);color:var(--ycInk);padding:6px;border-radius:9px;margin-bottom:3px}
+#messages .asset234 :is(audio,video){width:min(220px,58vw);max-width:100%;max-height:38vh;display:block}
+#messages .box234{display:none}
+#messages.picking234 .msg{position:relative;cursor:pointer}
+#messages.picking234 .box234{display:block;position:absolute;top:3px;left:3px;width:19px;height:19px;margin:0;accent-color:#008069;z-index:2;cursor:pointer}
+#messages.picking234 .msg:not(.photo234){padding-left:26px}
+#messages .picked234{outline:2px solid #008069;outline-offset:1px;border-radius:12px}
+#messages.picking234 :is(audio,video){pointer-events:none}
+#messages .msg[data-key234]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#messages .msg.picked234{background:#abead8!important;color:#063529!important;outline:3px solid #008b73;box-shadow:0 0 0 4px #039f7c26!important}
+#messages .picked234 .media-img{filter:brightness(.66) saturate(.8)}
+#messages .picked234 .box234{width:23px;height:23px;accent-color:#00654e}
+#messages .media-img{cursor:zoom-in}
+#media234{gap:1px;flex-wrap:wrap;padding-inline:3px}
+#media234 button{padding:3px;min-width:36px}
+#media234 button[hidden]{display:none!important}
+@media(max-width:360px){#media234 button{min-width:30px;padding:2px}#media234 strong{font-size:13px}}
+dialog.view235[open]{display:flex;flex-direction:column;position:fixed;inset:0;width:100vw;height:100dvh;max-height:none;max-width:none;margin:0;padding:0;border:none;background:#071217;color:white}
+.view235>div:first-child{display:flex;padding:max(6px,env(safe-area-inset-top)) 10px 6px;align-items:center}
+.view235 button{color:white;background:transparent;border:0;min-width:46px;height:46px;font-size:26px}
+.view235 button:first-child{margin-right:auto}
+.view235 svg{width:24px;height:24px}
+.view235>div:last-child{flex:1;overflow:auto;min-height:0}
+.view235 img{width:100%;height:100%;object-fit:contain;display:block}
+.view235 img.zoom235{width:220%;height:auto;max-width:none}
+#v-menu #logout24{color:#bb382f!important;font-weight:650}
+#info-modal .modal-card{max-height:86dvh;overflow:auto}
+#perm235{color:#067962;font-size:17px;display:block;padding:12px 0}
+#exit235{position:fixed;z-index:200;bottom:85px;left:50%;transform:translateX(-50%);max-width:90vw;border:0;border-radius:14px;background:#073d36;color:white;padding:12px 16px;overflow-wrap:anywhere}
+#exit235:empty{display:none}
+@media(max-width:820px),(pointer:coarse){body #back-btn{display:none!important}body .hdr-left{padding-left:5px}}
+body .answer236,body .end236{display:inline-grid!important;place-items:center;border-radius:50%!important;min-width:48px;min-height:48px;color:white!important;border:0!important}
+body .answer236{background:#098347!important}body .end236{background:#da2535!important}
+body .hdr-actions #hdr-phone-btn,body .hdr-actions #hdr-video-btn{color:#09854e!important}
+.bubble236:not([hidden]){position:fixed;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));display:grid;z-index:210;max-width:36vw;padding:0;background:#006753;border:2px solid white;border-radius:16px;overflow:hidden;color:white;box-shadow:0 5px 22px #00161755}
+.bubble236 video{width:130px;max-width:100%;height:156px;object-fit:cover;background:#102324}.bubble236 span{padding:9px;font-size:15px}
+.time236{display:block;font-size:11px;line-height:1.55;text-align:right;opacity:.84;margin-top:3px}
+.photo234 .time236{background:#153a38db;color:white;position:absolute;bottom:3px;right:3px;border-radius:8px;padding:1px 6px;opacity:1;pointer-events:none}
+#reg-form-view .reg-field{margin-bottom:7px}#reg-form-view input.reg-input{padding:8px 10px}
+#reg-form-view #formLegal{margin:7px 0}#reg-form-view #reg-extra{margin:6px 0}
+#consent236{font-size:14px;border-radius:12px;background:#eff8f4;color:#123f39;padding:9px 12px;text-align:left;margin:7px 0}
+#consent236 summary{font-weight:650;cursor:pointer}#consent236 button,#otp236 button{border:none;color:#036858;background:#d8f0e7;padding:8px;border-radius:9px;margin:4px}
+#otp236:not([hidden]){display:grid;gap:6px;justify-items:center;text-align:center;color:#175f50;font-size:14px}
+#otp236 input{text-align:center;letter-spacing:.35em}
+.g236{width:min(94vw,440px);max-height:88dvh;padding:16px;overflow:auto}
+.g236 input,.g236 textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #839f9d;margin:4px 0}
+.g236 .notice236{background:#ffedbd;color:#563d0b;border-radius:10px;padding:10px;font-size:14px;line-height:1.5}
+.g236 .post236{border-radius:13px;background:#eaf6ef;color:#11332a;padding:10px;margin:6px 0;overflow-wrap:anywhere}
+.g236 img{max-width:100%;border-radius:10px}.g236 main{max-height:34dvh;overflow:auto;display:block}
+.g236 button{margin:5px 0!important;white-space:normal;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+  <!-- WhatsApp-style Registration Gate -->
+  <div id="reg-gate" aria-modal="true" role="dialog">
+    <div class="reg-shell"><button type="button" class="choose" id="choose"></button>
+      <div id="reg-welcome-view" class="reg-welcome-view">
+        <img class="reg-logo" src="./yarochat-192.png?v=2" alt="YaroChat" />
+        <div class="reg-chip">YaroChat • yeskpn.in</div>
+        <h1 class="reg-title" id="rw-title">Welcome to Yaro Chat</h1>
+        <p class="reg-sub" id="rw-sub">Read our Privacy Policy. Tap “Agree and continue” to accept our Terms of Service.</p>
+        <button id="open-reg-form-btn" class="reg-primary-btn" type="button">Agree and continue</button>
+        <div class="reg-footer-note" id="rw-note">
+          You are welcome to ask any question or request help here. Please register first to start chatting.
+        </div>
+      </div>
+
+      <form id="reg-form-view" class="reg-form-view" novalidate>
+        <div class="reg-top-bar">
+          <button id="back-to-welcome-btn" class="reg-back" type="button">&#8592; Back</button>
+          <span id="rf-badge" style="font-size:12.5px;font-weight:700;color:#156B3B;">Secure Registration</span>
+        </div>
+
+        <!-- Language Selector (appears after clicking Register Now) -->
+        <div class="reg-lang-bar" role="group" aria-label="Select Language">
+          <button type="button" class="reg-lang-btn active" data-reg-lang="en-IN">English</button>
+          <button type="button" class="reg-lang-btn" data-reg-lang="hi-IN">हिन्दी</button>
+          <button type="button" class="reg-lang-btn" data-reg-lang="mr-IN">मराठी</button>
+        </div>
+
+        <div class="reg-field">
+          <label for="reg-name"><span id="lbl-reg-name">Full Name</span></label>
+          <input id="reg-name" autocomplete="name" class="reg-input" type="text" placeholder="Enter your full name" />
+        </div>
+
+        <div class="reg-field">
+          <label for="reg-phone"><span id="lbl-reg-phone">Mobile Number</span></label>
+          <div class="reg-phone-box">
+            <span class="reg-prefix">+91</span>
+            <input id="reg-phone" required maxlength="10" pattern="[6-9][0-9]{9}" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" />
+          </div>
+          <div id="reg-sms-otp-slot" class="reg-otp-slot">
+            <input id="reg-sms-otp" class="reg-input" type="text" inputmode="numeric" maxlength="6" placeholder="SMS OTP (for later)" />
+            <button id="reg-send-sms-otp" class="reg-secondary-btn" type="button">SMS OTP</button>
+          </div>
+        </div>
+
+        <details id="reg-extra"><summary id="extra-label">Additional details</summary>
+        <div class="reg-field">
+          <label for="reg-email" id="lbl-reg-email">Email ID (Optional)</label>
+          <input id="reg-email" class="reg-input" type="email" placeholder="name@example.com" />
+          <div id="reg-email-otp-slot" class="reg-otp-slot">
+            <input id="reg-email-otp" class="reg-input" type="text" inputmode="numeric" maxlength="6" placeholder="Email OTP (for later)" />
+            <button id="reg-send-email-otp" class="reg-secondary-btn" type="button">Email OTP</button>
+          </div>
+        </div>
+
+        <div class="reg-field">
+          <label for="reg-address" id="lbl-reg-address">Address / City (Optional)</label>
+          <input id="reg-address" class="reg-input" type="text" placeholder="City, area, or address" />
+        </div>
+
+        <div class="reg-field">
+          <label id="lbl-reg-avatar">Profile / ID Image (Optional)</label>
+          <div class="reg-avatar-row">
+            <img id="reg-avatar-prev" class="reg-avatar-prev" src="./yarochat-192.png?v=2" alt="Preview" />
+            <input id="reg-avatar-file" type="file" accept="image/*" style="font-size:12px;max-width:100%;" />
+          </div>
+        </div>
+
+        <div class="reg-field">
+          <label id="lbl-reg-loc">Location (Auto-detected)</label>
+          <div class="reg-loc-card">
+            <span id="reg-loc-text">Checking location...</span>
+            <button id="reg-retry-loc" class="reg-secondary-btn" type="button">Retry</button>
+          </div>
+        </div>
+
+        </details>
+        <div class="reg-checks">
+          <label><input id="reg-chk-truth" type="checkbox" required /> <span id="lbl-chk-truth">Any details I provide are accurate and visible to support.</span></label>
+          <label><input id="reg-chk-rules" type="checkbox" required /> <span id="lbl-chk-rules">I will not send fake, abusive, or spam messages.</span></label>
+          <label><input id="reg-chk-log" type="checkbox" required /> <span id="lbl-chk-log">For safety, my chat, location, and contact details may be recorded.</span></label>
+        </div>
+
+        <div id="reg-err" class="reg-err"></div>
+        <button id="reg-submit-btn" class="reg-primary-btn" type="submit">Register &amp; Start Chat</button>
+
+        <div class="reg-footer-note" id="rf-note">
+          You are welcome to ask any question or request help here. Please register first to start chatting.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="wrap" inert>
+    <header>
+      <div class="hdr-left">
+        <button id="back-btn" class="back-btn" type="button"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <img src="./yarochat-192.png?v=2" alt="YaroChat" />
+        <div style="min-width:0;">
+          <strong id="hdr-title" style="display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">YaroChat Support</strong>
+          <small><span id="status-dot" style="display:none" class="dot"></span><span id="status-text"></span></small>
+        </div>
+      </div>
+      <div class="hdr-actions"><button type="button" id="ycClock" aria-label="Auto delete">◷ 24h</button>
+        <button id="hdr-video-btn" class="hdr-icon-btn" type="button" title="Video Call">🎥</button>
+        <button id="hdr-phone-btn" class="hdr-icon-btn" type="button" title="Voice Call">📞</button>
+        <button id="v-menu-btn" class="menu-btn" type="button" title="Menu">&#9776;</button>
+      </div>
+    </header>
+
+    <div id="v-menu" onclick="event.stopPropagation()"><button  type="button" id="ycSound">यारो चैट</button><button  type="button" id="ycExit">बाहर निकलें · Exit</button>
+      <button id="requestAccess" type="button">अनुमति माँगें · Request</button><button id="m-profile" type="button">Profile / Contact Info</button>
+      <button id="m-group" type="button">Group Chat (Upcoming)</button>
+      <button id="m-autofill" type="button">Auto-Fill Messages</button>
+      <button id="m-search" type="button">Search Messages</button>
+      <button id="m-qr" type="button">UPI QR / Pay</button>
+      <div class="menu-sep"></div>
+      <button id="m-settings" type="button">Settings (Group / Live / Video Call)</button>
+      <div class="menu-sep"></div>
+      <button id="chooseMenu" type="button"></button><button data-lang="en-IN" type="button">English</button>
+      <button data-lang="hi-IN" type="button">हिन्दी</button>
+      <button data-lang="mr-IN" type="button">मराठी</button>
+      <div class="menu-sep"></div>
+      <div class="menu-row"><label for="palette" id="palTitle">Theme</label><select id="palette"></select></div><button data-theme="light" type="button">Theme: White</button>
+      <button data-theme="dim" type="button">Theme: Dim</button>
+      <button data-theme="dark" type="button">Theme: Black</button>
+      <div class="menu-sep"></div>
+      <div class="menu-row"><span id="m-ret-lbl">Auto-Delete</span><select id="ret-select"><option value="7">7 days</option><option value="15">15 days</option><option value="30">30 days</option></select></div>
+      <button id="m-backup" type="button">Export Backup</button>
+      <button id="m-keep" type="button">Request Permanent Keep</button>
+      <button id="m-clear" type="button">Clear All Chat</button>
+      <button type="button" id="share-live">WhatsApp · YaroChat Live</button>
+      <button id="m-site" type="button">Open yeskpn.in</button>
+    </div>
+
+    <div id="setup-box">
+      <div class="grid3">
+        <input id="v-name" type="text" placeholder="Your name" />
+        <input id="v-phone" readonly type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit phone" />
+        <button id="save-profile" class="btn-g" type="button">Save</button>
+      </div>
+      <div id="profile-summary" style="font-size:12px;color:var(--muted);"></div>
+    </div>
+
+    <div id="search-bar"><input id="search-input" type="text" placeholder="Search..." style="flex:1;" /><button id="close-search" type="button">X</button></div>
+    <div id="banner"></div>
+
+    <div id="messages">
+      <div id="welcome-card" class="welcome-card">
+        <button id="close-welcome" class="close-welcome" type="button">&#10005;</button>
+        <strong id="welcome-title">Welcome to YaroChat</strong>
+        <p id="welcome-sub" style="margin:4px 0 6px;font-size:12.5px;color:var(--muted);">Send text, voice notes, photos, files, location, or QR payment.</p>
+        <div class="opt-grid" id="faq-opts"></div>
+        <div id="faq-box"><input id="faq-q" type="text" placeholder="Search question..." style="width:100%;margin-top:6px;" /><div id="faq-list"></div></div>
+      </div>
+      <div id="msg-stream" style="display:flex;flex-direction:column;gap:9px;"></div>
+    </div>
+
+    <div id="rec-bar">
+      <span>Recording... <strong id="rec-timer">00:00</strong></span>
+      <button id="stop-rec-btn" type="button" style="margin-left:auto;border:none;background:#156B3B;color:#FFF;border-radius:6px;padding:4px 10px;">Attach</button>
+      <button id="cancel-rec-btn" type="button" style="border:none;background:#475569;color:#FFF;border-radius:6px;padding:4px 10px;">Delete</button>
+    </div>
+
+    <div id="attach-sheet" onclick="event.stopPropagation()">
+      <div class="attach-grid">
+        <button class="att-item" id="att-doc" type="button"><div class="att-icon ic-doc">DOC</div><span id="l-doc">Document</span></button>
+        <button class="att-item" id="att-photo" type="button"><div class="att-icon ic-photo">IMG</div><span id="l-photo">Photos</span></button>
+        <button class="att-item" id="att-cam" type="button"><div class="att-icon ic-cam">CAM</div><span id="l-cam">Camera</span></button>
+        <button class="att-item" id="att-loc" style="display:flex!important" type="button"><div class="att-icon ic-loc">GPS</div><span id="l-loc">Location</span></button>
+        <button class="att-item" id="att-scan" type="button"><div class="att-icon ic-scan">QR</div><span id="l-scan">Scan QR</span></button>
+        <button class="att-item" id="att-qr" type="button"><div class="att-icon ic-qr">UPI</div><span id="l-qr">UPI QR / Pay</span></button>
+      </div>
+    </div>
+
+    <div id="preview-bar">
+      <img id="preview-thumb" style="width:34px;height:34px;object-fit:cover;border-radius:6px;display:none;" />
+      <audio id="preview-audio" controls style="height:32px;max-width:210px;display:none;"></audio>
+      <span id="preview-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">File</span>
+      <button id="clear-media" type="button" style="margin-left:auto;border:none;background:#DC2626;color:#FFF;border-radius:6px;padding:4px 9px;">Delete</button>
+    </div>
+
+    <form id="chat-form" class="input-bar">
+      <input id="img-input" type="file" accept="image/*" style="display:none;" />
+      <input id="cam-input" type="file" accept="image/*" capture="environment" style="display:none;" />
+      <input id="file-input" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,.zip,video/*,audio/*" style="display:none;" />
+      <div class="pill-box">
+        <button id="pin-btn" class="pill-icon" type="button" title="Attach"><svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5z"/></svg></button>
+        <input id="msg-input" type="text" enterkeyhint="send" placeholder="Type a message..." autocomplete="off" />
+        <button id="cam-btn" class="pill-icon" type="button" title="Camera"><svg viewBox="0 0 24 24"><path d="M9 4l-1.8 2H5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3h-2.2L15 4H9zm3 5.5A4 4 0 1 1 8 13.5a4 4 0 0 1 4-4z"/></svg></button>
+      </div>
+      <button id="action-btn" class="action-circle" type="button" title="Record / Send">
+        <svg id="mic-svg" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg>
+        <svg id="send-svg" viewBox="0 0 24 24" style="display:none;"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <div id="vc-ring" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:260;align-items:center;justify-content:center;padding:20px;"><div style="background:#141E24;color:#fff;border-radius:24px;padding:24px;width:100%;max-width:340px;text-align:center;"><div id="vc-ring-lbl" style="font-size:12px;color:#94A3B8;">Incoming Video Call</div><h3 id="vc-ring-name" style="margin:8px 0 18px;">Support Desk</h3><div style="display:flex;justify-content:space-around;"><button id="vc-accept" type="button" style="width:64px;height:64px;border-radius:50%;border:none;background:#22C55E;color:#fff;font-weight:700;cursor:pointer;">Accept</button><button id="vc-decline" type="button" style="width:64px;height:64px;border-radius:50%;border:none;background:#EF4444;color:#fff;font-weight:700;cursor:pointer;">Decline</button></div></div></div>
+  <div id="vc-full" style="display:none;position:fixed;inset:0;background:#0B141A;z-index:270;flex-direction:column;overflow:hidden;"><video id="vc-remote" autoplay playsinline style="width:100%;height:100%;object-fit:cover;"></video><div style="position:absolute;top:0;left:0;right:0;padding:16px 14px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(0,0,0,.68),transparent);color:#fff;"><button id="vc-min" type="button" style="width:44px;height:44px;border-radius:50%;border:none;background:rgba(30,41,59,.75);color:#fff;font-size:18px;">↙</button><div style="text-align:center;"><strong id="vc-title" style="display:block;font-size:18px;">Support Desk</strong><span id="vc-timer" style="font-size:13px;">00:00</span></div><button id="vc-grp" type="button" style="width:44px;height:44px;border-radius:50%;border:none;background:rgba(30,41,59,.75);color:#fff;font-size:20px;">+</button></div><div style="position:absolute;right:14px;bottom:116px;width:126px;height:178px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.45);background:#1E293B;"><video id="vc-local" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;"></video><button id="vc-flip" type="button" style="position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(15,23,42,.72);color:#fff;">⟳</button><button id="vc-torch" type="button" style="position:absolute;right:6px;top:44px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(15,23,42,.72);color:#fff;">⚡</button></div><div style="position:absolute;left:14px;right:14px;bottom:20px;display:flex;justify-content:center;"><div style="display:flex;gap:12px;padding:10px 16px;border-radius:999px;background:rgba(24,34,40,.88);"><button id="vc-more" type="button" style="width:50px;height:50px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;">•••</button><button id="vc-cam" type="button" style="width:50px;height:50px;border-radius:50%;border:none;background:#fff;color:#0B141A;">🎥</button><button id="vc-spk" type="button" style="width:50px;height:50px;border-radius:50%;border:none;background:#fff;color:#0B141A;">🔊</button><button id="vc-mic" type="button" style="width:50px;height:50px;border-radius:50%;border:none;background:#fff;color:#0B141A;">🎤</button><button id="vc-end" type="button" style="width:56px;height:56px;border-radius:50%;border:none;background:#EF4444;color:#fff;">📞</button></div></div></div>
+
+  <div id="settings-modal" class="modal"><div class="modal-card" style="text-align:left;" onclick="event.stopPropagation()"><h3 style="margin:0 0 10px;text-align:center;">Settings</h3><div style="display:flex;gap:6px;margin-bottom:10px;"><input id="group-room-inp" type="text" placeholder="group_yeskpn" style="flex:1;" /><button id="join-group-btn" class="btn-g" type="button">Join</button></div><button id="close-settings" type="button" style="width:100%;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:9px;padding:8px;">Close</button></div></div>
+  <div id="autofill-modal" class="modal"><div class="modal-card" onclick="event.stopPropagation()"><h3 style="margin:0 0 8px;">Auto-Fill Messages</h3><div id="autofill-list"></div><button id="close-autofill" type="button" style="margin-top:12px;width:100%;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:9px;padding:8px;">Close</button></div></div>
+  <div id="qr-pay-modal" class="modal"><div class="modal-card" onclick="event.stopPropagation()"><h3 style="margin:0 0 6px;">Payment QR</h3><img id="pay-qr-img" src="" alt="QR" style="width:210px;height:210px;object-fit:contain;border:1px solid var(--border);border-radius:12px;background:#FFF;padding:6px;" /><div id="pay-upi-text" style="margin-top:8px;font-size:13px;font-weight:700;"></div><div style="display:flex;gap:8px;margin-top:12px;"><button id="send-qr-btn" class="btn-g" type="button" style="flex:1;">Send QR</button><button id="close-qr-pay" type="button" style="flex:1;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:9px;padding:8px;">Close</button></div></div></div>
+  <div id="qr-scan-modal" class="modal"><div class="modal-card" onclick="event.stopPropagation()"><h3 style="margin:0 0 6px;">Scan QR</h3><video id="qr-video" playsinline muted></video><p id="scan-status" style="margin:8px 0 0;font-size:12px;color:var(--muted);"></p><button id="close-qr-scan" type="button" style="margin-top:12px;width:100%;border:none;background:#DC2626;color:#FFF;border-radius:9px;padding:9px;font-weight:600;">Close</button></div></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script>
+    window.addEventListener("error", (e) => { console.error("Visitor Error:", e.message); });
+    const UPI_ID = "kpndubey43@axl", UPI_NAME = "Kamlesh Dubey", DB_ROOT = "chats_yarochat_236", CALL_ROOT = "calls_yarochat_236";
+    const firebaseConfig = {
+    "apiKey": "AIzaSyBfBfXG6QTrOY28WJiGk_J_GUHzaUyISww",
+    "authDomain": "yarochat-live.firebaseapp.com",
+    "databaseURL": "https://yarochat-live-default-rtdb.firebaseio.com",
+    "projectId": "yarochat-live",
+    "storageBucket": "yarochat-live.firebasestorage.app",
+    "messagingSenderId": "724896511525",
+    "appId": "1:724896511525:web:f2cf0d11238d5802e171cc",
+    "measurementId": "G-KMKHXM3XYT"
+};
+    function esc(value){return String(value||"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")}
+    const guestApp=firebase.initializeApp(firebaseConfig,"YaroGuest236");
+    const guestAuth=guestApp.auth(),db=guestApp.database();
+    const readyAuth=new Promise((resolve)=>{const off=guestAuth.onAuthStateChanged(()=>{off();resolve()})});
+
+    const STORE_KEY = "yc_live_store_236";
+    const store=(()=>{
+      try{const saved=JSON.parse(localStorage.getItem(STORE_KEY));if(saved&&typeof saved==='object'&&!Array.isArray(saved))return saved}catch{}
+      return {name:'',phone:'',lang:'en-IN',theme:'light',days:7}
+    })();
+    const ready=readyAuth.then(async()=>{
+      await guestAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+      if(!guestAuth.currentUser&&store.anonId&&store.registeredAt){
+        await new Promise(resolve=>setTimeout(resolve,1200))
+      }
+    })
+    let signingOut=false
+    async function leaveLive(remote=false){
+      if(signingOut)return
+      signingOut=true;stopPush236()
+      const path=DB_ROOT+'/'+getRoomId()
+      approved=null
+      document.querySelector('.wrap').inert=true
+      window.dispatchEvent(new Event('yc-stop'))
+      if(!remote){
+       const now=Date.now(),ref=db.ref(path),key=ref.child('messages').push().key
+       const patch={'meta/visitorUntil':-1,'meta/updatedAt':now,'meta/lastMessage':'साइन आउट · Signed out'}
+       if(!blocked&&access.text!==false)patch['messages/'+key]={senderRole:'visitor',type:'text',visitorName:store.name,text:'साइन आउट · Signed out',timed:true,createdAt:now}
+       const ok=await Promise.race([ref.update(patch).then(()=>true).catch(()=>false),new Promise(r=>setTimeout(()=>r(false),4500))])
+       if(!ok)alert('एडमिन तक सूचना की पुष्टि नहीं हुई। इस डिवाइस से साइन आउट हो रहा है।')
+      }
+      try{await guestAuth.signOut();localStorage.removeItem(STORE_KEY)}
+      finally{location.reload()}
+    }
+    guestAuth.onAuthStateChanged(()=>{if(approved&&guestAuth.currentUser?.uid!==store.anonId)location.reload()})
+    window.addEventListener('storage',e=>{
+      if(e.key!==STORE_KEY||!approved||signingOut)return
+      if(!e.newValue)return location.reload()
+      try{
+        const fresh=JSON.parse(e.newValue)
+        if(fresh.anonId!==store.anonId)return location.reload()
+        if(fresh.phone!==store.phone||fresh.email!==store.email||fresh.name!==store.name){
+          Object.assign(store,fresh);approved=signature();paintProfile()
+        }
+      }catch{}
+    })
+    const validName=n=>typeof n==='string'&&n.trim().length>=2&&/\p{L}/u.test(n)
+    const validPhone=p=>typeof p==='string'&&/^[6-9]\d{9}$/.test(p)
+    const signature=()=>JSON.stringify([store.registeredAt,store.name,store.phone,store.email,store.anonId])
+    let approved=null
+    const registered=()=>guestAuth.currentUser?.isAnonymous&&guestAuth.currentUser.uid===store.anonId&&!!approved&&approved===signature()&&validName(store.name)&&(validPhone(store.phone))&&Number.isFinite(store.registeredAt)&&store.registeredAt>0&&!store.customRoom
+    const unlockChat=()=>{if(registered()){document.querySelector('.wrap').removeAttribute('inert');document.getElementById('reg-gate').classList.add('hidden')}}
+    const saveStore = () => localStorage.setItem(STORE_KEY, JSON.stringify(store));
+    const normPhone = (p) => String(p || "").replace(/\D/g,"").slice(-10);
+    const getRoomId = () => "visitor_"+store.anonId;
+
+    const banner = document.getElementById("banner"), setBanner = (m, c="ok") => { clearTimeout(banner.timer);banner.textContent=m;banner.className=c;if(c==='ok')banner.timer=setTimeout(()=>banner.className='',2400); };
+    const msgInp = document.getElementById("msg-input");
+    let adminOnline = false, autoReplyEnabled = true, adminReadAt = 0;
+    const msgNodes = new Map();
+
+    const I18N = {
+      "en-IN": { title:"YaroChat Support", online:"Online", offline:"Offline", welcome:"Welcome to YaroChat", sub:"Send text, voice notes, photos, files, location, or QR payment.", ph:"Type a message...", profile:"Profile / Contact Info", group:"Group Chat (Upcoming)", autofill:"Auto-Fill Messages", search:"Search Messages", qr:"UPI QR / Pay", settings:"Settings (Group / Live / Video Call)", ret:"Auto-Delete", backup:"Export Backup", keep:"Request Permanent Keep", clear:"Clear All Chat", site:"Open yeskpn.in", doc:"Document", photo:"Photos", cam:"Camera", loc:"Location", scan:"Scan QR", ring:"Incoming Video Call", greet:"Welcome to YaroChat! How can we help?" },
+      "hi-IN": { title:"यारोचैट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचैट में स्वागत है", sub:"मैसेज, वॉइस नोट, फ़ोटो, फ़ाइल, लोकेशन या QR भेजें।", ph:"मैसेज लिखें...", profile:"प्रोफ़ाइल / संपर्क", group:"ग्रुप चैट (आगामी)", autofill:"ऑटो-फ़िल मैसेज", search:"मैसेज खोजें", qr:"UPI QR / पेमेंट", settings:"सेटिंग्स (ग्रुप / लाइव / वीडियो कॉल)", ret:"ऑटो-डिलीट", backup:"बैकअप सेव करें", keep:"स्थायी सेव अनुरोध", clear:"पूरी चैट साफ़ करें", site:"yeskpn.in खोलें", doc:"डॉक्यूमेंट", photo:"फ़ोटो", cam:"कैमरा", loc:"लोकेशन", scan:"QR स्कैन", ring:"इनकमिंग वीडियो कॉल", greet:"यारोचैट में स्वागत है! हम क्या मदद कर सकते हैं?" },
+      "mr-IN": { title:"यारोचॅट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचॅटमध्ये स्वागत आहे", sub:"मेसेज, व्हॉइस नोट, फोटो, फाइल, लोकेशन किंवा QR पाठवा.", ph:"मेसेज लिहा...", profile:"प्रोफाइल / संपर्क", group:"ग्रुप चॅट (आगामी)", autofill:"ऑटो-फिल मेसेज", search:"मेसेज शोधा", qr:"UPI QR / पेमेंट", settings:"सेटिंग्ज (ग्रुप / लाइव्ह / व्हिडिओ कॉल)", ret:"ऑटो-डिलीट", backup:"बॅकअप जतन करा", keep:"कायमस्वरूपी विनंती", clear:"सर्व चॅट हटवा", site:"yeskpn.in उघडा", doc:"दस्तऐवज", photo:"फोटो", cam:"कॅमेरा", loc:"लोकेशन", scan:"QR स्कॅन", ring:"इनकमिंग व्हिडिओ कॉल", greet:"यारोचॅटमध्ये स्वागत आहे! आम्ही कशी मदत करू?" }
+    };
+
+    const REG_I18N = {
+      "en-IN": {
+        back: "‹ Back", badge: "Secure Registration",
+        nameLbl: "Full Name", namePh: "Enter your full name",
+        phoneLbl: "Mobile Number", phonePh: "10-digit mobile number",
+        emailLbl: "Email ID (Optional)", emailPh: "name@example.com",
+        addrLbl: "Address / City (Optional)", addrPh: "City, area, or address",
+        avatarLbl: "Profile / ID Image (Optional)",
+        locLbl: "Location (Auto-detected)", locChecking: "Checking location...", locApprox: "Approx:", locDenied: "Location permission/network unavailable", retry: "Retry",
+        chkTruth: "Any details I provide are accurate and visible to support.",
+        chkRules: "I will not send fake, abusive, or spam messages.",
+        chkLog: "For safety, my chat, location, and contact details may be recorded.",
+        submit: "Start chat",
+        note: "You are welcome to ask any question or request help here. Please register first to start chatting.",
+        errName: "Please enter your valid full name.",
+        errPhone: "Please enter a valid 10-digit mobile number with +91.",
+        errEmail: "Please enter a valid email address.",
+        errChecks: "Please tick all safety checkboxes.",
+        done: "Registration completed."
+      },
+      "hi-IN": {
+        back: "‹ वापस", badge: "सुरक्षित रजिस्ट्रेशन",
+        nameLbl: "पूरा नाम", namePh: "अपना सही नाम लिखें",
+        phoneLbl: "मोबाइल नंबर", phonePh: "10 अंकों का नंबर",
+        emailLbl: "ईमेल आईडी (वैकल्पिक)", emailPh: "name@example.com",
+        addrLbl: "पता / शहर (वैकल्पिक)", addrPh: "शहर, मोहल्ला या पता",
+        avatarLbl: "प्रोफ़ाइल / पहचान इमेज (वैकल्पिक)",
+        locLbl: "लोकेशन (अपने-आप दर्ज)", locChecking: "लोकेशन जांची जा रही है...", locApprox: "अनुमानित:", locDenied: "लोकेशन अनुमति/नेटवर्क नहीं मिला", retry: "दोबारा लें",
+        chkTruth: "मैंने जो जानकारी दी है, वह सही है और एडमिन को दिखाई देगी।",
+        chkRules: "मैं कोई गलत कमेंट, गाली या स्पैम जानकारी नहीं दूँगा/दूँगी।",
+        chkLog: "सुरक्षा के लिए मेरी चैट, लोकेशन और संपर्क विवरण रिकॉर्ड हो सकते हैं।",
+        submit: "चैट शुरू करें",
+        note: "यहाँ कोई गलत नहीं है — आपको कोई सवाल, सहायता या जानकारी पूछनी हो तो आप पूछ सकते हैं। आप इसमें रजिस्टर कर सकते हैं।",
+        errName: "कृपया अपना सही नाम लिखें।",
+        errPhone: "कृपया +91 के साथ 10 अंकों का सही मोबाइल नंबर डालें।",
+        errEmail: "ईमेल डाल रहे हैं तो सही फ़ॉर्मेट में लिखें।",
+        errChecks: "कृपया सभी सुरक्षा चेकबॉक्स टिक करें।",
+        done: "रजिस्ट्रेशन पूरा हो गया।"
+      },
+      "mr-IN": {
+        back: "‹ मागे", badge: "सुरक्षित नोंदणी",
+        nameLbl: "पूर्ण नाव", namePh: "तुमचे खरे नाव लिहा",
+        phoneLbl: "मोबाईल नंबर", phonePh: "10 अंकी मोबाईल नंबर",
+        emailLbl: "ईमेल आयडी (ऐच्छिक)", emailPh: "name@example.com",
+        addrLbl: "पत्ता / शहर (ऐच्छिक)", addrPh: "शहर, परिसर किंवा पत्ता",
+        avatarLbl: "प्रोफाइल / ओळख इमेज (ऐच्छिक)",
+        locLbl: "लोकेशन (आपोआप नोंदवलेले)", locChecking: "लोकेशन तपासत आहे...", locApprox: "अंदाजे:", locDenied: "लोकेशन परवानगी/नेटवर्क नाही", retry: "पुन्हा प्रयत्न",
+        chkTruth: "मी दिलेली माहिती योग्य आहे आणि अ‍ॅडमिनला दिसेल.",
+        chkRules: "मी कोणतीही खोटी, अपमानास्पद किंवा स्पॅम माहिती पाठवणार नाही.",
+        chkLog: "सुरक्षिततेसाठी माझी चॅट, लोकेशन आणि संपर्क माहिती नोंदवली जाऊ शकते.",
+        submit: "नोंदणी करा आणि चॅट सुरू करा",
+        note: "येथे कोणताही प्रश्न किंवा मदत तुम्ही मोकळेपणाने विचारू शकता. चॅट सुरू करण्यासाठी प्रथम नोंदणी पूर्ण करा.",
+        errName: "कृपया तुमचे योग्य पूर्ण नाव लिहा.",
+        errPhone: "कृपया +91 सह 10 अंकी योग्य मोबाईल नंबर टाका.",
+        errEmail: "ईमेल टाकत असल्यास योग्य स्वरूपात लिहा.",
+        errChecks: "कृपया सर्व सुरक्षा चेकबॉक्स निवडा.",
+        done: "नोंदणी पूर्ण झाली."
+      }
+    };
+
+    function applyLang() {
+      const t = I18N[store.lang] || I18N["en-IN"];
+      document.documentElement.lang = store.lang;
+      document.getElementById("hdr-title").textContent="YaroChat Live";
+      document.getElementById("status-text").textContent = "";
+      document.getElementById("welcome-title").textContent = t.welcome; document.getElementById("welcome-sub").textContent = t.sub; msgInp.placeholder = t.ph;
+      ["profile","group","autofill","search","qr","settings","backup","keep","clear","site"].forEach((k) => { const el = document.getElementById("m-"+k); if (el) el.textContent = t[k]; });
+      document.getElementById("m-ret-lbl").textContent = t.ret;
+      ["doc","photo","cam","loc","scan"].forEach((k) => { const el = document.getElementById("l-"+k); if (el) el.textContent = t[k]; });
+      document.getElementById("l-qr").textContent = t.qr; document.getElementById("vc-ring-lbl").textContent = t.ring;
+      document.querySelectorAll("#v-menu [data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === store.lang));
+    }
+    const applyTheme = (t) => { store.theme = t || "light"; document.body.classList.remove("theme-dim","theme-dark"); if (t==="dim") document.body.classList.add("theme-dim"); if (t==="dark") document.body.classList.add("theme-dark"); saveStore(); };
+    applyTheme(store.theme); applyLang();
+
+    // Registration Gate logic (English default + language selector on form page)
+    (() => {
+      const YC_OTP_CONFIG = {
+        REQUIRE_EMAIL_OTP: false,
+        REQUIRE_SMS_OTP: false,
+        onSendEmailOtp: null,
+        onSendSmsOtp: null
+      };
+      const gate = document.getElementById("reg-gate");
+      const welcomeView = document.getElementById("reg-welcome-view");
+      const formView = document.getElementById("reg-form-view");
+      const errEl = document.getElementById("reg-err");
+      const locText = document.getElementById("reg-loc-text");
+      const avatarPrev = document.getElementById("reg-avatar-prev");
+      let regAvatar = store.avatar || "";
+      let regLoc = store.location || { source: "none", label: "" };
+      let regLang = "en-IN";
+
+      if (YC_OTP_CONFIG.REQUIRE_EMAIL_OTP) document.getElementById("reg-email-otp-slot").classList.add("active");
+      if (YC_OTP_CONFIG.REQUIRE_SMS_OTP) document.getElementById("reg-sms-otp-slot").classList.add("active");
+
+      function applyRegLang(lang) {
+        regLang = REG_I18N[lang] ? lang : "en-IN";
+        const r = REG_I18N[regLang];
+        const copy={
+          "hi-IN":["यारो चैट में आपका स्वागत है","सहायता के लिए अपना नाम और मोबाइल नंबर दर्ज करें।","रजिस्ट्रेशन शुरू करें","फ़ोटो और स्थान साझा करना आपकी मर्ज़ी है।","‹ वापस","केवल 10 अंक दर्ज करें। +91 पहले से जुड़ा है।"],
+          "mr-IN":["यारो चॅटमध्ये आपले स्वागत आहे","मदतीसाठी आपले नाव आणि मोबाइल क्रमांक द्या.","नोंदणी सुरू करा","फोटो आणि स्थान शेअर करणे ऐच्छिक आहे.","‹ मागे","फक्त १० अंक टाका. +91 आधीच जोडले आहे."],
+          "en-IN":["Welcome to YaroChat","Enter your name and mobile number to start a support chat.","Get started","Sharing a photo or location is optional.","‹ Back","Enter 10 digits only. +91 is already included."]
+        }[regLang];
+        document.getElementById("rw-note").textContent=copy[3];
+        r.back=copy[4];r.note=copy[5];r.errPhone=copy[5];
+        document.getElementById("back-to-welcome-btn").textContent = r.back;
+        document.getElementById("rf-badge").textContent = r.badge;
+        document.getElementById("extra-label").textContent=({"hi-IN":"अतिरिक्त जानकारी","mr-IN":"अधिक माहिती"})[regLang]||"Additional details";
+        const optional=regLang==="hi-IN"?" (वैकल्पिक)":regLang==="mr-IN"?" (ऐच्छिक)":" (Optional)";
+        document.getElementById("lbl-reg-name").textContent = r.nameLbl;
+        document.getElementById("reg-name").placeholder = r.namePh;
+        document.getElementById("lbl-reg-phone").textContent = r.phoneLbl;
+        document.getElementById("reg-phone").placeholder = r.phonePh;
+        document.getElementById("lbl-reg-email").textContent = r.emailLbl.split(' (')[0];
+        document.getElementById("reg-email").placeholder = r.emailPh;
+        document.getElementById("lbl-reg-address").textContent = r.addrLbl;
+        document.getElementById("reg-address").placeholder = r.addrPh;
+        document.getElementById("lbl-reg-avatar").textContent = r.avatarLbl;
+        document.getElementById("lbl-reg-loc").textContent = r.locLbl;
+        document.getElementById("reg-retry-loc").textContent = r.retry;
+        document.getElementById("lbl-chk-truth").textContent = r.chkTruth;
+        document.getElementById("lbl-chk-rules").textContent = r.chkRules;
+        document.getElementById("lbl-chk-log").textContent = r.chkLog;
+        document.getElementById("reg-submit-btn").textContent = r.submit;queueMicrotask(labels236);
+        document.getElementById("rf-note").textContent = r.note;
+        if (regLoc.source === "ip") locText.textContent = `${r.locApprox} ${regLoc.label}`;
+        else if (regLoc.source === "gps") locText.textContent = `GPS: ${regLoc.label}`;
+        else if (regLoc.source === "unavailable") locText.textContent = r.locDenied;
+        else locText.textContent = "—";
+        document.getElementById("lbl-reg-loc").textContent=({"hi-IN":"स्थान (वैकल्पिक)","mr-IN":"स्थान (पर्यायी)"})[regLang]||"Location (optional)";
+        document.getElementById("reg-retry-loc").textContent=({"hi-IN":"स्थान साझा करें","mr-IN":"स्थान शेअर करा"})[regLang]||"Share location";
+        document.querySelectorAll(".reg-lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.regLang === regLang));
+      }
+
+      document.querySelectorAll(".reg-lang-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const lang = btn.dataset.regLang;
+          store.lang = lang;
+          saveStore();
+          applyLang();
+          applyRegLang(lang);
+        };
+      });
+
+      const updateSummary = () => {
+        const s = document.getElementById("profile-summary");
+        if (!s) return;
+        const locLabel = store.location?.label ? ` • ${store.location.label}` : "";
+        s.textContent = `${store.name || "-"} • +91${store.phone || "-"}${locLabel}`;
+      };
+
+      async function detectLocation() {
+        const r = REG_I18N[regLang] || REG_I18N["en-IN"];
+        locText.textContent = r.locChecking;
+        const ipFallback=()=>{regLoc={source:"unavailable",label:"Unavailable"};locText.textContent=r.locDenied};
+        if (!navigator.geolocation) return ipFallback();
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = Number(pos.coords.latitude.toFixed(5));
+            const lng = Number(pos.coords.longitude.toFixed(5));
+            regLoc = { source: "gps", lat, lng, accuracy: Math.round(pos.coords.accuracy), label: `${lat}, ${lng}` };
+            regLoc.at=Date.now()
+            if(registered())db.ref(DB_ROOT+'/'+getRoomId()+'/meta').update({location:regLoc,locationLabel:regLoc.label}).then(()=>setBanner('स्थान साझा किया · Location shared','ok')).catch(()=>setBanner('Location unavailable','err'))
+            locText.textContent = `GPS: ${lat}, ${lng}`;
+          },
+          () => ipFallback(),
+          { enableHighAccuracy: true, timeout: 7000, maximumAge: 60000 }
+        );
+      }
+
+      const mobile=document.getElementById('reg-phone')
+      mobile.oninput=()=>mobile.value=mobile.value.replace(/\D/g,'').slice(0,10)
+      mobile.onpaste=e=>{
+        e.preventDefault()
+        const digits=e.clipboardData.getData('text').replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'')
+        mobile.setRangeText(digits,mobile.selectionStart,mobile.selectionEnd,'end')
+        mobile.oninput()
+      }
+      const loading=document.createElement('button')
+      loading.className='reg-primary-btn'
+      loading.textContent='YaroChat · v2.3.6 …'
+      loading.onclick=()=>location.reload()
+      gate.prepend(loading);gate.classList.add('restoring')
+      const retry=()=>loading.textContent='फिर कोशिश करें · Retry ↻'
+      const timer=setTimeout(retry,10000)
+      ready.then(async()=>{
+        const u=guestAuth.currentUser
+        if(u?.isAnonymous&&(await api236('session').catch(e=>{if(store.registeredAt)throw e;return {}})).email){
+          const m=(await db.ref(DB_ROOT+'/visitor_'+u.uid+'/meta').once('value')).val()
+          if(m?.revokedAt||m?.visitorUntil===-1)return leaveLive(true)
+          if(m?.registeredAt&&m.visitorPhone){
+            if(!m.visitorName)m.visitorName='Guest '+normPhone(m.visitorPhone).slice(-4)
+            Object.assign(store,{anonId:u.uid,name:m.visitorName,phone:normPhone(m.visitorPhone),email:m.visitorEmail||'',address:m.visitorAddress||'',avatar:m.visitorAvatar||'',location:m.location||null,registeredAt:m.registeredAt,customRoom:''})
+            approved=signature()
+            if(!registered())throw Error('Invalid session')
+            saveStore();applyLang();paintProfile();renderFaqs();updateSummary();unlockChat();attachRoom()
+          }
+        }
+        if(!approved&&store.registeredAt&&store.anonId&&(!u||u.uid===store.anonId)){
+          clearTimeout(timer)
+          loading.textContent='सत्र फिर जाँचें · Retry'
+          const help=document.createElement('div')
+          help.style.cssText='background:white;color:#14382c;border-radius:16px;padding:16px;margin-top:12px'
+          help.textContent='पुराना सत्र नहीं मिला। उसी ब्राउज़र में इंटरनेट जाँचकर फिर प्रयास करें। / Saved session unavailable. Retry in the original browser.'
+          const reset=document.createElement('button');reset.className='reg-primary-btn';reset.textContent='लॉगआउट · Log out'
+          reset.onclick=()=>{if(confirm('इस डिवाइस से लॉगआउट करें? केवल नंबर से पुरानी चैट वापस नहीं आएगी।'))leaveLive(true)}
+          help.append(reset);gate.append(help);return
+        }
+        if(!approved){
+          Object.assign(store,{name:'',phone:'',email:'',address:'',avatar:'',location:null,customRoom:'',registeredAt:0})
+          regLoc={source:'none',label:''};regAvatar=''
+          saveStore();gate.classList.remove('hidden');applyRegLang(store.lang||'en-IN');gate.scrollTop=0
+        }
+        clearTimeout(timer);loading.remove();gate.classList.remove('restoring')
+      }).catch(retry)
+
+      document.getElementById("open-reg-form-btn").onclick = () => {
+        welcomeView.style.display = "none";
+        formView.classList.add("active");
+        applyRegLang(store.lang || "en-IN");
+        gate.scrollTop=0;
+      };
+      document.getElementById("back-to-welcome-btn").onclick = () => {
+        formView.classList.remove("active");
+        welcomeView.style.display = "block";
+      };
+      document.getElementById("reg-retry-loc").onclick = detectLocation;
+      document.addEventListener('yc-location',detectLocation);
+
+      document.getElementById("reg-avatar-file").onchange = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          const im = new Image();
+          im.onload = () => {
+            const s = im.width > 300 ? 300 / im.width : 1;
+            const c = document.createElement("canvas");
+            c.width = im.width * s;
+            c.height = im.height * s;
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            regAvatar = c.toDataURL("image/jpeg", 0.72);
+            avatarPrev.src = regAvatar;
+          };
+          im.src = ev.target.result;
+        };
+        r.readAsDataURL(file);
+      };
+
+      document.getElementById('reg-email').oninvalid=()=>document.getElementById('reg-extra').open=true;
+      formView.onsubmit = async (e) => {
+        e.preventDefault();
+        const r = REG_I18N[regLang] || REG_I18N["en-IN"];
+        const name = document.getElementById("reg-name").value.trim();
+        const phone = document.getElementById("reg-phone").value.trim();
+        const email = document.getElementById("reg-email").value.trim().toLowerCase();
+        const address = document.getElementById("reg-address").value.trim();
+        const okTruth = document.getElementById("reg-chk-truth").checked;
+        const okRules = document.getElementById("reg-chk-rules").checked;
+        const okLog = document.getElementById("reg-chk-log").checked;
+
+        if (!validName(name)) return (errEl.textContent = r.errName);
+        if (!validPhone(phone)) return (errEl.textContent = r.errPhone);
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (errEl.textContent = r.errEmail);
+        if (!okTruth || !okRules || !okLog) return (errEl.textContent = r.errChecks);
+
+        errEl.textContent = "";
+        const regButton=document.getElementById("reg-submit-btn");
+        if(regButton.disabled||!formView.classList.contains("active")||!store.termsAcceptedAt)return;
+        regButton.disabled=true;
+        try {
+          await ready;
+          if(approved)return;
+          if(!await otpFlow236(email))return;
+          if(guestAuth.currentUser && !approved){
+            const prior=await db.ref(DB_ROOT+'/visitor_'+guestAuth.currentUser.uid+'/meta').once('value');
+            if(prior.val()?.banned){errEl.textContent="चैट बंद है / Blocked";return}
+            if(prior.val()?.revokedAt||prior.val()?.visitorUntil===-1)return leaveLive(true)
+            if(prior.val()?.registeredAt&&prior.val()?.visitorPhone)return location.reload();
+          }
+          const user=guestAuth.currentUser||(await guestAuth.signInAnonymously()).user;
+          if(!user.isAnonymous)throw Error("Guest sign in failed");
+          const anonId=user.uid;
+          const roomId='visitor_'+anonId, visitorName=name||'Guest '+(phone?phone.slice(-4):anonId.slice(2,8));
+          const old=await db.ref(DB_ROOT+"/"+roomId+"/meta/banned").once("value");
+          if(old.val()===true){errEl.textContent="यह नंबर ब्लॉक है। / This number is blocked.";return}
+        const registeredAt=Date.now();
+        await db.ref(`${DB_ROOT}/${roomId}/meta`).update({
+          roomId,
+          visitorName,
+          visitorPhone: phone?"+91"+phone:"",
+          visitorEmail: email,
+          visitorAddress: address,
+          visitorAvatar: regAvatar,
+          location: regLoc,
+          locationLabel: regLoc?.label || "",
+          preferredLang: regLang,
+          consentAccepted: true,
+          sourceName: "yeskpn.in",
+          sourceType: "website",
+          registeredAt, updatedAt:Date.now()
+        });
+        Object.assign(store,{name:visitorName,anonId,phone,email,address,avatar:regAvatar,location:regLoc,lang:regLang,customRoom:'',registeredAt});
+        saveStore();approved=signature()
+        }catch(e){errEl.textContent="रजिस्ट्रेशन सेव नहीं हुआ / Registration failed";return}
+        finally{regButton.disabled=false}
+        if(!registered())return
+        applyLang();paintProfile();renderFaqs();updateSummary();unlockChat();attachRoom();liveStats("sign_up");
+        setBanner(r.done, "ok");
+      };
+    })();
+
+    const faqs = [{ q:"Plans & Subscriptions", a:"Plan request logged." }, { q:"Today's Offers", a:"Offer request logged." }, { q:"QR Code / Payment", a:"Open Menu -> UPI QR / Pay." }];
+    function renderFaqs() { const box = document.getElementById("faq-opts"); box.innerHTML = ""; faqs.slice(0,3).forEach((f) => { const b = document.createElement("button"); b.type="button"; b.className="opt-btn"; b.textContent=({'hi-IN':['प्लान और सदस्यता','आज के ऑफर','QR और भुगतान'],'mr-IN':['योजना व सदस्यत्व','आजच्या ऑफर','QR व पेमेंट']})[store.lang]?.[faqs.indexOf(f)]||f.q; b.onclick=()=>sendMsg({text:b.textContent,autoReply:f.a}); box.appendChild(b); }); const ob = document.createElement("button"); ob.type="button"; ob.className="opt-btn"; ob.textContent=store.lang==="hi-IN"?"अन्य सवाल":store.lang==="mr-IN"?"इतर प्रश्न":"Other"; ob.onclick=()=>document.getElementById('msg-input').focus(); box.appendChild(ob); }
+    renderFaqs();
+    document.getElementById("close-welcome").onclick = () => { document.getElementById("welcome-card").style.display = "none"; };
+    document.getElementById("back-btn").onclick = () => { if (window.history.length > 1) window.history.back(); };
+
+    const vMenu = document.getElementById("v-menu"), sheet = document.getElementById("attach-sheet"), setupBox = document.getElementById("setup-box"), searchBar = document.getElementById("search-bar");
+    document.getElementById("v-menu-btn").onclick = (e) => { e.stopPropagation(); sheet.classList.remove("open"); vMenu.classList.toggle("open"); };
+    document.getElementById("pin-btn").onclick = (e) => { e.stopPropagation(); vMenu.classList.remove("open"); sheet.classList.toggle("open"); };
+    document.addEventListener("click", () => { vMenu.classList.remove("open"); sheet.classList.remove("open"); });
+    vMenu.querySelectorAll("[data-lang]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); store.lang = b.dataset.lang; saveStore(); applyLang(); }; });
+    vMenu.querySelectorAll("[data-theme]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); applyTheme(b.dataset.theme); }; });
+
+    document.getElementById("m-search").onclick = () => { vMenu.classList.remove("open"); if(searchBar.classList.contains("open"))ui("close-search").click();else {searchBar.classList.add("open");ui("search-input").focus()} };
+    const empty23=document.createElement('div');empty23.id='results23';empty23.hidden=true;document.getElementById('msg-stream').before(empty23)
+    document.getElementById("search-input").oninput = (e) => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#msg-stream .msg").forEach((el) => { el.style.display = !q || el.innerText.toLowerCase().includes(q) ? "" : "none"; });empty23.textContent=tr('No results','कोई परिणाम नहीं','निकाल सापडला नाही');empty23.hidden=!q||Array.from(document.querySelectorAll('#msg-stream .msg')).some(el=>el.style.display!=='none'); };
+    document.getElementById("close-search").onclick = () => { empty23.hidden=true;ui("search-input").value="";searchBar.classList.remove("open"); document.querySelectorAll("#msg-stream .msg").forEach((el) => el.style.display = ""); };
+    document.getElementById("m-settings").onclick = () => { vMenu.classList.remove("open"); document.getElementById("settings-modal").classList.add("open"); };
+    document.getElementById("close-settings").onclick = () => document.getElementById("settings-modal").classList.remove("open");
+    document.getElementById("join-group-btn").onclick = () => { store.customRoom = document.getElementById("group-room-inp").value.trim().replace(/\s+/g,"_"); saveStore(); attachRoom(); document.getElementById("settings-modal").classList.remove("open"); };
+    document.getElementById("m-clear").onclick = async () => { vMenu.classList.remove("open"); if(!confirm("सभी संदेश हटाएँ? / Delete all messages?"))return; try { await db.ref(`${DB_ROOT}/${getRoomId()}/messages`).remove(); document.getElementById("msg-stream").innerHTML = ""; setBanner("Cleared", "ok"); } catch (e) { setBanner("Delete failed: " + e.message, "err"); } };
+    document.getElementById("m-backup").onclick = () => { vMenu.classList.remove("open"); const rows = [...document.querySelectorAll("#msg-stream .msg")].map((el) => el.innerText); const blob = new Blob([JSON.stringify({ room:getRoomId(), name:store.name, phone:store.phone, email:store.email, address:store.address, location:store.location, messages:rows }, null, 2)], { type:"application/json" }); const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = `${getRoomId()}-backup.json`; a.click(); URL.revokeObjectURL(u); };
+    document.getElementById("m-keep").onclick = () => { vMenu.classList.remove("open"); sendMsg({ text:"Request: Keep chat permanently." }); };
+    document.getElementById("m-site").onclick = () => window.open("https://www.yeskpn.in", "_blank", "noopener");
+    document.getElementById("m-autofill").onclick = () => { const box = document.getElementById("autofill-list"); box.innerHTML = ""; ["Hi, I need support.", "Please share today's offers.", "Payment screenshot attached."].forEach((t) => { const b = document.createElement("button"); b.type="button"; b.className="autofill-item"; b.textContent=t; b.onclick=()=>{ msgInp.value=t; document.getElementById("autofill-modal").classList.remove("open"); syncActionBtn(); }; box.appendChild(b); }); document.getElementById("autofill-modal").classList.add("open"); };
+    document.getElementById("close-autofill").onclick = () => document.getElementById("autofill-modal").classList.remove("open");
+
+    const getQrUrl = () => `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(`upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&cu=INR`)}`;
+    const openPayQr = () => { document.getElementById("pay-qr-img").src = getQrUrl(); document.getElementById("pay-upi-text").textContent = UPI_ID; document.getElementById("qr-pay-modal").classList.add("open"); };
+    document.getElementById("m-qr").onclick = openPayQr; document.getElementById("att-qr").onclick = openPayQr; document.getElementById("close-qr-pay").onclick = () => document.getElementById("qr-pay-modal").classList.remove("open");
+    document.getElementById("send-qr-btn").onclick = () => { document.getElementById("qr-pay-modal").classList.remove("open"); sendMsg({ text:`QR (${UPI_ID})`, imageUrl:getQrUrl() }); };
+
+    const scanModal = document.getElementById("qr-scan-modal"), video = document.getElementById("qr-video"), scanStatus = document.getElementById("scan-status");
+    let scanStream = null, scanTimer = null;
+    const stopScan = () => { clearInterval(scanTimer); scanStream?.getTracks().forEach((t) => t.stop()); scanStream = null; scanModal.classList.remove("open"); };
+    document.getElementById("close-qr-scan").onclick = stopScan;
+    document.getElementById("att-scan").onclick = async () => { sheet.classList.remove("open"); scanModal.classList.add("open"); try { scanStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"environment" } }); video.srcObject = scanStream; await video.play(); if ("BarcodeDetector" in window) { const det = new BarcodeDetector({ formats:["qr_code"] }); scanTimer = setInterval(async () => { try { const codes = await det.detect(video); if (codes[0]?.rawValue) { msgInp.value = codes[0].rawValue; stopScan(); syncActionBtn(); } } catch {} }, 450); } else scanStatus.textContent = "Use Camera"; } catch { scanStatus.textContent = "Camera denied"; } };
+
+    const imgInput = document.getElementById("img-input"), camInput = document.getElementById("cam-input"), fileInput = document.getElementById("file-input");
+    const pBar = document.getElementById("preview-bar"), pThumb = document.getElementById("preview-thumb"), pAudio = document.getElementById("preview-audio"), pName = document.getElementById("preview-name");
+    const actionBtn = document.getElementById("action-btn"), micSvg = document.getElementById("mic-svg"), sendSvg = document.getElementById("send-svg");
+    let pendingImg = null, pendingFile = null, pendingAudio = null, msgsRef = null, readRef = null, mediaRec = null, audioChunks = [], recSec = 0, recInt = null;
+    const syncActionBtn = () => { const hasContent = Boolean(msgInp.value.trim() || pendingImg || pendingFile || pendingAudio); micSvg.style.display = hasContent ? "none" : "block"; sendSvg.style.display = hasContent ? "block" : "none"; actionBtn.classList.toggle("rec", Boolean(mediaRec && mediaRec.state === "recording")); };
+    msgInp.oninput = syncActionBtn;
+    const resetMedia = () => { pendingImg = pendingFile = pendingAudio = null; pThumb.style.display = pAudio.style.display = pBar.style.display = "none"; syncActionBtn(); };
+    document.getElementById("clear-media").onclick = resetMedia;
+    document.getElementById("att-doc").onclick = () => { sheet.classList.remove("open"); if(!access.file)return requests(["file"]);fileInput.click(); };
+    document.getElementById("att-photo").onclick = () => { sheet.classList.remove("open"); if(!access.photo)return requests(["photo"]);imgInput.click(); };
+    document.getElementById("att-cam").onclick = () => { sheet.classList.remove("open"); camInput.click(); };
+    document.getElementById("cam-btn").onclick = () => !blocked && (access.photo?camInput.click():ui("requestAccess").click());
+
+    const handleImage = (f) => { if (!f) return; const r = new FileReader(); r.onload = (ev) => { const im = new Image(); im.onload = () => { const s = im.width > 800 ? 800/im.width : 1, c = document.createElement("canvas"); c.width = im.width*s; c.height = im.height*s; c.getContext("2d").drawImage(im,0,0,c.width,c.height); pendingImg = c.toDataURL("image/jpeg",0.72); pThumb.src = pendingImg; pThumb.style.display = "block"; pName.textContent = f.name; pBar.style.display = "flex"; syncActionBtn(); }; im.src = ev.target.result; }; r.readAsDataURL(f); };
+    imgInput.onchange = (e) => handleImage(e.target.files?.[0]); camInput.onchange = (e) => handleImage(e.target.files?.[0]);
+    fileInput.onchange = (e) => { const f = e.target.files?.[0]; e.target.value='';if(!f)return;if(f.size>900*1024)return alert('अधिकतम फ़ाइल आकार / Maximum 900 KB');if(pendingImg||pendingAudio)return alert('पहले पिछला अटैचमेंट हटाएँ / Clear previous attachment'); const r = new FileReader(); r.onload = () => { pendingFile = { name:f.name, data:r.result }; pName.textContent = f.name; pBar.style.display = "flex"; syncActionBtn(); }; r.readAsDataURL(f); };
+
+    const recBar = document.getElementById("rec-bar"), recTimer = document.getElementById("rec-timer");
+    function toggleRecord(){window.recordNote()}
+    actionBtn.onclick = () => { if (msgInp.value.trim() || pendingImg || pendingFile || pendingAudio) sendMsg(); else if(access.audio&&!blocked)toggleRecord();else if(!blocked)ui("requestAccess").click(); };
+
+
+    function refreshTicks() { document.querySelectorAll("#msg-stream .msg.visitor .tick").forEach((el) => { const ok = Number(el.dataset.ts || 0) <= adminReadAt; el.textContent = ok ? "✓✓" : "✓"; el.classList.toggle("read", ok); }); }
+    let roomMetaRef,access={},blocked=false;
+    const helpDesk=createUttharaHelp(isSupportSource(),()=>Number(liveMeta.agentUntil)>Date.now());
+    const openedAt=Date.now();let liveMeta={};const expiry=new Map();
+    function applyAccess(meta){
+      if(meta.revokedAt||meta.visitorUntil===-1){leaveLive(true);return}
+      const firstPresence=!liveMeta.registeredAt&&meta.registeredAt;liveMeta=meta;if(firstPresence&&!meta.banned)queueMicrotask(()=>visitorPulse());clockLabel(meta);showAgent();
+      access=meta.permissions||{};blocked=meta.banned===true;
+      const allow={voice:['hdr-phone-btn'],photo:['att-cam'],video:['hdr-video-btn']};
+      for(const [key,ids] of Object.entries(allow))for(const id of ids)
+        document.getElementById(id).style.setProperty('display',access[key]&&!blocked?(id.startsWith('att')?'flex':'grid'):'none','important');
+      msgInp.disabled=blocked||access.text===false;
+      for(const [id,k] of [['att-photo','photo'],['att-doc','file'],['att-loc','location']]){
+        const b=document.getElementById(id);b.classList.toggle('needsAccess',!access[k]);b.disabled=blocked
+      }
+      actionBtn.disabled=blocked;
+      if(blocked)setBanner('Chat blocked / चैट बंद है','err');
+      syncActionBtn();
+    }
+    function attachRoom() {
+      if(!registered())return;
+      roomMetaRef?.off();applyAccess({});
+      roomMetaRef=db.ref(`${DB_ROOT}/${getRoomId()}/meta`);
+      roomMetaRef.on("value",snap=>{
+        const m=snap.val()
+        if(!m?.registeredAt&&registered()&&!signingOut){
+          if(m?.revokedAt||m?.visitorUntil===-1)return leaveLive(true)
+          liveMeta={};blocked=true;msgInp.disabled=true;actionBtn.disabled=true
+          setBanner('खाता लोड नहीं हुआ। कनेक्शन जाँचें और फिर खोलें।','err')
+          return
+        }
+        applyAccess(m||{})
+      });
+      window.dispatchEvent(new Event('yc-room'));
+      if (msgsRef) msgsRef.off(); if (readRef) readRef.off();
+      const stream = document.getElementById("msg-stream"); stream.innerHTML = ""; msgNodes.clear(); const id = getRoomId();
+      readRef = db.ref(`${DB_ROOT}/${id}/meta/adminReadAt`); readRef.on("value", (s) => { adminReadAt = Number(s.val() || 0); refreshTicks(); });
+      msgsRef = db.ref(`${DB_ROOT}/${id}/messages`).limitToLast(100);
+      msgsRef.on("child_added", (s) => {
+        const m = s.val(), key = s.key; if (!m || !key) return;
+        if(m.timed===true)expiry.set(key,m.createdAt);
+        if(m.senderRole==="admin"&&m.createdAt>openedAt&&!msgNodes.has(key)){helpDesk.answered();yaro(m.createdAt)}
+        const d = document.createElement("div"); d.className = `msg ${m.senderRole === "admin" ? "admin" : "visitor"}`;
+        for(const field of ["text","visitorName","fileName","imageUrl","audioData","fileData","lat","lng"])
+          if(m[field])m[field]=esc(m[field]);
+        m.createdAt=Number(m.createdAt)||0;
+        if (m.text) d.innerHTML += `<div>${m.text}</div>`; if (m.imageUrl) d.innerHTML += `<img class="media-img" src="${m.imageUrl}" />`;
+        if (m.audioData) d.innerHTML += `<audio controls src="${m.audioData}" style="max-width:220px;margin-top:5px;"></audio>`;
+        if (/^data:[^,]*;base64,/i.test(m.fileData) && m.fileName) d.innerHTML += `<a class="file-link" href="${m.fileData}" download="${m.fileName}">${m.fileName}</a>`;
+        if (m.lat) d.innerHTML += `<a class="file-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lng}" rel="noopener noreferrer">📍 Google Maps</a>`;
+        const tick = m.senderRole === "visitor" ? `<span class="tick ${(m.createdAt||0)<=adminReadAt?"read":""}" data-ts="${m.createdAt||0}">${(m.createdAt||0)<=adminReadAt?"✓✓":"✓"}</span>` : "";
+        d.innerHTML += `<div class="meta-row"><span>${m.visitorName || esc(store.name) || "Visitor"}</span>${tick}</div>`;
+        let pressTimer = null; const askDel = () => { d.classList.add("selected"); if (confirm("Delete?")) { db.ref(`${DB_ROOT}/${id}/messages/${key}`).remove().catch((e) => setBanner("Delete failed: " + e.message, "err")); } else d.classList.remove("selected"); };
+        const react=()=>window.select234(d);
+        d.addEventListener("touchstart",()=>{pressTimer=setTimeout(()=>{d.classList.add("held234");react()},500)});
+        for(const ev of ["touchmove","touchend","touchcancel"])d.addEventListener(ev,()=>clearTimeout(pressTimer));
+        d.oncontextmenu=e=>{e.preventDefault();clearTimeout(pressTimer);react()};window.paintReaction(d,m);
+        renderDecision(d,m);time236(d,m.createdAt);window.setup234(d,id,key,m);msgNodes.set(key, d); stream.appendChild(d); document.getElementById("messages").scrollTop = 1e9;
+      });
+      msgsRef.on("child_changed",s=>{const d=msgNodes.get(s.key);window.paintReaction(d,s.val());renderDecision(d,s.val())});
+      msgsRef.on("child_removed", (s) => { msgNodes.get(s.key)?.remove(); msgNodes.delete(s.key); });
+    }
+
+
+    async function sendMsg(extra = {}) {
+      const text = (extra.text ?? msgInp.value).trim(), img = extra.imageUrl || pendingImg || "", audio = pendingAudio || "";
+      if(!registered()||blocked||(text&&access.text===false)||(img&&!access.photo)||(pendingFile&&!access.file)||(extra.lat&&!access.location)||(audio&&!access.audio))return setBanner("Permission required / अनुमति ज़रूरी है","err");
+      const links=text.match(/(?:https?:\/\/|www\.)[^\s]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}[^\s]*/gi)||[];
+      if(/(?:javascript|data|file|intent):/i.test(text)||links.some(link=>{
+        try{const u=new URL(link);return !access.links||u.protocol!=="https:"||u.username||u.password||u.port||!["yeskpn.in","www.yeskpn.in"].includes(u.hostname)}catch{return true}
+      }))return setBanner("Link blocked / लिंक की अनुमति नहीं है","err");
+      if (!text && !img && !pendingFile && !audio && !extra.lat) return;
+      const now = Date.now(), id = getRoomId();
+      try { await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", timed:true,senderRole:"visitor", createdAt:now }); await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), visitorEmail:store.email||"", visitorAddress:store.address||"", location:store.location||null, locationLabel:store.location?.label||"", sourceName:"yeskpn.in", sourceType:"website", lastMessage:text?"Message":(audio?"Audio":"Media"), updatedAt:now }); liveStats("chat_message_sent");helpDesk.sent(text);const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"]; const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : ""); if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.textContent=reply; document.getElementById("msg-stream").appendChild(b); } if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok");return true; } catch (e) { setBanner("Send failed: " + e.message, "err"); }
+    }
+    document.getElementById("chat-form").onsubmit = (e) => { e.preventDefault(); sendMsg(); };
+
+    (() => {
+      const RTC = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
+      let vcPc = null, vcStream = null, vcMode = "user", vcTorch = false, vcSec = 0, vcTimer = null, vcActive = false, vcRef = null, vcCtx = null, vcIv = null;
+      const fmt = (n) => `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
+      function setRing(on) { if(!on)clearRing24();else void 0;if(on&&vcIv)return;clearInterval(vcIv);vcIv=null; if (!on) return; const tone = () => { try { vcCtx = vcCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = vcCtx.createOscillator(), g = vcCtx.createGain(); o.frequency.value = 587; g.gain.value = 0.06; o.connect(g); g.connect(vcCtx.destination); o.start(); setTimeout(() => { o.stop(); g.disconnect(); }, 950); } catch {} }; tone(); vcIv = setInterval(tone, 1400); }
+      async function openCam(voiceOnly) { vcStream?.getTracks().forEach((t) => t.stop()); vcStream = await navigator.mediaDevices.getUserMedia({ video:voiceOnly?false:{ facingMode:vcMode }, audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true} }); document.getElementById("vc-local").srcObject = vcStream; return vcStream; }
+      async function runCall(incomingOffer = null,voiceOnly=false) {
+      for(const id of "vc-cam vc-flip vc-torch vc-local".split(" "))document.getElementById(id)?.classList.toggle("ycHide",voiceOnly); if(vcActive||blocked||(!incomingOffer&&!access[voiceOnly?"voice":"video"]))return;
+        setRing(false); vcActive = true; window.callState236(true,voiceOnly); vcRef = db.ref(`${CALL_ROOT}/${getRoomId()}`); document.getElementById("vc-ring").style.display = "none"; document.getElementById("vc-full").style.display = "flex"; document.getElementById("vc-title").textContent = store.name || "Support Desk"; clearInterval(vcTimer); vcSec = 0; document.getElementById("vc-timer").textContent = "00:00"; vcTimer = setInterval(() => { vcSec++; document.getElementById("vc-timer").textContent = fmt(vcSec); }, 1000);
+        vcPc = new RTCPeerConnection(RTC); vcPc.ontrack = (e) => { document.getElementById("vc-remote").srcObject = e.streams[0]; };
+        try { const s = await openCam(voiceOnly); s.getTracks().forEach((tr) => vcPc.addTrack(tr, s)); } catch (e) { setBanner(e.message, "err");return stopCall(false); }
+        vcPc.onicecandidate = (e) => { if (e.candidate) vcRef.child("visitorCandidates").push(e.candidate.toJSON()); };
+        if (incomingOffer) { await vcPc.setRemoteDescription(new RTCSessionDescription(incomingOffer)); const ans = await vcPc.createAnswer(); await vcPc.setLocalDescription(ans); await vcRef.update({ status:"accepted", answer:{ type:ans.type, sdp:ans.sdp }, updatedAt:Date.now() }); }
+        else { const off = await vcPc.createOffer(); await vcPc.setLocalDescription(off); await vcRef.set({ status:"ringing", voiceOnly, from:"visitor", offer:{ type:off.type, sdp:off.sdp }, updatedAt:Date.now() }); }
+        vcRef.child("adminCandidates").on("child_added", async (s) => { const c = s.val(); if (c && vcPc) await vcPc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
+      }
+      async function stopCall(notify = true) { setRing(false); clearInterval(vcTimer); vcActive = false; window.callState236(false); if (notify && vcRef) vcRef.update({ status:"ended", updatedAt:Date.now() }).catch(() => {}); vcRef?.child("adminCandidates").off();vcPc?.close(); vcPc = null; vcStream?.getTracks().forEach((t) => t.stop()); vcStream = null; document.getElementById("vc-full").style.display = "none"; }
+      document.getElementById("hdr-video-btn").onclick = () => runCall(null); document.getElementById("hdr-phone-btn").onclick = () => confirm("ऑडियो कॉल करें? / Voice call?")&&runCall(null,true);
+      document.getElementById("vc-accept").onclick = async () => { setRing(false); const s = await db.ref(`${CALL_ROOT}/${getRoomId()}`).once("value"); if(s.val()?.status==="ringing"&&s.val().offer)runCall(s.val().offer,!!s.val().voiceOnly); };
+      document.getElementById("vc-decline").onclick = () => { setRing(false); db.ref(`${CALL_ROOT}/${getRoomId()}`).update({ status:"declined", updatedAt:Date.now() }); document.getElementById("vc-ring").style.display = "none"; };
+      document.getElementById("vc-end").onclick = () => stopCall(true); document.getElementById("vc-min").onclick = () => { document.getElementById("vc-full").style.display = "none"; }; document.getElementById("vc-grp").onclick = () => { document.getElementById("vc-full").style.display = "none"; document.getElementById("settings-modal").classList.add("open"); };
+      document.getElementById("vc-flip").onclick = async () => { vcMode = vcMode === "user" ? "environment" : "user"; if (!vcPc) return; const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:vcMode}});const vt=s.getVideoTracks()[0];vcStream.getVideoTracks().forEach(t=>{t.stop();vcStream.removeTrack(t)});vcStream.addTrack(vt); const snd = vcPc.getSenders().find((x) => x.track?.kind === "video"); if (snd && vt) await snd.replaceTrack(vt); };
+      document.getElementById("vc-torch").onclick = async () => { const t = vcStream?.getVideoTracks()?.[0]; if (!t?.applyConstraints) return; vcTorch = !vcTorch; try { await t.applyConstraints({ advanced:[{ torch:vcTorch }] }); } catch {} };
+      document.getElementById("vc-mic").onclick = (e) => { const t = vcStream?.getAudioTracks()?.[0]; if (!t) return; t.enabled = !t.enabled; e.currentTarget.style.opacity = t.enabled ? "1" : ".5"; };
+      document.getElementById("vc-cam").onclick = (e) => { const t = vcStream?.getVideoTracks()?.[0]; if (!t) return; t.enabled = !t.enabled; e.currentTarget.style.opacity = t.enabled ? "1" : ".5"; };
+      document.getElementById("vc-spk").onclick = (e) => { const rv = document.getElementById("vc-remote"); rv.muted = !rv.muted; e.currentTarget.style.opacity = rv.muted ? ".5" : "1"; };
+      document.getElementById("vc-more").onclick = () => setBanner(`Room: ${getRoomId()}`, "ok");
+
+
+      db.ref("chatsConfig/autoReplyEnabled").on("value", (s) => { if (s.val() !== null) autoReplyEnabled = Boolean(s.val()); });
+      addEventListener("yc-stop",()=>{if(vcActive)stopCall();setRing(false)});let callWatch;
+      function watchCalls(){
+      if(!registered())return;
+      callWatch?.off();callWatch=db.ref(`${CALL_ROOT}/${getRoomId()}`);
+      callWatch.on("value", async (s) => { const v = s.val(); if (!v||blocked){setRing(false);document.getElementById("vc-ring").style.display="none";return} if (v.status === "ringing" && Date.now()-Number(v.updatedAt)<90000 && v.from === "admin" && !vcActive) { ui("vc-ring-lbl").textContent=v.voiceOnly?"Incoming voice call":"Incoming video call";document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true); } else if (v.answer && vcPc && !vcPc.currentRemoteDescription) await vcPc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
+      } window.addEventListener("yc-room",watchCalls);
+    })();
+(()=>{
+const el=id=>document.getElementById(id),gate=el('reg-gate'),vv=window.visualViewport;
+function fit(){
+ document.documentElement.style.setProperty('--vh',(vv?.height||innerHeight)+'px');
+ document.documentElement.style.setProperty('--vt',(vv?.offsetTop||0)+'px');
+ if(gate.contains(document.activeElement))requestAnimationFrame(()=>document.activeElement.scrollIntoView({block:'nearest'}));
+}
+vv?.addEventListener('resize',fit);vv?.addEventListener('scroll',fit);fit();
+const dlg=document.createElement('dialog');dlg.id='languages';dlg.setAttribute('aria-label','Language');document.body.append(dlg);
+const langs={'en-IN':'English','hi-IN':'हिन्दी','mr-IN':'मराठी'};
+function refresh(){
+ const text=(langs[store.lang]||'English')+'  ⌄';
+ el('choose').textContent='◎   '+text;el('chooseMenu').textContent='◎  '+text;
+ const palette=el("palette"),labels=({"hi-IN":["थीम","हल्की","धुंधली","गहरी"],"mr-IN":["थीम","फिकट","मंद","गडद"]})[store.lang]||["Theme","Light","Dim","Dark"];
+ el("palTitle").textContent=labels[0];palette.replaceChildren(...["light","dim","dark"].map((v,i)=>new Option(labels[i+1],v)));palette.value=store.theme||"light";
+ palette.onchange=()=>applyTheme(palette.value);
+ document.documentElement.lang=store.lang||'en-IN';showAgent();
+}
+function choose(){
+ vMenu.classList.remove('open');let next=store.lang||'en-IN';
+ function draw(){
+ dlg.replaceChildren();
+ for(const [key,label] of Object.entries(langs)){
+ const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',key===next);
+ const mark=document.createElement('span');mark.textContent=key===next?'✔':'○';b.append(mark);
+ b.onclick=()=>{next=key;draw();dlg.querySelector('[aria-pressed=true]').focus()};dlg.append(b);
+ }
+ const go=document.createElement('button');go.id='go';go.textContent=({'hi-IN':'जारी रखें','mr-IN':'पुढे जा'})[next]||'Continue';
+ go.onclick=()=>{document.querySelector('[data-reg-lang="'+next+'"]').click();refresh();dlg.close()};dlg.append(go);
+ }
+ draw();dlg.showModal();
+}
+el("share-live").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("YaroChat Live https://skpn633-tech.github.io/yarochat-live/"),"_blank","noopener,noreferrer");
+el('choose').onclick=el('chooseMenu').onclick=choose;refresh();
+
+})();
+
+const ui=id=>document.getElementById(id);
+function sheetBox(title){
+ const box=document.createElement('dialog');box.className='yc-dialog';
+ const h=document.createElement('h3');h.textContent=title;box.append(h);
+ box.onclose=()=>box.remove();document.body.append(box);box.showModal();return box
+}
+function choice(box,label,fn){
+ const btn=document.createElement('button');btn.type='button';btn.textContent=label;
+ btn.onclick=async()=>{btn.disabled=true;try{await fn();box.close()}catch(e){alert(e.message);btn.disabled=false}};
+ box.append(btn);return btn
+}
+const soundKey='yc-message-live';
+let bellCtx;
+document.addEventListener('pointerdown',()=>{try{bellCtx??=new AudioContext();if(bellCtx.state==='suspended')bellCtx.resume()}catch{}},{passive:true});
+const alertKey24='yc.alerts.live236'
+let ringNotice24=false
+function alerts24(){return 'Notification'in window&&Notification.permission==='granted'&&localStorage.getItem(alertKey24)==='yes'}
+function notify24(call){
+ if(!document.hidden||!alerts24())return false
+ if(call&&ringNotice24)return true
+ if(call)ringNotice24=true
+ navigator.serviceWorker.ready.then(reg=>reg.showNotification('YaroChat live',{
+   body:call?'कॉल आ रही है · Incoming call':'यारो चैट',
+   icon:'./yarochat-192.png',...(call?{tag:alertKey24,requireInteraction:true,vibrate:[500,300,500,300,500]}:{})
+ })).catch(()=>{if(call)ringNotice24=false})
+ return true
+}
+function clearRing24(){
+ if(!ringNotice24)return
+ ringNotice24=false
+ navigator.serviceWorker.ready.then(async reg=>{for(const n of await reg.getNotifications({tag:alertKey24}))n.close()}).catch(()=>{})
+}
+if('serviceWorker'in navigator&&'Notification'in window)navigator.serviceWorker.register('./notify-sw.js').catch(()=>{})
+
+function yaro(sent=Date.now()){
+ const now=Date.now();if(document.hidden||now<alertAt236||Math.abs(now-Number(sent))>15000||window.speechSynthesis?.speaking||window.speechSynthesis?.pending||localStorage.getItem(soundKey)==='off')return;alertAt236=now+2200;
+ function bell(){if(!bellCtx)return;const a=bellCtx.createOscillator(),g=bellCtx.createGain();a.frequency.value=710;g.gain.value=.08;g.gain.exponentialRampToValueAtTime(.001,bellCtx.currentTime+.45);a.connect(g);g.connect(bellCtx.destination);a.start();a.stop(bellCtx.currentTime+.46)}
+ if(!window.speechSynthesis)return bell();
+ const voice=new SpeechSynthesisUtterance("यारो चैट");voice.lang='hi-IN';voice.onerror=bell;speechSynthesis.speak(voice)
+}
+function soundLabel(){ui('ycSound').textContent='यारो चैट • '+(localStorage.getItem(soundKey)==='off'?'🔕 OFF':'🔔 ON')}
+soundLabel();ui('ycSound').onclick=()=>{localStorage.setItem(soundKey,localStorage.getItem(soundKey)==='off'?'on':'off');soundLabel();yaro()};
+let leaving=false;
+function askExit(){
+ if(document.querySelector('dialog[open]'))return;
+ const box=sheetBox(tr('Exit YaroChat?','क्या आप बाहर निकलना चाहते हैं?','तुम्हाला बाहेर पडायचे आहे का?'));box.id='exitConfirm235';
+ choice(box,'रुकें · Stay',()=>{});
+ choice(box,'बाहर निकलें · Exit',()=>{
+   leaving=true;visitorPulse(false);window.dispatchEvent(new Event("yc-stop"));
+   if(window===top&&history.length>2)history.go(-2);
+   else{window.close();setTimeout(()=>{document.body.replaceChildren();const end=sheetBox('YaroChat');end.oncancel=e=>e.preventDefault();choice(end,'फिर खोलें · Open',()=>location.reload())},90)}
+ })
+}
+ui('ycExit').onclick=()=>{ui('v-menu').classList.remove('open');askExit()};
+if(window===top){
+ function armBack235(){if(!history.state?.yc)history.pushState({yc:true},'')}
+ armBack235()
+ window.addEventListener('pageshow',e=>{if(e.persisted){leaving=false;armBack235();visitorPulse()}})
+ window.addEventListener('popstate',()=>{
+   if(leaving)return;history.pushState({yc:true},'');
+   const topDialog=Array.from(document.querySelectorAll('dialog[open]')).pop()
+   if(topDialog){topDialog.close();return}
+   if(document.querySelector('.ycReact')){document.dispatchEvent(new Event('pointerdown'));return}
+   if(ui('qr-scan-modal').classList.contains('open')){stopScan();return}
+   const modal=document.querySelector('.modal.open')
+   if(modal){modal.classList.remove('open');return}
+   if(ui('attach-sheet').classList.contains('open')){ui('attach-sheet').classList.remove('open');return}
+   if(ui('v-menu').classList.contains('open')&&!ui('ycBack').classList.contains('ycHide')){ui('ycBack').click();return}
+   if(ui('media234').classList.contains('active')){window.clear234();return}
+   if(ui('search-bar').classList.contains('open')){ui('close-search').click();return}
+   if(ui('vc-full').style.display==='flex'){ui('vc-min').click();return}
+   if(ui('v-menu').classList.contains('open')){ui('v-menu').classList.remove('open');return}
+   if(ui("reg-form-view").classList.contains("active")&&!ui("reg-gate").classList.contains("hidden")){ui("back-to-welcome-btn").click();return}
+   askExit()
+ })
+}
+const dayOptions=[1,7,8,10,15,20,30];
+function dayCount(meta){return dayOptions.includes(meta?.ttlDays)?meta.ttlDays:1}
+function clockLabel(meta){const d=dayCount(meta);ui('ycClock').textContent='◷ '+(d===1?'24h':d+'d')}
+ui('ycClock').onclick=()=>{
+ const id=getRoomId();if(!id)return;
+ const box=sheetBox('ऑटो डिलीट · Delete after');
+ for(const d of dayOptions)choice(box,(d===1?'24 घंटे / hours':d+' दिन / days'),async()=>{
+  if(!confirm("पुराने टाइमर वाले संदेश हट सकते हैं। जारी रखें? / Older timed messages may be deleted. Continue?"))return;
+  await db.ref(DB_ROOT+'/'+id+'/meta/ttlDays').set(d)
+ });
+ choice(box,'वापस · Back',()=>{})
+};
+
+function visitorPulse(active=true){
+ if(!registered()||blocked||!liveMeta.registeredAt)return;
+ db.ref(DB_ROOT+'/'+getRoomId()+'/meta/visitorUntil').set(active&&!leaving&&!document.hidden?Date.now()+45000:0).catch(()=>{})
+}
+var connected24;
+function showAgent(){
+ const status=document.getElementById("status-text"),on=Number(liveMeta.agentUntil)>Date.now();
+ status.textContent=on?({"hi-IN":"✔ ऑनलाइन · सीधे चैट करें","mr-IN":"✔ ऑनलाइन · थेट चॅट करा"})[store.lang]||"✔ Online · Chat now":connected24===undefined?"":connected24?({"hi-IN":"आप ऑनलाइन हैं","mr-IN":"तुम्ही ऑनलाइन आहात"})[store.lang]||"You're online":({"hi-IN":"ऑफ़लाइन","mr-IN":"ऑफलाइन"})[store.lang]||"Offline";
+ status.style.color=on?"#adffbe":"";
+}
+function expireTimed(){
+ if(!registered())return;
+ for(const [key,time] of expiry)if(time>0&&time<=Date.now()-dayCount(liveMeta)*86400000){
+  db.ref(DB_ROOT+'/'+getRoomId()+'/messages/'+key).remove().then(()=>expiry.delete(key)).catch(()=>{})
+ }
+}
+addEventListener('yc-room',()=>visitorPulse());document.addEventListener('visibilitychange',()=>visitorPulse());
+addEventListener('pagehide',()=>visitorPulse(false));applyAccess({});
+setInterval(()=>{visitorPulse();showAgent();expireTimed()},20000);
+const tr=(en,hi,mr)=>store.lang==='hi-IN'?hi:store.lang==='mr-IN'?mr:en
+const permissions={photo:['Photo','फोटो','फोटो'],audio:['Voice note','वॉइस मैसेज','व्हॉइस मेसेज'],voice:['Voice call','ऑडियो कॉल','ऑडिओ कॉल'],video:['Video call','वीडियो कॉल','व्हिडिओ कॉल'],location:['Location','लोकेशन','स्थान'],file:['File','फ़ाइल','फाईल'],links:['Links','लिंक','लिंक'],group:['Group chat','ग्रुप चैट','ग्रुप चॅट']}
+const requestLabel=k=>tr(...permissions[k])
+async function requestPermission(k,box){
+ if(!registered()||blocked)return
+ const who=k==='group'?prompt(tr('Member names','सदस्यों के नाम','सदस्यांची नावे'))?.trim().slice(0,150):''
+ if(k==='group'&&!who)return
+ const id=getRoomId(),time=Date.now(),node=db.ref(DB_ROOT+'/'+id+'/messages').push()
+ const text='अनुमति अनुरोध / Request — '+permissions[k][0]+(who?' · '+who:'')
+ const item={type:'request',requestKey:k,text,visitorName:store.name,visitorPhone:store.phone,senderRole:'visitor',createdAt:time,timed:true}
+ const patch={['messages/'+node.key]:item,'meta/lastMessage':text,'meta/updatedAt':time}
+ await db.ref(DB_ROOT+'/'+id).update(patch)
+ setBanner(tr('Request sent','अनुरोध भेजा गया','विनंती पाठवली'),'ok')
+}
+function requests(keys=Object.keys(permissions)){
+ vMenu.classList.remove('open');sheet.classList.remove('open')
+ const box=sheetBox(tr('Request access','अनुमति माँगें','परवानगी मागा'));box.classList.add('access24')
+ for(const k of keys){
+ const allowed=access[k]===true
+ const b=choice(box,requestLabel(k)+(allowed?' ✓':''),()=>requestPermission(k,box));b.dataset.request=k;b.disabled=allowed
+ }
+ choice(box,tr('Back','वापस','मागे'),()=>{})
+}
+ui('requestAccess').onclick=()=>requests()
+function renderDecision(d,m){
+ if(!d||!m||m.type!=='request'||!Object.hasOwn(permissions,m.requestKey))return
+ let tag=d.querySelector('.requestState')
+ if(!tag){tag=document.createElement('strong');tag.className='requestState';d.append(tag)}
+ tag.textContent=m.decision==='allow'?tr('Approved','मंज़ूर','मंजूर'):m.decision==='deny'?tr('Declined','अनुमति नहीं मिली','नाकारले'):tr('Pending','निर्णय बाकी है','प्रलंबित')
+}
+function paintProfile(){
+ const title=ui('hdr-title'),image=document.querySelector('.hdr-left img')
+ title.textContent='YaroChat Live';title.title=title.textContent
+ image.src=store.avatar||'./yarochat-192.png?v=2'
+}
+function profile(){
+ if(!registered())return
+ vMenu.classList.remove('open');sheet.classList.remove('open')
+ const box=sheetBox(tr('My profile','मेरी प्रोफाइल','माझे प्रोफाइल'))
+ box.classList.add('profile23')
+ let avatar=store.avatar||''
+ const photo=document.createElement('img'),pick=document.createElement('input')
+ photo.src=avatar||'./yarochat-192.png?v=2';photo.alt='Profile'
+ pick.type='file';pick.accept='image/jpeg,image/png,image/webp';pick.hidden=true
+ box.append(photo,pick)
+ const edit=choice(box,tr('Change photo','फोटो बदलें','फोटो बदला'),()=>{})
+ edit.onclick=()=>pick.click()
+ const fields={}
+ for(const [key,label,type] of [['name',tr('Name','नाम','नाव'),'text'],['phone',tr('Mobile · +91','मोबाइल · +91','मोबाईल · +91'),'tel'],['email',tr('Email','ईमेल','ईमेल'),'email'],['address',tr('City / Address','शहर / पता','शहर / पत्ता'),'text']]){
+ const l=document.createElement('label'),f=document.createElement('input')
+ l.textContent=label;f.type=type;f.value=store[key]||'';f.id='profile-'+key;f.maxLength=key==='name'?60:180
+ if(type==='email')f.readOnly=true; if(type==='tel'){f.inputMode='numeric';f.maxLength=10;f.required=true;f.oninput=()=>f.value=f.value.replace(/\D/g,'').slice(0,10)}
+ l.append(f);box.append(l);fields[key]=f
+ }
+ const err=document.createElement('div');err.role='alert';err.style.color='#ce4545';box.append(err)
+ const fail=()=>tr('Check name, phone and email','नाम, 10 अंक का नंबर और ईमेल जाँचें','नाव, १० अंकी क्रमांक आणि ईमेल तपासा')
+ choice(box,tr('Cancel','वापस','मागे'),()=>{})
+ const save=choice(box,tr('Save changes','बदलाव सेव करें','बदल जतन करा'),async()=>{
+ const name=fields.name.value.trim(),phone=fields.phone.value.trim(),email=fields.email.value.trim(),address=fields.address.value.trim()
+ if(!validName(name)||!validPhone(phone)||(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))throw Error(fail())
+ if(!registered()||blocked)throw Error('Access denied')
+ if(phone!==store.phone&&!confirm(tr('Correct the phone on this same chat? For another account, sign out.','इसी चैट का नंबर सुधारें? दूसरा खाता बनाने के लिए साइन आउट करें।','याच चॅटचा क्रमांक दुरुस्त करायचा? दुसऱ्या खात्यासाठी साइन आउट करा.')))return
+ await db.ref(DB_ROOT+'/'+getRoomId()+'/meta').update({visitorName:name,visitorPhone:phone,visitorEmail:email,visitorAvatar:avatar,visitorAddress:address,updatedAt:Date.now()})
+ Object.assign(store,{name,phone,email,address,avatar});approved=signature();saveStore();paintProfile()
+ })
+ pick.onchange=async()=>{
+ const f=pick.files[0];if(!f)return
+ save.disabled=true;err.textContent=''
+ try{
+ if(f.size>10000000)throw Error()
+ const im=await createImageBitmap(f),c=document.createElement('canvas'),side=Math.min(im.width,im.height)
+ c.width=c.height=256;c.getContext('2d').drawImage(im,(im.width-side)/2,(im.height-side)/2,side,side,0,0,256,256);im.close()
+ avatar=c.toDataURL('image/jpeg',.85);photo.src=avatar
+ }catch{err.textContent='JPEG / PNG / WebP · max 10 MB'}finally{save.disabled=false}
+ }
+}
+for(const e of [ui('hdr-title'),document.querySelector('.hdr-left img')]){
+ e.tabIndex=0;e.role='button';e.style.cursor='pointer';e.onclick=profile;e.onkeydown=ev=>{if(['Enter',' '].includes(ev.key)){ev.preventDefault();profile()}}
+}
+ui('m-profile').onclick=profile;paintProfile()
+ui('back-btn').onclick=askExit;
+
+(()=>{
+ const el=id=>document.getElementById(id),welcome=el('reg-welcome-view');if(!welcome)return;
+ const action=el('open-reg-form-btn'),lang=el('choose')||document.querySelector('.reg-shell .langs');
+ const legal=document.createElement('div');legal.id='legalLinks';
+ legal.innerHTML='<button type="button">Privacy Policy</button><i></i><button type="button">Terms of Service</button>';
+ welcome.insertBefore(legal,action);welcome.insertBefore(lang,action);
+ const box=document.createElement('dialog');box.id='legalBox';document.body.append(box);
+ const back=el('back-to-welcome-btn');
+ action.addEventListener('click',()=>document.querySelector('.reg-shell').prepend(lang));
+ back.addEventListener('click',()=>{welcome.insertBefore(lang,action);el('reg-gate').scrollTop=0;update()});
+ const policy={"en": [["Privacy Policy", "Terms of Service", "Account and data deletion", "Close", "Open support"], "YaroChat Live • yeskpn.in uses your required +91 mobile number, optional name and email, messages and read status to run support chat. Your device stores preferences and login information. The admin can see your activity and online status. Entering a number does not verify ownership. Optional Google Analytics + Tag Manager uses cookies and device information to count visits, registrations, messages sent and Utthara opens. Disable it in the menu.", "Photos, files, location, camera and microphone are optional. Device permission is required for capture. A call starts only after acceptance. Allow recording only if everyone agrees. You can revoke permissions in device settings.", "The service and its hosting providers process chat data. The admin can read direct chats. Group members and the admin can see group names and messages, including available earlier posts. Calls may reveal connection information to peers and relay services. External links have their own policies. Do not assume end-to-end encryption.", "New direct messages have a 24-hour timer unless changed. The server edition clears expired messages periodically. On Firebase, cleanup needs a connected client and may be delayed. Earlier messages, account details, abuse records, exported files and backups may remain.", "Use your own number and share only content you have permission to share. Never send passwords, PINs or OTPs. Do not impersonate others or send spam, abusive, illegal or harmful material. Report abuse to the admin. The admin may restrict access.", "Normal chat is available after registration. Group participation, media and calls depend on admin approval and device support. Features differ by version. Ask for consent before recording or sharing. This service is not for emergencies. By continuing you accept these terms and acknowledge the privacy notice.", "Ask YaroChat support at yeskpn.in to delete your account and associated data. Include the registered name and last four digits of your number. Never send an OTP or password. Identity checks may be required. Clearing messages or uninstalling does not delete your account. Records needed for safety or legal obligations may be retained."], "hi": [["गोपनीयता नीति", "सेवा की शर्तें", "खाता और डेटा हटाना", "बंद करें", "सहायता खोलें"], "YaroChat Live • yeskpn.in सहायता के लिए आपका आवश्यक +91 मोबाइल नंबर और वैकल्पिक नाम व ईमेल, संदेश और पढ़े जाने की स्थिति इस्तेमाल करता है। डिवाइस में पसंद और लॉगिन की जानकारी रहती है। एडमिन आपकी गतिविधि और ऑनलाइन स्थिति देख सकता है। नंबर दर्ज करने से उसके मालिक की पुष्टि नहीं होती। वैकल्पिक Google Analytics + Tag Manager कुकी और डिवाइस की जानकारी से विज़िट, रजिस्ट्रेशन, संदेश भेजने और उत्तर चैट खोलने की गिनती करता है। मेन्यू से बंद करें।", "फ़ोटो, फ़ाइल, स्थान, कैमरा और माइक वैकल्पिक हैं। रिकॉर्ड करने के लिए डिवाइस की अनुमति चाहिए। कॉल स्वीकार करने पर ही जुड़ेगी। सभी की सहमति से ही रिकॉर्ड करें। डिवाइस सेटिंग में अनुमति वापस ले सकते हैं।", "सेवा और होस्टिंग प्रदाता चैट डेटा संभालते हैं। एडमिन निजी चैट पढ़ सकता है। ग्रुप के सदस्य और एडमिन नाम और उपलब्ध पुराने संदेश भी देख सकते हैं। कॉल में दूसरे व्यक्ति और रिले सेवा को कनेक्शन की जानकारी मिल सकती है। बाहरी लिंक की अपनी नीतियाँ हैं। एंड-टू-एंड एन्क्रिप्शन की गारंटी नहीं है।", "नए निजी संदेशों की अवधि 24 घंटे है। इसे बदल सकते हैं। सर्वर समय-समय पर पुराने संदेश हटाता है। Firebase संस्करण में सफ़ाई के लिए ऐप का जुड़ा होना ज़रूरी है, इसलिए देरी हो सकती है। पुराने संदेश, खाता विवरण, दुरुपयोग का रिकॉर्ड, डाउनलोड और बैकअप रह सकते हैं।", "अपना नंबर दें और वही सामग्री साझा करें जिसकी अनुमति है। पासवर्ड, PIN या OTP न भेजें। किसी और की पहचान, स्पैम, गाली, गैरकानूनी या नुकसानदेह सामग्री की मनाही है। शिकायत एडमिन को दें। एडमिन पहुँच रोक सकता है।", "रजिस्ट्रेशन के बाद सामान्य चैट मिलती है। ग्रुप, मीडिया और कॉल के लिए एडमिन की अनुमति और डिवाइस का समर्थन चाहिए। सुविधाएँ संस्करण के अनुसार बदलती हैं। रिकॉर्डिंग या साझा करने से पहले सहमति लें। यह आपातकालीन सेवा नहीं है। आगे बढ़कर आप शर्तें स्वीकार करते हैं और गोपनीयता नीति पढ़ने की पुष्टि करते हैं।", "खाता और संबंधित डेटा हटवाने के लिए yeskpn.in पर YaroChat सहायता से संपर्क करें। दर्ज नाम और नंबर के आखिरी चार अंक बताएँ। OTP या पासवर्ड न भेजें। पहचान की पुष्टि माँगी जा सकती है। संदेश हटाने या ऐप हटाने से खाता नहीं मिटता। सुरक्षा या कानूनी ज़रूरत के रिकॉर्ड रखे जा सकते हैं।"], "mr": [["गोपनीयता धोरण", "सेवा अटी", "खाते आणि माहिती हटवणे", "बंद करा", "मदत उघडा"], "YaroChat Live • yeskpn.in मदतीसाठी तुमचा आवश्यक +91 मोबाइल क्रमांक आणि ऐच्छिक नाव व ईमेल, संदेश आणि वाचन स्थिती वापरते. पसंती आणि लॉगिन माहिती डिव्हाइसवर राहते. प्रशासक तुमची हालचाल आणि ऑनलाइन स्थिती पाहू शकतो. क्रमांक नोंदवल्याने मालकी सिद्ध होत नाही. ऐच्छिक Google Analytics + Tag Manager कुकी आणि डिव्हाइस माहितीद्वारे भेटी, नोंदणी, संदेश आणि उत्तर चॅट उघडणे मोजते. मेनूमधून बंद करा.", "फोटो, फाइल, स्थान, कॅमेरा आणि माइक ऐच्छिक आहेत. रेकॉर्ड करण्यासाठी डिव्हाइसची परवानगी लागते. स्वीकारल्यावरच कॉल जोडला जातो. सर्वांची संमती घेऊनच रेकॉर्ड करा. सेटिंगमध्ये परवानग्या मागे घेता येतात.", "सेवा आणि होस्टिंग पुरवठादार चॅटची माहिती हाताळतात. प्रशासक खासगी चॅट वाचू शकतो. गटाचे सदस्य आणि प्रशासक नावे आणि उपलब्ध जुने संदेश पाहू शकतात. कॉलमध्ये दुसऱ्या व्यक्तीला आणि रिले सेवेला जोडणीची माहिती मिळू शकते. बाह्य दुव्यांची स्वतंत्र धोरणे आहेत. संपूर्ण एन्क्रिप्शनची हमी नाही.", "नवीन खासगी संदेश २४ तासांसाठी असतात. कालावधी बदलता येतो. सर्व्हर वेळोवेळी जुने संदेश काढतो. Firebase आवृत्तीत अॅप जोडलेले असावे लागते, त्यामुळे उशीर होऊ शकतो. जुने संदेश, खाते, गैरवापराच्या नोंदी, डाउनलोड व बॅकअप राहू शकतात.", "स्वतःचा क्रमांक वापरा आणि अनुमती असलेलाच मजकूर पाठवा. पासवर्ड, PIN, OTP पाठवू नका. खोटी ओळख, स्पॅम, शिवीगाळ, बेकायदेशीर किंवा हानिकारक मजकूर निषिद्ध आहे. प्रशासकाकडे तक्रार करा. प्रवेश रोखला जाऊ शकतो.", "नोंदणीनंतर सामान्य चॅट मिळते. गट, मीडिया व कॉलसाठी प्रशासकाची मंजुरी आणि योग्य डिव्हाइस आवश्यक आहे. सुविधा आवृत्तीनुसार बदलतात. रेकॉर्ड किंवा शेअर करण्यापूर्वी संमती घ्या. ही आपत्कालीन सेवा नाही. पुढे गेल्यावर तुम्ही अटी स्वीकारता आणि धोरण वाचल्याची पुष्टी करता.", "खाते व संबंधित माहिती काढण्यासाठी yeskpn.in वरील YaroChat मदतीशी संपर्क साधा. नाव आणि क्रमांकाचे शेवटचे चार अंक द्या. OTP किंवा पासवर्ड देऊ नका. ओळख तपासली जाऊ शकते. संदेश किंवा अॅप हटवल्याने खाते हटत नाही. सुरक्षा आणि कायद्यासाठी आवश्यक नोंदी राहू शकतात."], "ta": [["தனியுரிமைக் கொள்கை", "சேவை விதிமுறைகள்", "கணக்கு மற்றும் தரவை நீக்குதல்", "மூடு", "உதவி"], "YaroChat Live • yeskpn.in நீங்கள் விரும்பி வழங்கும் பெயர், +91 கைபேசி எண் மற்றும் மின்னஞ்சல், செய்திகள் மற்றும் படித்த நிலையை உதவிக்காகப் பயன்படுத்துகிறது. விருப்பங்களும் உள்நுழைவு விவரங்களும் சாதனத்தில் இருக்கும். நிர்வாகி உங்கள் செயல்பாட்டையும் இணைய நிலையையும் பார்க்கலாம். எண்ணை உள்ளிடுவது உரிமையை உறுதி செய்யாது. விருப்பமான Google Analytics + Tag Manager குக்கிகள் மற்றும் சாதன விவரங்களால் வருகை, பதிவு, செய்தி அனுப்புதல், உத்தரா திறப்பைக் கணக்கிடுகிறது. மெனுவில் நிறுத்தலாம்.", "படங்கள், கோப்புகள், இருப்பிடம், கேமரா, மைக் விருப்பத்திற்குரியவை. பதிவு செய்யச் சாதன அனுமதி தேவை. ஏற்ற பிறகே அழைப்பு இணையும். அனைவரின் ஒப்புதலுடன் மட்டும் பதிவு செய்யவும். அமைப்புகளில் அனுமதியை நீக்கலாம்.", "சேவையும் ஹோஸ்டிங் வழங்குநர்களும் தரவைக் கையாளுவர். நிர்வாகி தனிப்பட்ட உரையாடலைப் படிக்கலாம். குழு உறுப்பினர்களும் நிர்வாகியும் பெயர்களையும் கிடைக்கும் பழைய செய்திகளையும் பார்க்கலாம். அழைப்பில் இணைப்பு விவரங்கள் பிறருக்கும் இடைநிலை சேவைக்கும் தெரியலாம். வெளி இணைப்புகளுக்குத் தனி விதிகள் உள்ளன. முழுமையான குறியாக்கத்திற்கு உத்தரவாதம் இல்லை.", "புதிய தனிச் செய்திகள் 24 மணி நேரம் இருக்கும். காலத்தை மாற்றலாம். சேவையகம் அவ்வப்போது நீக்கும். Firebase பதிப்பில் செயலி இணைந்திருக்க வேண்டும் என்பதால் தாமதமாகலாம். பழைய செய்திகள், கணக்கு விவரம், தவறான பயன்பாட்டு பதிவுகள், பதிவிறக்கங்கள் மற்றும் காப்புகள் இருக்கலாம்.", "உங்கள் எண்ணையும் அனுமதி பெற்ற உள்ளடக்கத்தையும் மட்டும் பயன்படுத்தவும். கடவுச்சொல், PIN, OTP அனுப்ப வேண்டாம். ஆள்மாறாட்டம், தேவையற்ற செய்திகள், அவமதிப்பு, சட்டவிரோத அல்லது தீங்கு விளைவிக்கும் தகவல்கள் தடை. நிர்வாகியிடம் புகார் அளிக்கவும். அணுகல் தடுக்கப்படலாம்.", "பதிவுக்குப் பிறகு உரையாடலாம். குழு, ஊடகம், அழைப்புகளுக்கு நிர்வாகியின் அனுமதியும் சாதன ஆதரவும் தேவை. பதிப்புக்கு ஏற்ப வசதிகள் மாறும். பதிவுக்கும் பகிர்வுக்கும் முன் சம்மதம் பெறவும். இது அவசரகாலச் சேவை அல்ல. தொடர்வதன் மூலம் விதிகளை ஏற்று கொள்கையைப் படித்ததை உறுதிப்படுத்துகிறீர்கள்.", "கணக்கையும் தரவையும் நீக்க yeskpn.in தளத்தில் YaroChat உதவியை அணுகவும். பெயரும் எண்ணின் கடைசி நான்கு இலக்கங்களும் அளிக்கவும். OTP அல்லது கடவுச்சொல் வேண்டாம். அடையாளம் சரிபார்க்கப்படலாம். செயலியை அல்லது செய்திகளை நீக்கினால் கணக்கு நீங்காது. சட்டம் மற்றும் பாதுகாப்புக்கான பதிவுகள் இருக்கலாம்."], "te": [["గోప్యతా విధానం", "సేవా నిబంధనలు", "ఖాతా మరియు డేటా తొలగింపు", "మూసివేయి", "సహాయం"], "YaroChat Live • yeskpn.in సహాయం కోసం మీరు ఐచ్ఛికంగా ఇచ్చే పేరు, +91 మొబైల్ నంబర్, ఇమెయిల్, సందేశాలు, చదివిన స్థితిని ఉపయోగిస్తుంది. ప్రాధాన్యతలు, లాగిన్ వివరాలు పరికరంలో ఉంటాయి. అడ్మిన్ మీ కార్యకలాపాలు, ఆన్‌లైన్ స్థితి చూడగలరు. నంబర్ నమోదు యాజమాన్యాన్ని నిర్ధారించదు. ఐచ్ఛిక Google Analytics + Tag Manager కుకీలు, పరికర వివరాలతో సందర్శనలు, నమోదు, సందేశాలు, ఉత్తర చాట్ తెరవడాన్ని లెక్కిస్తుంది. మెనూలో ఆపవచ్చు.", "ఫోటోలు, ఫైళ్లు, స్థానం, కెమెరా, మైక్ ఐచ్ఛికం. రికార్డుకు పరికర అనుమతి అవసరం. అంగీకరించిన తర్వాతే కాల్ కలుస్తుంది. అందరి సమ్మతితోనే రికార్డు చేయండి. సెట్టింగ్‌లలో అనుమతి తీసేయవచ్చు.", "సేవ మరియు హోస్టింగ్ సంస్థలు డేటాను నిర్వహిస్తాయి. అడ్మిన్ వ్యక్తిగత చాట్ చదవగలరు. గ్రూపు సభ్యులు, అడ్మిన్ పేర్లు, అందుబాటులో ఉన్న పాత సందేశాలు చూడగలరు. కాల్‌లో కనెక్షన్ వివరాలు ఎదుటి వారికి, మధ్యవర్తి సేవకు తెలియవచ్చు. బయటి లింకులకు ప్రత్యేక విధానాలు ఉంటాయి. పూర్తి ఎన్‌క్రిప్షన్ హామీ లేదు.", "కొత్త వ్యక్తిగత సందేశాల వ్యవధి 24 గంటలు. మార్చుకోవచ్చు. సర్వర్ క్రమంగా తొలగిస్తుంది. Firebase సంస్కరణలో యాప్ కనెక్ట్ కావాలి కాబట్టి ఆలస్యం కావచ్చు. పాత సందేశాలు, ఖాతా, దుర్వినియోగ రికార్డులు, డౌన్‌లోడ్లు, బ్యాకప్‌లు మిగలవచ్చు.", "మీ నంబరును, అనుమతించిన సమాచారాన్ని మాత్రమే వాడండి. పాస్‌వర్డ్, PIN, OTP పంపకండి. ఇతరుల పేరు వాడటం, స్పామ్, దూషణ, చట్టవిరుద్ధ లేదా హానికర సమాచారం నిషేధం. అడ్మిన్‌కు ఫిర్యాదు చేయండి. ప్రవేశం ఆపవచ్చు.", "నమోదు తర్వాత చాట్ చేయవచ్చు. గ్రూపులు, మీడియా, కాల్స్‌కు అడ్మిన్ అనుమతి, పరికర మద్దతు అవసరం. సంస్కరణను బట్టి సదుపాయాలు మారుతాయి. రికార్డు లేదా షేర్ చేసే ముందు సమ్మతి తీసుకోండి. ఇది అత్యవసర సేవ కాదు. కొనసాగితే నిబంధనలు అంగీకరించి విధానం చదివినట్లు నిర్ధారిస్తారు.", "ఖాతా, డేటా తొలగించడానికి yeskpn.in లో YaroChat సహాయాన్ని సంప్రదించండి. పేరు, చివరి నాలుగు అంకెలు చెప్పండి. OTP లేదా పాస్‌వర్డ్ పంపకండి. గుర్తింపు తనిఖీ చేయవచ్చు. యాప్ లేదా సందేశాలు తీసేస్తే ఖాతా తొలగదు. చట్టం, భద్రతకు అవసరమైన రికార్డులు ఉంచవచ్చు."], "kn": [["ಗೌಪ್ಯತಾ ನೀತಿ", "ಸೇವಾ ನಿಯಮಗಳು", "ಖಾತೆ ಮತ್ತು ಡೇಟಾ ಅಳಿಸುವಿಕೆ", "ಮುಚ್ಚಿ", "ಸಹಾಯ"], "YaroChat Live • yeskpn.in ಸಹಾಯಕ್ಕಾಗಿ ನೀವು ಐಚ್ಛಿಕವಾಗಿ ನೀಡಿದ ಹೆಸರು, +91 ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಇಮೇಲ್, ಸಂದೇಶಗಳು ಮತ್ತು ಓದಿದ ಸ್ಥಿತಿಯನ್ನು ಬಳಸುತ್ತದೆ. ಆದ್ಯತೆಗಳು ಮತ್ತು ಲಾಗಿನ್ ಮಾಹಿತಿ ಸಾಧನದಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ನಿರ್ವಾಹಕರು ಚಟುವಟಿಕೆ ಮತ್ತು ಆನ್‌ಲೈನ್ ಸ್ಥಿತಿ ನೋಡಬಹುದು. ಸಂಖ್ಯೆ ದಾಖಲಿಸುವುದರಿಂದ ಮಾಲೀಕತ್ವ ಖಚಿತವಾಗುವುದಿಲ್ಲ. ಐಚ್ಛಿಕ Google Analytics + Tag Manager ಕುಕೀ ಮತ್ತು ಸಾಧನ ಮಾಹಿತಿಯಿಂದ ಭೇಟಿಗಳು, ನೋಂದಣಿ, ಸಂದೇಶ ಮತ್ತು ಉತ್ತರ ಚಾಟ್ ತೆರೆಯುವುದನ್ನು ಎಣಿಸುತ್ತದೆ. ಮೆನುವಿನಲ್ಲಿ ನಿಲ್ಲಿಸಬಹುದು.", "ಫೋಟೋ, ಫೈಲ್, ಸ್ಥಳ, ಕ್ಯಾಮೆರಾ ಮತ್ತು ಮೈಕ್ ಐಚ್ಛಿಕ. ದಾಖಲಿಸಲು ಸಾಧನದ ಅನುಮತಿ ಬೇಕು. ಸ್ವೀಕರಿಸಿದ ನಂತರವೇ ಕರೆ ಸಂಪರ್ಕವಾಗುತ್ತದೆ. ಎಲ್ಲರ ಒಪ್ಪಿಗೆ ಪಡೆದು ದಾಖಲಿಸಿ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿ ಹಿಂಪಡೆಯಬಹುದು.", "ಸೇವೆ ಮತ್ತು ಹೋಸ್ಟಿಂಗ್ ಸಂಸ್ಥೆಗಳು ಮಾಹಿತಿ ನಿರ್ವಹಿಸುತ್ತವೆ. ನಿರ್ವಾಹಕರು ಖಾಸಗಿ ಚಾಟ್ ಓದಬಹುದು. ಗುಂಪಿನ ಸದಸ್ಯರು ಮತ್ತು ನಿರ್ವಾಹಕರು ಹೆಸರುಗಳು ಹಾಗೂ ಲಭ್ಯವಿರುವ ಹಳೆಯ ಸಂದೇಶಗಳನ್ನು ನೋಡಬಹುದು. ಕರೆಯಲ್ಲಿ ಸಂಪರ್ಕ ಮಾಹಿತಿ ಇತರರಿಗೆ ಮತ್ತು ಮಧ್ಯವರ್ತಿ ಸೇವೆಗೆ ತಿಳಿಯಬಹುದು. ಹೊರಗಿನ ಲಿಂಕ್‌ಗಳಿಗೆ ಪ್ರತ್ಯೇಕ ನೀತಿಗಳಿವೆ. ಸಂಪೂರ್ಣ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಖಾತರಿಯಿಲ್ಲ.", "ಹೊಸ ಖಾಸಗಿ ಸಂದೇಶಗಳ ಅವಧಿ 24 ಗಂಟೆ. ಇದನ್ನು ಬದಲಿಸಬಹುದು. ಸರ್ವರ್ ನಿಯಮಿತವಾಗಿ ಅಳಿಸುತ್ತದೆ. Firebase ಆವೃತ್ತಿಯಲ್ಲಿ ಆ್ಯಪ್ ಸಂಪರ್ಕದಲ್ಲಿರಬೇಕು ಆದ್ದರಿಂದ ತಡವಾಗಬಹುದು. ಹಳೆಯ ಸಂದೇಶಗಳು, ಖಾತೆ, ದುರುಪಯೋಗ ದಾಖಲೆಗಳು, ಡೌನ್‌ಲೋಡ್‌ಗಳು ಮತ್ತು ಬ್ಯಾಕಪ್‌ಗಳು ಉಳಿಯಬಹುದು.", "ನಿಮ್ಮ ಸಂಖ್ಯೆಯನ್ನೇ ಬಳಸಿ ಮತ್ತು ಅನುಮತಿಸಿದ ವಿಷಯ ಮಾತ್ರ ಹಂಚಿ. ಪಾಸ್‌ವರ್ಡ್, PIN, OTP ಕಳುಹಿಸಬೇಡಿ. ಸೋಗು ಹಾಕುವುದು, ಸ್ಪ್ಯಾಮ್, ನಿಂದನೆ, ಕಾನೂನುಬಾಹಿರ ಅಥವಾ ಹಾನಿಕರ ವಿಷಯ ನಿಷಿದ್ಧ. ನಿರ್ವಾಹಕರಿಗೆ ದೂರು ನೀಡಿ. ಪ್ರವೇಶ ತಡೆಯಬಹುದು.", "ನೋಂದಣಿ ನಂತರ ಚಾಟ್ ಮಾಡಬಹುದು. ಗುಂಪು, ಮಾಧ್ಯಮ ಮತ್ತು ಕರೆಗಳಿಗೆ ನಿರ್ವಾಹಕರ ಅನುಮತಿ ಮತ್ತು ಸಾಧನ ಬೆಂಬಲ ಅಗತ್ಯ. ಆವೃತ್ತಿಗೆ ತಕ್ಕಂತೆ ಸೌಲಭ್ಯ ಬದಲಾಗುತ್ತದೆ. ರೆಕಾರ್ಡ್ ಅಥವಾ ಹಂಚುವ ಮೊದಲು ಒಪ್ಪಿಗೆ ಪಡೆಯಿರಿ. ಇದು ತುರ್ತು ಸೇವೆಯಲ್ಲ. ಮುಂದುವರಿದರೆ ನಿಯಮಗಳನ್ನು ಒಪ್ಪಿ ನೀತಿ ಓದಿರುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತೀರಿ.", "ಖಾತೆ ಮತ್ತು ಡೇಟಾ ಅಳಿಸಲು yeskpn.in ನಲ್ಲಿ YaroChat ಸಹಾಯ ಸಂಪರ್ಕಿಸಿ. ಹೆಸರು ಮತ್ತು ಸಂಖ್ಯೆಯ ಕೊನೆಯ ನಾಲ್ಕು ಅಂಕೆಗಳನ್ನು ನೀಡಿ. OTP ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಕಳುಹಿಸಬೇಡಿ. ಗುರುತು ಪರಿಶೀಲಿಸಬಹುದು. ಆ್ಯಪ್ ಅಥವಾ ಸಂದೇಶ ಅಳಿಸಿದರೆ ಖಾತೆ ಅಳಿಯುವುದಿಲ್ಲ. ಕಾನೂನು ಮತ್ತು ಸುರಕ್ಷತೆಗೆ ಅಗತ್ಯ ದಾಖಲೆಗಳನ್ನು ಇಡಬಹುದು."]};
+ [...legal.querySelectorAll('button')].forEach((button,i)=>button.onclick=()=>{
+  const k=store.lang.slice(0,2),copy=policy[k]||policy.en;
+  box.replaceChildren();box.lang=k;
+  for(const n of (i?[1,5,6,2,7]:[0,1,2,3,4,2,7]).entries()){
+    const [j,id]=n,heading=j===0||j===(i?3:5);
+    const node=document.createElement(heading?'h2':'p');node.textContent=heading?copy[0][id]:copy[id];box.append(node)
+  }
+  const close=document.createElement('button');close.textContent=copy[0][3];close.onclick=()=>box.close();box.append(close);box.showModal();box.scrollTop=0
+ });
+ const formLinks=legal.cloneNode(true);formLinks.id='formLegal';
+ document.querySelector('.reg-checks').before(formLinks);
+ formLinks.firstChild.onclick=()=>legal.firstChild.click();
+ formLinks.lastChild.onclick=()=>legal.lastChild.click();
+ function update(){
+   const langCode=store.lang||'en-IN';
+   const text=({'hi-IN':['हमारी गोपनीयता नीति पढ़ें। आगे बढ़ने पर आप सेवा की शर्तें स्वीकार करते हैं।','गोपनीयता नीति','सेवा की शर्तें','स्वीकार करें और आगे बढ़ें'],'mr-IN':['गोपनीयता धोरण वाचा. पुढे गेल्यावर तुम्ही सेवा अटी स्वीकारता.','गोपनीयता धोरण','सेवा अटी','स्वीकारा आणि पुढे जा'],'ta-IN':['தொடர்வதற்கு முன் படிக்கவும்','தனியுரிமைக் கொள்கை','சேவை விதிமுறைகள்','ஏற்றுத் தொடரவும்'],'te-IN':['కొనసాగడానికి ముందు చదవండి','గోప్యతా విధానం','సేవా నిబంధనలు','అంగీకరించి కొనసాగండి'],'kn-IN':['ಮುಂದುವರಿಯುವ ಮೊದಲು ಓದಿ','ಗೌಪ್ಯತಾ ನೀತಿ','ಸೇವಾ ನಿಯಮಗಳು','ಒಪ್ಪಿ ಮತ್ತು ಮುಂದುವರಿಸಿ']})[langCode]||['Read our Privacy Policy. Tap “Agree and continue” to accept our Terms of Service.','Privacy Policy','Terms of Service','Agree and continue'];
+   el('rw-title').textContent='Welcome to Yaro Chat';el('rw-sub').textContent=text[0];legal.firstChild.textContent=text[1];legal.lastChild.textContent=text[2];
+   formLinks.firstChild.textContent=text[1];
+   formLinks.lastChild.textContent=({'hi-IN':'नियम और शर्तें','mr-IN':'नियम व अटी'})[langCode]||'Terms & Conditions';
+   action.textContent=text[3];
+ }
+ update();document.addEventListener('click',e=>{if(['go','confirmLang'].includes(e.target.id))update()});
+ if(el('gateExit'))el('gateExit').style.display='none';
+ const old=action.onclick;action.onclick=e=>{
+   store.termsAcceptedAt=Date.now();store.policyVersion=1;
+   if(old)old.call(action,e)
+ };
+ const review=document.createElement('button');review.type='button';review.id='legal24';review.textContent='Privacy · Terms';review.onclick=()=>{el('v-menu').classList.remove('open');window.open('./privacy.html?lang='+store.lang.slice(0,2),'_blank','noopener')};el('v-menu').append(review);
+})();
+const liveStats=(()=>{
+ const key='yaroLiveStatsV2',enabled=()=>localStorage.getItem(key)==='yes';
+ let frame,ready=false,queue=[];
+ const label=document.createElement('label'),toggle=document.createElement('input'),info=document.createElement('span');
+ label.style.cssText='display:flex;align-items:center;gap:10px;text-align:left;color:#395e55;font-size:13px;line-height:1.45;margin:0 auto 16px';
+ toggle.type='checkbox';toggle.id='usageConsent';toggle.checked=enabled();label.append(toggle,info);
+
+ function refresh(){
+  const text=({'hi-IN':'वैकल्पिक · Google Analytics + Tag Manager से उपयोग गिनने दें','mr-IN':'ऐच्छिक · Google Analytics + Tag Manager ला वापर मोजू द्या'})[store.lang]||'Optional · Allow usage measurement with Google Analytics + Tag Manager';
+  info.textContent=text;
+ }
+ function send(name){
+  if(!enabled()||!frame)return;
+  if(ready)frame.contentWindow.postMessage(name,location.origin);else queue.push(name)
+ }
+ addEventListener('message',e=>{
+  if(!frame||e.source!==frame.contentWindow||e.origin!==location.origin||e.data!=='yc-stats-ready')return;
+  ready=true;queue.splice(0).forEach(send)
+ });
+ function sync(){
+  refresh();toggle.checked=enabled();
+  if(!enabled()){
+   frame?.remove();frame=null;ready=false;queue=[];
+   for(const item of document.cookie.split(';')){
+    const k=item.trim().split('=')[0];if(k.startsWith('yaro_live'))document.cookie=k+'=; Max-Age=0; Path=/yarochat-live/'
+   }
+  }else if(!frame){
+   frame=document.createElement('iframe');frame.hidden=true;frame.title='Usage';frame.referrerPolicy='no-referrer';frame.src='./usage.html';document.body.append(frame)
+  }
+ }
+ function change(){localStorage.setItem(key,toggle.checked?'yes':'no');sync()}
+ toggle.onchange=change;
+ addEventListener('storage',e=>{if(e.key===key||!e.key)sync()});
+ document.getElementById('reg-extra').append(label);document.addEventListener('click',e=>{if(e.target.id==='go')refresh()});sync();
+ return send
+})();
+
+function createUttharaHelp(allowed,online){
+ const dest='https://skpn633-tech.github.io/Utthara-Hub/utthara.html?src=web_yeskpn';
+ const note=document.createElement('aside');
+ note.id='helpOffer';note.hidden=true;document.getElementById('chat-form').before(note);
+ note.style.cssText='padding:12px;color:#124235;background:#e3f6ed;border-radius:16px;margin:4px 9px;font-size:14px;box-shadow:0 2px 14px #103a231a';
+ const action=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.type='button';b.onclick=f;b.style.cssText='background:#006957;color:white;border:none;border-radius:12px;padding:10px 12px;margin:6px 5px 0 0;font-weight:600';return b};
+ let count=0,last=0,wait,muted=0;
+ function clear(){clearTimeout(wait);count=0;note.hidden=true}
+ function answered(){clear();}
+ function open(){
+  liveStats("utthara_open");clear();
+  const a=document.createElement('a');a.href=dest;a.rel='noopener noreferrer';a.target='_blank';document.body.append(a);a.click();a.remove();muted=Date.now()+300000;
+ }
+ function sent(text){
+  if(!allowed||online()||muted>Date.now()||!text||/अनुमति अनुरोध|ग्रुप अनुरोध/.test(text))return;
+  if(!/(?:yeskpn|order|refund|payment|delivery|product|support|price|tracking|upi|parcel|shipping|return|warranty|ऑर्डर|आर्डर|भुगतान|पेमेंट|रिफंड|कीमत|डिलीवरी|सामान|प्रोडक्ट|कब मिलेगा|उत्पाद|डिलिव्हरी|परतावा|பணம்|ஆர்டர்|ఆర్డర్|చెల్లింపు|ಆರ್ಡರ್|ಪಾವತಿ)/i.test(text))return;
+  if(Date.now()-last>300000)count=0;last=Date.now();count++;
+  if(count<2||!note.hidden)return;
+  clearTimeout(wait);wait=setTimeout(()=>{
+   if(online()||document.hidden)return clear();
+   const copy=({'hi-IN':['जवाब का इंतज़ार है? सवाल यहीं रहेंगे।','उत्तर चैट खोलें','यहीं रहें'],'mr-IN':['उत्तराची वाट पाहत आहात? प्रश्न इथे राहतील.','उत्तर चॅट उघडा','इथे थांबा'],'ta-IN':['கேள்விகள் இங்கே இருக்கும்.','உத்தரா உதவி','இங்கே இருங்கள்'],'te-IN':['ప్రశ్నలు ఇక్కడే ఉంటాయి.','ఉత్తర చాట్','ఇక్కడ ఉండండి'],'kn-IN':['ಪ್ರಶ್ನೆಗಳು ಇಲ್ಲಿಯೇ ಉಳಿಯುತ್ತವೆ.','ಉತ್ತರ ಚಾಟ್','ಇಲ್ಲಿಯೇ ಇರಿ']})[store.lang]||['Waiting for a reply? Your questions stay here.','Open Utthara','Stay here'];
+   note.replaceChildren(copy[0],document.createElement('br'),action(copy[1],open),action(copy[2],()=>{clear();muted=Date.now()+300000}));note.hidden=false
+  },15000)
+ }
+ return {sent,answered}
+}
+
+function isSupportSource(){
+ const src=new URLSearchParams(location.search).get('src');
+ if(src&&!['yeskpn.in','web_yeskpn','www.yeskpn.in'].includes(src))return false;
+ if(!document.referrer)return true;
+ try{return [location.origin,'https://yeskpn.in','https://www.yeskpn.in'].includes(new URL(document.referrer).origin)}catch{return false}
+}
+  
+;(()=>{
+const $=id=>document.getElementById(id), desk=!!$('reply-inp'), input=$('reply-inp')||$('msg-input'), menu=$('v-menu'), trigger=$('v-menu-btn')||$('menu-toggle-btn'), send=desk?sendAdminMsg:sendMsg
+const paths={
+ video:'M3 6h12v12H3z M15 10l6-4v12l-6-4',
+ phone:'M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 3-5 2Q5 18 3 7Q2 3 5 3Z',
+ dots:'M12 5h.01M12 12h.01M12 19h.01',
+ smile:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M8 14q4 5 8 0M9 9v1m6-1v1',
+ pin:'M19 11l-8 9a5 5 0 0 1-7-7l10-10a4 4 0 0 1 6 5l-10 10a2 2 0 0 1-3-3l9-9',
+ cam:'M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+ send:'M3 3l19 9-19 9 3-9zM6 12h15',
+ doc:'M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 5h5',
+ img:'M2 4h20v16H2ZM3 18l6-7 4 4 3-3 6 6M16 8h.2',
+ loc:'M12 22Q-3 4 12 2q15 2 0 20ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+ qr:'M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h4v4h-6z',
+ quick:'M14 2L4 14h7l-1 8 10-13h-7z',
+ event:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15h3',poll:'M4 5h16M4 12h11M4 19h5'}
+const icon=k=>'<svg aria-hidden="true" class="yci" viewBox="0 0 24 24"><path d="'+paths[k]+'" stroke-width="'+(k==='dots'?4:1.9)+'"/></svg>'
+function btn(text,fn){let b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;return b}
+const face=document.createElement('span'),logo=document.querySelector('.hdr-left img')
+face.className='ycFace';logo.before(face);face.append(logo,$('ycClock'))
+input.after($('pin-btn'))
+if(!desk){
+ const emoji=btn('',e=>{e.stopPropagation();tray.classList.toggle('ycHide');$('attach-sheet').classList.remove('open')})
+ const tray=document.createElement('div');tray.className='ycTray ycHide'
+ emoji.title='Emoji';emoji.id='emoji-btn';input.before(emoji);input.closest('form').before(tray)
+ for(let s of '😀 😊 😂 🥲 😍 🥳 👍 🙏 ❤️ 🎉 ✅ 👋 😢 🤝 💐 👏'.split(' '))tray.append(btn(s,()=>{input.setRangeText(s,input.selectionStart,input.selectionEnd,'end');input.focus();syncActionBtn()}))
+ document.addEventListener('click',()=>tray.classList.add('ycHide'),true)
+ emoji.addEventListener('pointerdown',e=>e.preventDefault())
+}else $('hdr-phone-btn').onclick=()=>{if(currentRoom&&pinUnlocked&&confirm('ऑडियो कॉल करें?'))startCall(currentRoom,null,true)}
+const badge=$('hdr-fb-badge')
+for(const [node,k] of [[trigger,'dots'],[$('hdr-video-btn'),'video'],[$('hdr-phone-btn'),'phone'],[$('cam-btn'),'cam'],[$('emoji-btn'),'smile'],[$('pin-btn'),'pin']])node.innerHTML=icon(k)
+if(badge)trigger.append(badge)
+if(navigator.maxTouchPoints||matchMedia('(pointer:coarse)').matches){
+ const em=$('emoji-btn')
+ em.title='Keyboard · Emoji'
+ em.onclick=e=>{e.preventDefault();$('attach-sheet').classList.remove('open');input.focus();navigator.virtualKeyboard?.show?.()}
+}
+const grid=document.querySelector('.attach-grid')
+function draft(text){$('attach-sheet').classList.remove('open');if(text){input.value+=text;input.focus();syncActionBtn()}}
+function tile(id,label,fn){
+ const b=btn('',fn);b.id='att-'+id;b.className='att-item';b.innerHTML='<div></div><span>'+label+'</span>';grid.append(b)
+}
+if(desk)tile('cam','Camera',()=>{$('attach-sheet').classList.remove('open');$('cam-btn').click()})
+tile('quick','Quick reply',()=>{draft('');let box=sheetBox('Quick reply');for(let x of ['नमस्ते 🙏','कृपया थोड़ी देर रुकें।','धन्यवाद!','Thank you!'])choice(box,x,()=>draft(x));choice(box,'Back',()=>{})})
+tile('event','Event',()=>{const title=prompt('Event / कार्यक्रम और समय');if(title)draft('📅 '+title)})
+tile('poll','Poll',()=>{const q=prompt('Poll / सवाल');if(q)draft('📊 '+q+'\n1. हाँ / Yes\n2. नहीं / No\nजवाब में 1 या 2 लिखें।')})
+if(!desk)tile('clip234','Video',()=>{
+ $('attach-sheet').classList.remove('open')
+ if(!access.file)return requests(['file'])
+ const pick=document.createElement('input');pick.type='file';pick.accept='video/*'
+ pick.onchange=()=>fileInput.onchange({target:pick});pick.click()
+})
+for(const b of grid.querySelectorAll('button')){
+ const k=b.id.slice(4);b.firstElementChild.innerHTML=icon(({photo:'img',scan:'qr',clip234:'video'})[k]||k)
+ b.firstElementChild.style.cssText='color:'+({doc:'#9676f4',cam:'#ec527e',quick:'#eda323',loc:'#08af87',event:'#ef4786',poll:'#ee9822'}[k]||'#308de5')+'!important'
+}
+const language=()=>String(desk?prefs.lang:store.lang).slice(0,2)
+function label(en,hi,mr){return ({hi,mr})[language()]||en}
+const add=(id,fn)=>{let b=btn('',fn);b.id=id;b.className='menu-row';menu.append(b);return b}
+const more=add('ycMore',()=>page('more')),settings=add('ycSettings',()=>page('settings')),back=add('ycBack',()=>page('main'))
+const group=add('ycGroup',()=>{menu.classList.remove('open');groups236()})
+const logout24=add('logout24',()=>{
+ if(confirm(label('Sign out? Guest chats cannot be restored by phone alone.','क्या वाकई साइन आउट करना चाहते हैं? केवल नंबर से पुरानी चैट वापस नहीं मिलेगी।','साइन आउट करायचे? फक्त नंबरवरून जुने चॅट परत मिळणार नाही.')))leaveLive()
+})
+const loc24=add('loc24',()=>{menu.classList.remove('open');document.dispatchEvent(new Event('yc-location'))})
+const full235=add('full235',async()=>{
+ menu.classList.remove('open')
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{alert(label('Install from the browser menu for full screen','पूरी स्क्रीन के लिए ब्राउज़र मेन्यू से ऐप इंस्टॉल करें','पूर्ण स्क्रीनसाठी ब्राउझर मेनूमधून अ‍ॅप इन्स्टॉल करा'))}
+})
+menu.append(full235,logout24)
+const version='2.3.6',update=add('ycUpdate',()=>check(true))
+async function check(manual){
+ try{
+ const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
+ const data=await res.json()
+ if(data.version.localeCompare(version,'en',{numeric:true})>0&&/^\d+\.\d+\.\d+$/.test(data.version)){
+ update.textContent='↓ Download update · '+data.version
+ let bar=document.getElementById('release236')
+ if(!bar){bar=document.createElement('button');bar.id='release236';bar.style.cssText='position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:99999;background:#093eca;color:white;font-weight:bold;padding:12px;border-radius:24px;border:none;white-space:nowrap';bar.onclick=()=>check(true);document.body.append(bar)}
+ bar.textContent='↓ YaroChat '+data.version+' · Update'
+ trigger.title='Update '+data.version;trigger.classList.add('hasUpdate');if(manual&&confirm('अपडेट डाउनलोड करके पेज फिर खोलें? / Reload '+data.version+'?')){const u=new URL(location.href);u.searchParams.set('release',data.version);location.replace(u)}
+ }else if(manual)alert('YaroChat '+version+' · Up to date')
+ }catch{if(manual)alert('अपडेट जाँच नहीं हो सकी / Check connection')}
+}
+update.textContent='YaroChat '+version+'  ↻';check(false);window.addEventListener('pageshow',()=>check(false));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false)})
+const root='logout24 full235 requestQueue act-info act-select m-profile m-search requestAccess ycGroup ycSettings ycMore ycExit'.split(' ')
+const alertBtn24=add('alerts24',async()=>{
+ if(alerts24()){await push236(false).catch(()=>{});localStorage.removeItem(alertKey24);clearRing24()}
+ else{
+ try{
+ if(!('Notification'in window)||!('serviceWorker'in navigator)||await Notification.requestPermission()!=='granted')throw Error()
+ await navigator.serviceWorker.register('./notify-sw.js')
+ await push236(true);localStorage.setItem(alertKey24,'yes')
+ 
+ }catch{alert(label('Allow notifications in your browser','ब्राउज़र में नोटिफिकेशन की अनुमति दें','ब्राउझरमध्ये सूचना चालू करा'))}
+ }
+ page('settings')
+})
+const cfg='alerts24 logout24 loc24 ycSound chooseMenu act-rules act-lock act-logout ycUpdate'.split(' ')
+menu.prepend(back);menu.append(group.isConnected?group:settings,settings,more,full235,logout24,$('ycExit'))
+function page(p){
+ $('ycExit').textContent=label('Exit','बाहर निकलें','बाहेर पडा')
+ if(!desk){
+ $('share-live').textContent=label('Share on WhatsApp','WhatsApp पर भेजें','WhatsApp वर पाठवा')
+ if($('scanMore'))$('scanMore').textContent=label('Scan QR','QR स्कैन करें','QR स्कॅन करा')
+ if($('legal24'))$('legal24').textContent=label('Privacy and terms','गोपनीयता और शर्तें','गोपनीयता आणि अटी')
+ }else{
+ const rows=[
+ ['संदेश और सफ़ाई','संदेश कितने दिन रखें','संदेश आणि साफसफाई','संदेश किती दिवस ठेवायचे'],
+ ['ब्लॉक हटाएँ','इस चैट को फिर चालू करें','ब्लॉक काढा','हे चॅट पुन्हा सुरू करा'],
+ ['सूचनाएँ और रिंगटोन','संदेश और कॉल की आवाज़','सूचना आणि रिंगटोन','संदेश आणि कॉलचा आवाज'],
+ ['साइट और APK लिंक','वेबसाइट और ऐप के लिंक','साइट आणि APK लिंक','वेबसाइट आणि अ‍ॅपच्या लिंक'],
+ ['गोपनीयता और PIN','ऐप लॉक होने का समय','गोपनीयता आणि PIN','अ‍ॅप लॉक होण्याची वेळ'],
+ ['भुगतान का QR कोड','UPI, खाता और IFSC','पेमेंटचा QR कोड','UPI, खाते आणि IFSC']]
+ document.querySelectorAll('#rules-drawer .rule-card').forEach((card,i)=>{
+ if(!rows[i])return
+ const [h,d,m,n]=rows[i]
+ for(const [key,hi,mr] of [['strong',h,m],['small',d,n]]){
+ const text=card.querySelector(key)
+ if(text){text.dataset.en??=text.textContent;text.textContent=label(text.dataset.en,hi,mr)}
+ }
+ })
+ }
+ full235.textContent=document.fullscreenElement?label('Exit full screen','पूरी स्क्रीन बंद करें','पूर्ण स्क्रीन बंद करा'):label('Full screen','पूरी स्क्रीन','पूर्ण स्क्रीन')
+ logout24.textContent=label('Log out','लॉगआउट','लॉगआउट')
+ loc24.textContent=label('Share my location','स्थान साझा करें','स्थान शेअर करा')
+ $('requestAccess').textContent=label('Request access','अनुमति माँगें','परवानगी मागा')
+ $('m-profile').textContent=label('Edit profile','प्रोफ़ाइल बदलें','प्रोफाइल बदला')
+ alertBtn24.textContent=label('Phone alerts','फ़ोन सूचनाएँ','फोन सूचना')+(alerts24()?' · ON':' · OFF')
+ more.textContent=label('More','और विकल्प','आणखी')
+ settings.textContent=label('Settings','सेटिंग्स','सेटिंग्ज')
+ group.textContent=label('Contacts & groups','संपर्क और ग्रुप','संपर्क आणि गट')
+ back.textContent='‹  '+(p==='settings'?settings:more).textContent.trim()
+ for(const el of menu.children){
+ let t=root.includes(el.id)?'main':cfg.includes(el.id)||el.matches('.lang-row,:has(#palette)')?'settings':'more'
+ el.classList.toggle('ycHide',el===back?p==='main':t!==p)
+ }
+ menu.scrollTop=0
+}
+const nameNode=$('hdr-title'),line=document.createElement('div')
+line.className='name23';nameNode.before(line);line.append(nameNode)
+const ver=document.createElement('span');ver.className='version23';ver.textContent='v'+version;line.append(ver)
+ db.ref('.info/connected').on('value',s=>{
+ const online=s.val()===true;connected24=online;showAgent()
+ ver.textContent='v'+version+(online?' ●':' ○')
+ ver.title=online?'Online':'Offline'
+ ver.style.color=online?'#00634d':'#98432e'
+ })
+function align23(){
+ const r=trigger.getBoundingClientRect()
+ if(!r.width)return
+ menu.style.setProperty('--menuX',Math.max(5,innerWidth-r.right)+'px')
+ menu.style.setProperty('--menuY',r.bottom+3+'px')
+}
+trigger.addEventListener('click',align23)
+addEventListener('resize',align23);window.visualViewport?.addEventListener('resize',align23)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){if(desk)closePop();else menu.classList.remove('open');trigger.focus()}})
+trigger.addEventListener('click',()=>page('main'));page('main')
+syncActionBtn()
+if(!desk){
+ const scan=$('att-scan')
+ const sc=add('scanMore',()=>{menu.classList.remove('open');if(access.photo&&!blocked)scan.click();else $('requestAccess').click()})
+ sc.textContent='Scan QR';scan.classList.add('ycHide')
+}
+const room=()=>desk?currentRoom:getRoomId()
+;(()=>{
+const feed=$('messages'),bar234=document.createElement('div'),chosen=new Set(),items=new WeakMap()
+bar234.id='media234';feed.before(bar234)
+const rows=()=>Array.from(feed.querySelectorAll('.msg[data-key234]')).filter(d=>d.getClientRects().length)
+const count234=document.createElement('strong')
+const close234=btn('×',()=>{chosen.clear();paint234()})
+const all234=btn('',()=>{const list=rows(),all=list.every(d=>chosen.has(d));chosen.clear();if(!all)list.forEach(d=>chosen.add(d));paint234()})
+const save234=btn('',()=>downloadItems([...chosen].map(d=>items.get(d)).filter(x=>x?.url)))
+async function downloadItems(list){
+ const denied=list.find(x=>!desk&&!access[x.permission])
+ if(denied)return requests([denied.permission])
+ for(const item of list){
+  if(item.id!==room()||(desk?!pinUnlocked:!registered()||blocked))return
+  try{
+   const url=item.url
+   if(!/^data:[^,]*;base64,/i.test(url)&&!/^https:\/\/api\.qrserver\.com\//.test(url))throw Error()
+   const blob=await (await fetch(url)).blob()
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(blob)
+   const ext=({jpeg:'jpg','x-m4a':'m4a'})[blob.type.split('/')[1]]||blob.type.split('/')[1]?.split(';')[0]||'bin'
+   a.download=item.name?.replace(/[\\/]/g,'_')||'YaroChat-'+item.key+'.'+ext
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+  }catch{alert(label('Download failed','डाउनलोड नहीं हुआ','डाउनलोड झाले नाही'));return}
+ }
+}
+save234.id='download234';save234.title='Download';save234.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-6-6 6 6 6-6M4 17v4h16v-4"/></svg>'
+const trash234=btn('',async()=>{
+ const id=room(),patch={}
+ for(const d of chosen){const item=items.get(d);if(item.id!==id)return;patch[item.key]=null}
+ if(!chosen.size||!confirm(label('Delete selected messages?','चुने हुए संदेश हटाएँ?','निवडलेले संदेश हटवायचे?')+' ('+chosen.size+')'))return
+ try{await db.ref(DB_ROOT+'/'+id+'/messages').update(patch);if(id===room())close234.click()}catch{alert('Delete failed')}
+})
+trash234.id='delete234';trash234.title='Delete';trash234.innerHTML=icon('trash')
+const react234=btn('☺',()=>{
+ const d=[...chosen][0],item=items.get(d)
+ close234.click()
+ window.reactMenu(d,item.id,item.key,()=>{window.select234(d);trash234.click()})
+})
+react234.title='React'
+function mediaFile(item){
+ const match=/^data:([^;,]+)[^,]*;base64,(.*)$/i.exec(item.url)
+ if(!match)throw Error('Download this item first')
+ const type=match[1],ext=type.split('/')[1]?.replace(/^jpeg$/,'jpg')||'bin'
+ const raw=atob(match[2]),data=new Uint8Array(raw.length)
+ for(let i=0;i<raw.length;i++)data[i]=raw.charCodeAt(i)
+ return new File([data],item.name||'YaroChat-'+item.key+'.'+ext,{type})
+}
+function share235(list){
+ if(!list.length||list.some(x=>x.id!==room())||(desk?!pinUnlocked:blocked||!registered()))return
+ const denied=list.find(x=>x.url&&!desk&&!access[x.permission])
+ if(denied)return requests([denied.permission])
+ const text=list.map(x=>x.text).filter(Boolean).join('\n')
+ const payload={}
+ if(text)payload.text=text
+ try{
+  const files=list.filter(x=>x.url).map(mediaFile)
+  if(files.length)payload.files=files
+  if(navigator.share&&(!navigator.canShare||navigator.canShare(payload))){
+   navigator.share(payload).then(()=>close234.click()).catch(e=>{if(e.name!=='AbortError')fallback()})
+   return
+  }
+ }catch{}
+ fallback()
+ function fallback(){
+  const box=sheetBox(label('Share','शेयर करें','शेअर करा'))
+  if(text){
+   choice(box,'WhatsApp · Text',()=>window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener,noreferrer'))
+   choice(box,label('Copy text','टेक्स्ट कॉपी करें','मजकूर कॉपी करा'),()=>navigator.clipboard.writeText(text))
+  }
+  if(list.some(x=>x.url))choice(box,label('Download to share','डाउनलोड करके शेयर करें','डाउनलोड करून शेअर करा'),()=>downloadItems(list.filter(x=>x.url)))
+  choice(box,'×',()=>{})
+ }
+}
+const shareButton=btn('',()=>share235(rows().filter(d=>chosen.has(d)).map(d=>items.get(d))))
+shareButton.id='share235';shareButton.title='Share';shareButton.setAttribute('aria-label','Share')
+shareButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6-4m-6 7 6 4"/></svg>'
+function view235(url,item){
+ const box=document.createElement('dialog');box.className='view235'
+ const image=document.createElement('img');image.src=url;image.alt='Photo'
+ const controls=document.createElement('div')
+ const exit=btn('×',()=>box.close())
+ const zoom=btn('＋',()=>{image.classList.toggle('zoom235');zoom.textContent=image.classList.contains('zoom235')?'−':'＋'})
+ image.onclick=()=>zoom.click()
+ controls.append(exit,zoom)
+ if(item){
+  const dl=btn('',()=>{box.close();downloadItems([item])})
+  dl.title='Download';dl.innerHTML=save234.innerHTML
+  const sh=btn('',()=>{box.close();share235([item])});sh.title='Share';sh.innerHTML=shareButton.innerHTML
+  controls.append(sh,dl)
+ }
+ const viewport=document.createElement('div');viewport.append(image)
+ box.append(controls,viewport);document.body.append(box);box.onclose=()=>box.remove();box.showModal()
+}
+window.view235=view235
+bar234.append(close234,count234,all234,react234,shareButton,save234,trash234)
+function paint234(){
+ for(const d of chosen)if(!d.isConnected||items.get(d).id!==room())chosen.delete(d)
+ const active=chosen.size>0
+ feed.classList.toggle('picking234',active);bar234.classList.toggle('active',active)
+ react234.hidden=chosen.size!==1;count234.textContent=chosen.size
+ all234.textContent=label('Select all','सभी चुनें','सर्व निवडा')
+ save234.hidden=![...chosen].some(d=>items.get(d).url)
+ for(const d of feed.querySelectorAll('.msg[data-key234]')){
+  d.classList.toggle('picked234',chosen.has(d))
+  d.querySelector('.box234').checked=chosen.has(d)
+ }
+}
+window.clear234=()=>close234.click()
+window.select234=d=>{
+ if(!d.isConnected||!items.has(d))return
+ if(desk&&selectMode)$('sel-cancel-btn').click()
+ chosen.add(d);paint234()
+}
+new MutationObserver(()=>{if(chosen.size)paint234()}).observe($('msg-stream')||feed,{childList:true})
+window.setup234=(d,id,key,m)=>{
+ d.dataset.key234=key
+ const photo=d.querySelector('.media-img'),file=d.querySelector('a[download]'),audio=d.querySelector('audio')
+ const url=photo?.src||file?.href||audio?.src
+ const text=[d.querySelector('.msg-head>div')?.textContent??(m.text?d.firstElementChild?.textContent:''),d.querySelector('a[href*="google.com/maps"]')?.href].filter(Boolean).join(' ')
+ items.set(d,{id,key,url,text,name:file?.download,permission:photo?'photo':file?'file':'audio'})
+ const box=document.createElement('input');box.type='checkbox';box.className='box234';box.setAttribute('aria-label','Select')
+ d.append(box)
+ if(url){
+  d.classList.add('asset234')
+  if(photo){
+   photo.onclick=()=>view235(url,items.get(d));photo.draggable=false;d.classList.add('photo234')
+   if(!m.text)d.classList.add('bare234')
+  }
+  if(file){
+   file.removeAttribute('href');file.removeAttribute('download');file.tabIndex=0
+   file.onclick=()=>window.select234(d)
+   if(/^data:(video|audio)\//i.test(url)){
+    const player=document.createElement(url.startsWith('data:video/')?'video':'audio')
+    player.controls=true;player.preload='metadata';player.src=url;player.playsInline=true;file.before(player)
+   }
+  }
+ }
+ {
+  let timer
+  const stop=()=>clearTimeout(timer)
+  d.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)timer=setTimeout(()=>{ignoreUntil=Date.now()+1500;window.select234(d)},500)})
+  for(const k of ['pointerup','pointercancel','pointerleave'])d.addEventListener(k,stop)
+ }
+ let ignoreUntil=0
+ d.addEventListener('pointerdown',()=>{ignoreUntil=0})
+ d.addEventListener('contextmenu',()=>{ignoreUntil=Date.now()+700})
+ d.addEventListener('touchend',()=>{if(d.classList.contains('held234')){ignoreUntil=Date.now()+700;d.classList.remove('held234')}})
+ d.addEventListener('click',e=>{
+  if(!chosen.size)return
+  if(e.target.tagName==='A')e.preventDefault()
+  e.stopImmediatePropagation()
+  if(Date.now()<ignoreUntil)return
+  if(chosen.has(d))chosen.delete(d);else chosen.add(d)
+  paint234()
+ },true)
+}
+$('att-loc').onclick=async()=>{
+ $('attach-sheet').classList.remove('open')
+ if(!desk&&!access.location)return requests(['location'])
+ const id=room(),allowed=()=>room()===id&&(desk?pinUnlocked:registered()&&!blocked&&access.location)
+ if(!id||!allowed())return
+ if(!confirm(label('Send your current location once?','अभी की लोकेशन एक बार भेजें?','आत्ताचे स्थान एकदा पाठवायचे?')))return
+ const b=$('att-loc');b.disabled=true
+ try{
+  const pos=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:true,maximumAge:0,timeout:20000}))
+  if(!allowed())return
+  const {latitude,longitude,accuracy}=pos.coords
+  const text=label('Current location','वर्तमान लोकेशन','सध्याचे स्थान')+' · ±'+Math.ceil(accuracy)+' m'
+  const ref=db.ref(DB_ROOT+'/'+id),now=Date.now()
+  const msg={type:'location',lat:latitude.toFixed(7),lng:longitude.toFixed(7),text,senderRole:desk?'admin':'visitor',visitorName:desk?'yeskpn.in':store.name,timed:true,createdAt:now}
+  await ref.update({['messages/'+ref.child('messages').push().key]:msg,'meta/lastMessage':text,'meta/updatedAt':now})
+ }catch{alert(label('Location not sent. Check GPS and permissions.','लोकेशन नहीं गई। GPS और अनुमति जाँचें।','स्थान पाठवले नाही. GPS आणि परवानगी तपासा.'))}
+ finally{b.disabled=!desk&&blocked}
+}
+})();
+let busy=false
+window.recordNote=async()=>{
+ if(busy||!room())return
+ busy=true
+ const target=room(),bar=$('rec-bar'),valid=()=>room()===target&&(desk?pinUnlocked:access.audio&&!blocked)
+ let stream,ctx,int,url,recorder,save=false,parts=[],seconds=0
+ const player=new Audio()
+ function silence(){player.pause();if(url)URL.revokeObjectURL(url);url=null}
+ function clean(){
+  clearInterval(int);silence();stream?.getTracks().forEach(t=>t.stop());ctx?.close()
+  window.removeEventListener('pagehide',discard);bar.classList.remove('recordNow','open');bar.replaceChildren();busy=false
+ }
+ function discard(){save=false;if(recorder&&recorder.state!=='inactive')recorder.stop();else clean()}
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+  if(!valid())return clean()
+  recorder=new MediaRecorder(stream,{audioBitsPerSecond:48000})
+  const time=document.createElement('strong'),wave=document.createElement('canvas'),g=wave.getContext('2d')
+  wave.height=60;wave.width=480;time.textContent='0:00'
+  const trash=btn('',discard),submit=btn('',()=>{save=true;recorder.stop()})
+  trash.innerHTML=icon('trash');trash.title='Delete';trash.style.color='#ef4461';submit.innerHTML=icon('send');submit.title='Send'
+  const listen=btn('▶',()=>{if(!player.paused)return player.pause();silence();url=URL.createObjectURL(new Blob(parts,{type:recorder.mimeType}));player.src=url;player.play().catch(()=>alert('Preview unavailable'))})
+  listen.hidden=true;listen.title='Play';player.onplay=()=>listen.textContent='Ⅱ';player.onpause=()=>listen.textContent='▶'
+  const pause=btn('Ⅱ  Pause',()=>{
+   silence()
+   if(recorder.state==='recording'){recorder.pause();recorder.requestData();pause.textContent='●  Resume';listen.hidden=false}
+   else if(seconds<90){recorder.resume();pause.textContent='Ⅱ  Pause';listen.hidden=true}
+  })
+  const top=document.createElement('div');top.className='recTop';top.append(listen,wave,time)
+  bar.replaceChildren(top,trash,pause,submit);bar.classList.add('recordNow')
+  recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
+  recorder.onstop=()=>{
+   clean()
+   if(!save||!parts.length||!valid())return
+   const r=new FileReader()
+   r.onload=()=>{if(!valid())return;pendingAudio=r.result
+    const aud=$('prev-aud')||$('preview-audio');aud.src=pendingAudio;aud.style.display='block';pName.textContent='Voice'
+    if(desk)pBar.classList.add('open');else pBar.style.display='flex'
+    syncActionBtn();send()
+   }
+   r.readAsDataURL(new Blob(parts,{type:recorder.mimeType}))
+  }
+  ctx=new AudioContext();const analyser=ctx.createAnalyser();ctx.createMediaStreamSource(stream).connect(analyser)
+  const data=new Uint8Array(analyser.fftSize),history=Array(80).fill(2)
+  recorder.start(500);window.addEventListener('pagehide',discard)
+  let last=performance.now()
+  int=setInterval(()=>{
+   if(!valid())return discard()
+   const now=performance.now(),dt=now-last;last=now
+   if(recorder.state!=='recording')return
+   seconds+=dt/1000
+   time.textContent=Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')
+   if(seconds>=90){pause.click();pause.disabled=true;pause.textContent='90s';return}
+   analyser.getByteTimeDomainData(data);history.shift();history.push(Math.min(56,Math.max(...data)-Math.min(...data)+2))
+   g.clearRect(0,0,480,60);g.fillStyle='#18ab87';history.forEach((h,i)=>g.fillRect(i*6,30-h/2,4,h))
+  },80)
+ }catch(e){clean();alert('Microphone unavailable / माइक की अनुमति जाँचें')}
+}
+const picker=$(desk?'img-inp':'img-input');picker.multiple=true
+const camera235=$(desk?'cam-inp':'cam-input')
+picker.onchange=camera235.onchange=e=>prepare235(e.target)
+async function prepare235(picker){
+ const files=Array.from(picker.files),target=room();picker.value=''
+ if(!files.length)return
+ if(files.length>10||files.some(f=>!f.type.startsWith('image/')||f.size>15000000))return alert('अधिकतम 10 फोटो · 15 MB each')
+ if(pendingFile||pendingAudio||pendingImg)return alert('पहले पिछला अटैचमेंट हटाएँ / Clear previous attachment')
+ const box=sheetBox('Photos · '+files.length),gallery=document.createElement('div'),caption=document.createElement('input')
+ gallery.className='ycGallery';caption.placeholder='Add a caption…';caption.value=input.value
+ box.append(gallery,caption);const items=[]
+ const remove=btn('',()=>{items.filter(i=>i.skip).forEach(i=>i.el.remove());for(let i=items.length-1;i>=0;i--)if(items[i].skip)items.splice(i,1);refresh()})
+ remove.innerHTML=icon('trash');remove.title='Delete'
+ const go=btn('',async()=>{
+  go.disabled=remove.disabled=caption.disabled=true;gallery.inert=true
+  while(items.length&&box.open&&room()===target){
+   const ok=await send({imageUrl:items[0].data,text:caption.value})
+   if(!ok)break
+   items.shift().el.remove();caption.value='';input.value='';refresh()
+  }
+  if(!items.length||room()!==target)box.close()
+  go.disabled=remove.disabled=caption.disabled=false;gallery.inert=false
+ })
+ function refresh(){let n=0;items.forEach(i=>{i.el.dataset.num=i.skip?'×':++n;i.el.style.opacity=i.skip?.4:1});go.textContent='➤ Send · '+n;go.disabled=!n||n!==items.length;remove.disabled=n===items.length;if(!items.length)box.close()}
+ try{
+  for(const f of files){
+   if(!box.open)return
+   let im
+   try{im=await createImageBitmap(f)}catch{
+    const url=URL.createObjectURL(f)
+    try{im=new Image();im.src=url;await im.decode()}finally{URL.revokeObjectURL(url)}
+   }
+   const c=document.createElement('canvas'),ratio=Math.min(1,1600/Math.max(im.width,im.height))
+   c.width=im.width*ratio;c.height=im.height*ratio;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close?.()
+   let quality=.86,data=c.toDataURL('image/jpeg',quality);while(data.length>950000&&quality>.31){quality-=.1;data=c.toDataURL('image/jpeg',quality)}
+   const el=btn('',()=>{item.skip=!item.skip;refresh()}),item={data,el}
+   el.style.backgroundImage='url('+data+')';items.push(item);gallery.append(el);refresh()
+  }
+  const preview=btn(label('View','देखें','पहा'),()=>window.view235(items.find(i=>!i.skip)?.data||items[0].data))
+  box.append(btn('Cancel',()=>box.close()),preview,remove,go)
+ }catch{box.close();alert('Photo could not be opened')}
+}
+const reactions=['👍','❤️','😂','😮','😢','🙏','🎉']
+window.paintReaction=(node,m)=>{
+ if(!node)return
+ let tag=node.querySelector('.reactTag')
+ if(!tag){tag=document.createElement('div');tag.className='reactTag';node.append(tag)}
+ tag.textContent=[m?.reactions?.visitor,m?.reactions?.admin].filter(v=>reactions.includes(v)).join(' ')
+}
+window.reactMenu=(d,id,key,del)=>{
+ document.querySelector('.ycReact')?.remove()
+ const pop=document.createElement('div');pop.className='ycReact';document.body.append(pop);d.classList.add('selected')
+ const close=()=>{pop.remove();d.classList.remove('selected');document.removeEventListener('pointerdown',outside,true)}
+ const outside=e=>{if(!pop.contains(e.target))close()}
+ document.addEventListener('pointerdown',outside,true)
+ for(const x of reactions)pop.append(btn(x,async()=>{
+  close();if(room()!==id)return
+  try{await db.ref(DB_ROOT+'/'+id+'/messages/'+key+'/reactions/'+(desk?'admin':'visitor')).transaction(old=>old===x?null:x)}catch{alert('Reaction unavailable')}
+ }))
+ const trash=btn('',()=>{close();if(room()===id)del()});trash.title='Delete';trash.innerHTML=icon('trash');pop.append(trash)
+ pop.style.top=Math.min(innerHeight-58,Math.max(6,d.getBoundingClientRect().top-54))+'px'
+}
+if(desk&&window.visualViewport){
+ const fit=()=>{if(visualViewport.scale===1)$('app').style.height=visualViewport.height+'px'}
+ visualViewport.addEventListener('resize',fit);fit()
+}
+const clear=$('clear-media')||$('clear-prev')
+clear.innerHTML=icon('trash');clear.title='Delete'
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false)})
+
+})();
+;
+const isDesk236=!!document.getElementById('reply-inp')
+const lang236=(en,hi,mr)=>({hi,mr})[String(isDesk236?prefs.lang:store.lang).slice(0,2)]||en
+async function api236(action,fields={}){
+ const user=isDesk236?auth.currentUser:guestAuth.currentUser
+ if(!user||(isDesk236&&!pinUnlocked))throw Error('Sign in required')
+ const token=await user.getIdToken()
+ let res
+ try{res=await fetch('https://us-central1-yarochat-live.cloudfunctions.net/yaro236',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({...fields,action}),signal:AbortSignal.timeout(40000)})}catch{}
+ if(!res||res.status===404)throw Error(lang236('Server unavailable. Please contact support.','सर्वर उपलब्ध नहीं है। सहायता से संपर्क करें।','सर्व्हर उपलब्ध नाही. मदतीसाठी संपर्क करा.'))
+ const data=await res.json().catch(()=>({}))
+ if(!res.ok)throw Error(data.error||'Service unavailable')
+ return data
+}
+const stamp236=ms=>new Date(Number(ms)).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})
+function time236(node,ms){
+ if(!Number(ms))return
+ const t=document.createElement('time');t.className='time236';t.textContent=stamp236(ms)
+ node.append(t)
+}
+function stopPush236(){
+ if(!alerts24())return
+ localStorage.removeItem(alertKey24)
+ navigator.serviceWorker.getRegistration('./').then(async r=>{if(r?.scope===new URL('./',location.href).href)await (await r.pushManager.getSubscription())?.unsubscribe()}).catch(()=>{})
+}
+async function push236(on){
+ const sw=await navigator.serviceWorker.register('./notify-sw.js');await navigator.serviceWorker.ready
+ let sub=await sw.pushManager.getSubscription()
+ if(!on){
+  if(sub){await api236('unsubscribe',{subscription:sub}).catch(()=>{});await sub.unsubscribe()}
+  return
+ }
+ const {key}=await api236('pushKey')
+ if(!key)throw Error('Push service unavailable')
+ if(!sub)sub=await sw.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
+ await api236('subscribe',{subscription:sub,version:'2.3.6'})
+}
+let alertAt236=0
+document.addEventListener('visibilitychange',()=>{
+ alertAt236=Date.now()+1000
+ if(document.hidden&&window.speechSynthesis?.speaking)speechSynthesis.cancel()
+})
+function callUI236(){
+ const get=id=>document.getElementById(id)
+ const panel=get('call-screen')||get('vc-full'),video=get('remote-video')||get('vc-remote')
+ const mini=get('call-minimize-btn')||get('vc-min')
+ const tag='yaro-active-236-'+(isDesk236?'admin':'live')
+ const full=()=>isDesk236?panel.classList.contains('open'):panel.style.display==='flex'
+ const bubble=document.createElement('button');bubble.type='button';bubble.className='bubble236';bubble.hidden=true
+ const preview=document.createElement('video');preview.autoplay=preview.playsInline=preview.muted=true
+ const caption=document.createElement('span');caption.textContent='☎  ↗'
+ bubble.append(preview,caption);document.body.append(bubble)
+ let active=false,voice=false
+ const valid=()=>active&&(!isDesk236||pinUnlocked)
+ function clear(){if(navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(async r=>{for(const n of await r.getNotifications({tag}))n.close()}).catch(()=>{})}
+ function refresh(){
+  bubble.hidden=!valid()||full()
+  preview.hidden=voice
+  const source=bubble.hidden||voice?null:video.srcObject
+  if(source!==preview.srcObject)preview.srcObject=source
+  bubble.title=lang236('Return to call','कॉल पर लौटें','कॉलवर परत जा')
+  caption.textContent='☎ '+(voice?bubble.title:'')+' ↗'
+ }
+ const restore=()=>{
+  if(!valid())return
+  if(isDesk236){closePop();panel.classList.add('open')}else panel.style.display='flex'
+  if(document.pictureInPictureElement===video)document.exitPictureInPicture().catch(()=>{})
+  refresh();clear()
+ }
+ bubble.onclick=restore
+ window.callState236=(on,audio=false)=>{
+  active=on;voice=audio
+  if(!active){clear();if(document.pictureInPictureElement===video)document.exitPictureInPicture().catch(()=>{})}
+  refresh()
+ }
+ video.addEventListener('loadedmetadata',refresh)
+ video.addEventListener('enterpictureinpicture',()=>bubble.hidden=true)
+ video.addEventListener('leavepictureinpicture',()=>{if(!document.hidden)restore();else refresh()})
+ mini.addEventListener('click',()=>{
+  refresh()
+  if(valid()&&!voice&&document.pictureInPictureEnabled&&video.readyState>=2&&video.requestPictureInPicture)video.requestPictureInPicture().catch(refresh)
+ })
+ new MutationObserver(refresh).observe(panel,{attributes:true,attributeFilter:['style','class']})
+ document.addEventListener('visibilitychange',async()=>{
+  if(!document.hidden){clear();refresh();return}
+  if(!valid()||!alerts24())return
+  try{const reg=await navigator.serviceWorker.ready
+   if(document.hidden&&valid())await reg.showNotification('YaroChat',{body:lang236('Return to call','कॉल पर लौटें','कॉलवर परत जा'),tag,silent:true,requireInteraction:true,icon:'./yarochat-192.png',data:{restore:true}})
+  }catch{}
+ })
+ navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.restore)restore()})
+ for(const id of ['vc-accept','vc-decline','vc-end','accept-call-btn','decline-call-btn','end-call-btn']){
+  const b=get(id);if(!b)continue
+  const accept=id.includes('accept')
+  b.setAttribute('aria-label',accept?'Answer':'End call')
+  b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" style="transform:rotate('+(accept?0:135)+'deg)"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 3-5 2Q5 18 3 7Q2 3 5 3Z"/></svg>'
+  b.classList.add(accept?'answer236':'end236')
+ }
+}
+callUI236()
+async function groups236(id){
+ const box=sheetBox(lang236('Contacts & groups','संपर्क और ग्रुप','संपर्क आणि गट'));box.classList.add('g236')
+ const el=(tag,text='',parent=box)=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+ const btn=(s,fn)=>choice(box,s,fn)
+ btn('× Close',()=>{})
+ el('p',lang236('Admin can read all group messages and photos. Phone numbers are not verified.','एडमिन ग्रुप के सभी संदेश और फोटो देख सकते हैं। नंबर सत्यापित नहीं हैं।','ॲडमिन सर्व संदेश आणि फोटो पाहू शकतात. क्रमांक सत्यापित नाहीत.')).className='notice236'
+ try{
+ if(!id){
+ if(!isDesk236){
+ const title=el('input'),nums=el('input');title.placeholder='Chat name';nums.placeholder='1–4 mobile numbers, comma separated'
+ btn('Agree & request · सहमत हूँ, अनुरोध भेजें',async()=>{await api236('request',{phones:nums.value.split(',').map(x=>x.trim()),title:title.value,consent:true});groups236()})
+ }
+ const {list}=await api236('list')
+ if(!list.length)el('p','No groups · कोई ग्रुप नहीं')
+ const counts={}
+ for(const g of list)if(g.state==='active')for(const p of g.people||[])counts[p.uid]=(counts[p.uid]||0)+1
+ for(const g of list){
+ el('h4',g.title+' · '+g.state)
+ if(g.people)el('p',g.people.map(p=>p.name+' '+p.phone+' ('+(counts[p.uid]||0)+' groups)').join(', ')+' · '+g.phones.join(', '))
+ const run=(action,extra={})=>async()=>{await api236(action,{id:g.id,...extra});groups236()}
+ if(isDesk236&&g.state==='pending')btn('Approve · मंज़ूरी',async()=>{
+ const a=await api236('approve',{id:g.id})
+ if(confirm('Verify recipients before approval\n'+a.people.map(p=>p.slice(1).join(' · ')).join('\n')))await run('approve',{ticket:a.ticket})()
+ else groups236()
+ })
+ if(isDesk236&&g.state!=='closed')btn('Revoke · बंद करें',run('revoke'))
+ if(g.state==='active'){
+ if(!isDesk236&&!g.accepted)btn('Agree & join · सहमत हूँ, जुड़ें',run('join',{consent:true}))
+ else if(g.ready||isDesk236)btn('Open · खोलें',()=>groups236(g.id))
+ else el('p','Waiting for members · सदस्यों की सहमति बाकी')
+ }
+ }
+ }else{
+ btn('← Groups',()=>groups236())
+ const main=el('main'),input=el('textarea'),file=el('input')
+ input.placeholder='Message';file.type='file';file.accept='image/*'
+ btn('Send · भेजें',async()=>{
+ let photo=''
+ if(file.files.length){
+ const b=await createImageBitmap(file.files[0]),c=document.createElement('canvas'),k=Math.min(1,720/Math.max(b.width,b.height))
+ c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close();photo=c.toDataURL('image/jpeg',.68)
+ }
+ await api236('post',{id,text:input.value,photo});groups236(id)
+ })
+ async function draw(){
+ const {messages}=await api236('read',{id})
+ if(!box.open)return
+ const bottom=main.scrollHeight-main.scrollTop-main.clientHeight<30
+ main.replaceChildren()
+ for(const m of messages){const n=el('div',m.from+' · '+stamp236(m.at),main);n.className='post236';el('p',m.text,n);if(m.photo)el('img','',n).src=m.photo}
+ if(bottom)main.scrollTop=main.scrollHeight
+ setTimeout(()=>{if(box.open)draw().catch(()=>box.close())},6000)
+ }
+ await draw()
+ }
+ }catch(e){el('p',e.message)}
+}
+const by236=id=>document.getElementById('reg-'+id)
+const checks236=document.querySelector('.reg-checks'),card236=document.createElement('details')
+card236.id='consent236';checks236.before(card236)
+card236.innerHTML='<summary></summary><button type="button" id="all236"></button>'
+card236.append(checks236)
+const list236=[...checks236.querySelectorAll('input')]
+const otp236=by236('email-otp-slot'),code236=by236('email-otp'),mail236=by236('email')
+otp236.id='otp236';otp236.className='';otp236.hidden=true;code236.autocomplete='one-time-code';code236.placeholder='OTP'
+by236('extra').before(mail236.closest('.reg-field'));card236.after(otp236)
+by236('name').required=mail236.required=true
+let sent236=''
+function labels236(){
+ const L=lang236
+ card236.firstChild.textContent=L('Accept terms & data use','शर्तें और डेटा उपयोग स्वीकार करें','अटी आणि डेटा वापर स्वीकारा')+' · '+list236.filter(x=>x.checked).length+'/3'
+ document.getElementById('all236').textContent=L('Accept all 3','तीनों स्वीकार करें','तिन्ही स्वीकारा')
+ by236('submit-btn').textContent=sent236?L('Verify OTP & chat','OTP जाँचें और चैट करें','OTP तपासा आणि चॅट करा'):L('Send email OTP','ईमेल OTP भेजें','ईमेल OTP पाठवा')
+ by236('send-email-otp').textContent=L('Resend','फिर भेजें','पुन्हा पाठवा')
+}
+for(const x of list236)x.oninvalid=()=>card236.open=true
+checks236.onchange=labels236
+document.getElementById('all236').onclick=()=>{list236.forEach(x=>x.checked=true);labels236()}
+for(const key of ['audio','video']){
+ const b=document.createElement('button');b.type='button';b.textContent=key==='audio'?'🎙 Mic · Optional':'📷 Camera · Optional';card236.append(b)
+ b.onclick=async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({[key]:true});stream.getTracks().forEach(t=>t.stop());b.textContent+=' ✓';b.disabled=true}catch{alert('Permission unavailable · अनुमति नहीं मिली')}}
+}
+const reset236=()=>{sent236='';otp236.hidden=true;code236.value='';labels236()}
+mail236.oninput=reset236
+by236('send-email-otp').onclick=async()=>{
+ const btn=by236('send-email-otp')
+ if(!list236.every(x=>x.checked)){card236.open=true;return}
+ btn.disabled=true
+ try{await api236('send',{email:sent236,consent:true});code236.value='';by236('err').textContent='OTP sent';code236.focus()}catch(e){by236('err').textContent=e.message}finally{btn.disabled=false}
+}
+document.addEventListener('click',()=>setTimeout(labels236,0))
+labels236()
+async function otpFlow236(email){
+ try{
+ if(!guestAuth.currentUser)await guestAuth.signInAnonymously()
+ if(sent236!==email){
+ const result=await api236('send',{email,consent:true})
+ if(result.verified)return true
+ sent236=email;otp236.hidden=false;labels236();code236.focus();return false
+ }
+ return (await api236('verify',{email,code:code236.value,consent:true})).verified
+ }catch(e){by236('err').textContent=e.message;return false}
+}
+
+</script>
+</body>
+</html>

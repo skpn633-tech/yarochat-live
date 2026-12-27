@@ -1579,6 +1579,17 @@ async function check(manual){
  try{
  const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
  const data=await res.json()
+ const crossRelease236=data.nextPath==='v2.3.6/' && data.ready===true
+ if(crossRelease236){
+ let b=document.getElementById('upgrade236')
+ if(!b){
+ b=document.createElement('button');b.id='upgrade236';b.textContent='↓ YaroChat v2.3.6 · Update'
+ b.style.cssText='position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:99999;background:#093eca;color:white;font-weight:bold;padding:12px;border-radius:24px;border:none;white-space:nowrap'
+ b.onclick=()=>{if(confirm('नया संस्करण खोलें? पुरानी चैट पुराने पते पर रहेगी। / Open new version? Your old chats stay here.'))location.assign('./v2.3.6/')}
+ document.body.append(b)}
+ if(manual)b.click()
+ return
+ }
  if(data.version!==version&&/^\d+\.\d+\.\d+$/.test(data.version)){
  update.textContent='↓ Download update · '+data.version
  trigger.title='Update '+data.version;trigger.classList.add('hasUpdate');if(manual&&confirm('अपडेट डाउनलोड करके पेज फिर खोलें? / Reload '+data.version+'?')){const u=new URL(location.href);u.searchParams.set('release',data.version);location.replace(u)}
