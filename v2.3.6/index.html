@@ -297,7 +297,7 @@ body #att-scan.ycHide{display:none!important}
 #preview-name{min-width:0}
 
 #reg-gate.restoring .reg-shell{display:none}
-.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.7';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
+.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.8';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
 body .version23{font-size:12px;flex:none}
 body #v-menu{width:min(222px,66vw)!important;max-height:min(80dvh,calc(100dvh - 85px))!important;padding:5px!important;border-radius:15px!important}
 body #v-menu>button{font-size:16px!important;line-height:1.35!important;padding:9px 11px!important;min-height:43px;overflow-wrap:anywhere}
@@ -412,6 +412,16 @@ body .hdr-actions #hdr-phone-btn,body .hdr-actions #hdr-video-btn{color:#09854e!
 #otp236 .cells236:focus-within .next236{outline:2px solid #00816d}
 #otp236 .cells236 input{position:absolute;inset:0;opacity:.01;width:100%;height:100%;padding:0;cursor:text;font-size:18px}
 #otp236 button{font-size:14px}
+.panel238{width:min(92vw,390px);max-height:86dvh;padding:17px;overflow-wrap:anywhere}
+.panel238 article{padding:13px 0;border-top:1px solid #81948644;margin-top:13px}
+.panel238 input:not([type=checkbox]),.panel238 textarea{width:100%;border:1px solid #78958875;font:inherit;font-size:16px;padding:11px;margin:5px 0;border-radius:10px;background:var(--card);color:inherit}
+.panel238 p{line-height:1.5;font-size:14px;margin:10px 0}
+.panel238 button{padding:11px 8px;font-size:15px}
+button.upgrade238{position:absolute;z-index:8;top:74px;left:12px;width:auto;background:#008268;color:white;border:0;border-radius:20px;padding:12px;margin:0}
+button.upgrade238[hidden]{display:none!important}
+#vc-full:has(#vc-local.ycHide) #vc-local-wrapper,#call-screen:has(#local-video.ycHide) #local-video-wrapper{display:none}
+.panel238 .peerlog{max-height:37dvh;overflow:auto}
+.panel238 .peerlog p{border-radius:12px;background:#00795718;padding:9px;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -884,7 +894,7 @@ body .hdr-actions #hdr-phone-btn,body .hdr-actions #hdr-video-btn{color:#09854e!
       }
       const loading=document.createElement('button')
       loading.className='reg-primary-btn'
-      loading.textContent='YaroChat · v2.3.7 …'
+      loading.textContent='YaroChat · v2.3.8 …'
       loading.onclick=()=>location.reload()
       gate.prepend(loading);gate.classList.add('restoring')
       const retry=()=>loading.textContent='फिर कोशिश करें · Retry ↻'
@@ -1039,7 +1049,7 @@ body .hdr-actions #hdr-phone-btn,body .hdr-actions #hdr-video-btn{color:#09854e!
     document.getElementById("m-clear").onclick = async () => { vMenu.classList.remove("open"); if(!confirm("सभी संदेश हटाएँ? / Delete all messages?"))return; try { await db.ref(`${DB_ROOT}/${getRoomId()}/messages`).remove(); document.getElementById("msg-stream").innerHTML = ""; setBanner("Cleared", "ok"); } catch (e) { setBanner("Delete failed: " + e.message, "err"); } };
     document.getElementById("m-backup").onclick = () => { vMenu.classList.remove("open"); const rows = [...document.querySelectorAll("#msg-stream .msg")].map((el) => el.innerText); const blob = new Blob([JSON.stringify({ room:getRoomId(), name:store.name, phone:store.phone, email:store.email, address:store.address, location:store.location, messages:rows }, null, 2)], { type:"application/json" }); const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = `${getRoomId()}-backup.json`; a.click(); URL.revokeObjectURL(u); };
     document.getElementById("m-keep").onclick = () => { vMenu.classList.remove("open"); sendMsg({ text:"Request: Keep chat permanently." }); };
-    document.getElementById("m-site").onclick = () => window.open("https://www.yeskpn.in", "_blank", "noopener");
+document.getElementById("m-site").onclick =()=>{vMenu.classList.remove('open');sites238()};
     document.getElementById("m-autofill").onclick = () => { const box = document.getElementById("autofill-list"); box.innerHTML = ""; ["Hi, I need support.", "Please share today's offers.", "Payment screenshot attached."].forEach((t) => { const b = document.createElement("button"); b.type="button"; b.className="autofill-item"; b.textContent=t; b.onclick=()=>{ msgInp.value=t; document.getElementById("autofill-modal").classList.remove("open"); syncActionBtn(); }; box.appendChild(b); }); document.getElementById("autofill-modal").classList.add("open"); };
     document.getElementById("close-autofill").onclick = () => document.getElementById("autofill-modal").classList.remove("open");
 
@@ -1115,7 +1125,7 @@ body .hdr-actions #hdr-phone-btn,body .hdr-actions #hdr-video-btn{color:#09854e!
       readRef = db.ref(`${DB_ROOT}/${id}/meta/adminReadAt`); readRef.on("value", (s) => { adminReadAt = Number(s.val() || 0); refreshTicks(); });
       msgsRef = db.ref(`${DB_ROOT}/${id}/messages`).limitToLast(100);
       msgsRef.on("child_added", (s) => {
-        const m = s.val(), key = s.key; if (!m || !key) return;
+        const m = s.val(), key = s.key; if (!m || !key) return;if(m.type==='signal238')return;if(m.type==='peer238')return;
         if(m.timed===true)expiry.set(key,m.createdAt);
         if(m.senderRole==="admin"&&m.createdAt>openedAt&&!msgNodes.has(key)){helpDesk.answered();yaro(m.createdAt)}
         const d = document.createElement("div"); d.className = `msg ${m.senderRole === "admin" ? "admin" : "visitor"}`;
@@ -1157,15 +1167,15 @@ body .hdr-actions #hdr-phone-btn,body .hdr-actions #hdr-video-btn{color:#09854e!
       const RTC = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
       let vcPc = null, vcStream = null, vcMode = "user", vcTorch = false, vcSec = 0, vcTimer = null, vcActive = false, vcRef = null, vcCtx = null, vcIv = null;
       const fmt = (n) => `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
-      function setRing(on) { if(!on)clearRing24();else void 0;if(on&&vcIv)return;clearInterval(vcIv);vcIv=null; if (!on) return; const tone = () => { try { vcCtx = vcCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = vcCtx.createOscillator(), g = vcCtx.createGain(); o.frequency.value = 587; g.gain.value = 0.06; o.connect(g); g.connect(vcCtx.destination); o.start(); setTimeout(() => { o.stop(); g.disconnect(); }, 950); } catch {} }; tone(); vcIv = setInterval(tone, 1400); }
+      function setRing(on) { if(!on)clearRing24();else notify24(true);if(on&&vcIv)return;clearInterval(vcIv);vcIv=null; if (!on) return; const tone = () => { try { vcCtx = vcCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = vcCtx.createOscillator(), g = vcCtx.createGain(); o.frequency.value = 587; g.gain.value = 0.06; o.connect(g); g.connect(vcCtx.destination); o.start(); setTimeout(() => { o.stop(); g.disconnect(); }, 950); } catch {} }; tone(); vcIv = setInterval(tone, 1400); }
       async function openCam(voiceOnly) { vcStream?.getTracks().forEach((t) => t.stop()); vcStream = await navigator.mediaDevices.getUserMedia({ video:voiceOnly?false:{ facingMode:vcMode }, audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true} }); document.getElementById("vc-local").srcObject = vcStream; return vcStream; }
       async function runCall(incomingOffer = null,voiceOnly=false) {
-      for(const id of "vc-cam vc-flip vc-torch vc-local".split(" "))document.getElementById(id)?.classList.toggle("ycHide",voiceOnly); if(vcActive||blocked||(!incomingOffer&&!access[voiceOnly?"voice":"video"]))return;
+      for(const id of "vc-cam vc-flip vc-torch vc-local".split(" "))document.getElementById(id)?.classList.toggle("ycHide",voiceOnly); if(current238||vcActive||blocked||(!incomingOffer&&!access[voiceOnly?"voice":"video"]))return;
         setRing(false); vcActive = true; window.callState236(true,voiceOnly); vcRef = db.ref(`${CALL_ROOT}/${getRoomId()}`); document.getElementById("vc-ring").style.display = "none"; document.getElementById("vc-full").style.display = "flex"; document.getElementById("vc-title").textContent = store.name || "Support Desk"; clearInterval(vcTimer); vcSec = 0; document.getElementById("vc-timer").textContent = "00:00"; vcTimer = setInterval(() => { vcSec++; document.getElementById("vc-timer").textContent = fmt(vcSec); }, 1000);
         vcPc = new RTCPeerConnection(RTC); vcPc.ontrack = (e) => { document.getElementById("vc-remote").srcObject = e.streams[0]; };
         try { const s = await openCam(voiceOnly); s.getTracks().forEach((tr) => vcPc.addTrack(tr, s)); } catch (e) { setBanner(e.message, "err");return stopCall(false); }
-        vcPc.onicecandidate = (e) => { if (e.candidate) vcRef.child("visitorCandidates").push(e.candidate.toJSON()); };
-        if (incomingOffer) { await vcPc.setRemoteDescription(new RTCSessionDescription(incomingOffer)); const ans = await vcPc.createAnswer(); await vcPc.setLocalDescription(ans); await vcRef.update({ status:"accepted", answer:{ type:ans.type, sdp:ans.sdp }, updatedAt:Date.now() }); }
+        if(voiceOnly){if(!incomingOffer)reserve238(vcPc,vcStream,false);upgrade238(vcPc,vcStream,document.getElementById('vc-full'),()=>access.video&&!blocked,()=>{for(const id of "vc-cam vc-flip vc-torch vc-local".split(" "))document.getElementById(id)?.classList.remove('ycHide');window.callState236(true,false)},()=>stopCall(true))} vcPc.onicecandidate = (e) => { if (e.candidate) vcRef.child("visitorCandidates").push(e.candidate.toJSON()); };
+        if (incomingOffer) { await vcPc.setRemoteDescription(new RTCSessionDescription(incomingOffer));if(voiceOnly)reserve238(vcPc,vcStream,true); const ans = await vcPc.createAnswer(); await vcPc.setLocalDescription(ans); await vcRef.update({ status:"accepted", answer:{ type:ans.type, sdp:ans.sdp }, updatedAt:Date.now() }); }
         else { const off = await vcPc.createOffer(); await vcPc.setLocalDescription(off); await vcRef.set({ status:"ringing", voiceOnly, from:"visitor", offer:{ type:off.type, sdp:off.sdp }, updatedAt:Date.now() }); }
         vcRef.child("adminCandidates").on("child_added", async (s) => { const c = s.val(); if (c && vcPc) await vcPc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
       }
@@ -1222,7 +1232,7 @@ function choose(){
  }
  draw();dlg.showModal();
 }
-el("share-live").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("YaroChat Live https://skpn633-tech.github.io/yarochat-live/"),"_blank","noopener,noreferrer");
+el("share-live").onclick=()=>{vMenu.classList.remove('open');contacts238()};
 el('choose').onclick=el('chooseMenu').onclick=choose;refresh();
 
 })();
@@ -1243,11 +1253,12 @@ let bellCtx;
 document.addEventListener('pointerdown',()=>{try{bellCtx??=new AudioContext();if(bellCtx.state==='suspended')bellCtx.resume()}catch{}},{passive:true});
 const alertKey24='yc.alerts.live236'
 let ringNotice24=false
-function alerts24(){return 'Notification'in window&&Notification.permission==='granted'&&localStorage.getItem(alertKey24)==='yes'}
+function alerts24(){if(native238)return localStorage.getItem(alertKey24)==='yes';return 'Notification'in window&&Notification.permission==='granted'&&localStorage.getItem(alertKey24)==='yes'}
 function notify24(call){
  if(!document.hidden||!alerts24())return false
  if(call&&ringNotice24)return true
  if(call)ringNotice24=true
+ if(native238)return nativeAction238('alert',{kind:call?'call':'message'})
  navigator.serviceWorker.ready.then(reg=>reg.showNotification('YaroChat live',{
    body:call?'कॉल आ रही है · Incoming call':'यारो चैट',
    icon:'./yarochat-192.png',...(call?{tag:alertKey24,requireInteraction:true,vibrate:[500,300,500,300,500]}:{})
@@ -1257,12 +1268,13 @@ function notify24(call){
 function clearRing24(){
  if(!ringNotice24)return
  ringNotice24=false
+ if(native238)return nativeAction238('alert',{kind:'end'})
  navigator.serviceWorker.ready.then(async reg=>{for(const n of await reg.getNotifications({tag:alertKey24}))n.close()}).catch(()=>{})
 }
 if('serviceWorker'in navigator&&'Notification'in window)navigator.serviceWorker.register('./notify-sw.js').catch(()=>{})
 
 function yaro(sent=Date.now()){
- const now=Date.now();if(document.hidden||now<alertAt236||Math.abs(now-Number(sent))>15000||window.speechSynthesis?.speaking||window.speechSynthesis?.pending||localStorage.getItem(soundKey)==='off')return;alertAt236=now+2200;
+ const now=Date.now();if(document.hidden&&now>=alertAt236&&Math.abs(now-Number(sent))<=15000&&localStorage.getItem(soundKey)!=='off'&&notify24(false))alertAt236=now+2200;if(document.hidden||now<alertAt236||Math.abs(now-Number(sent))>15000||window.speechSynthesis?.speaking||window.speechSynthesis?.pending||localStorage.getItem(soundKey)==='off')return;alertAt236=now+2200;
  function bell(){if(!bellCtx)return;const a=bellCtx.createOscillator(),g=bellCtx.createGain();a.frequency.value=710;g.gain.value=.08;g.gain.exponentialRampToValueAtTime(.001,bellCtx.currentTime+.45);a.connect(g);g.connect(bellCtx.destination);a.start();a.stop(bellCtx.currentTime+.46)}
  if(!window.speechSynthesis)return bell();
  const voice=new SpeechSynthesisUtterance("यारो चैट");voice.lang='hi-IN';voice.onerror=bell;speechSynthesis.speak(voice)
@@ -1275,7 +1287,7 @@ function askExit(){
  const box=sheetBox(tr('Exit YaroChat?','क्या आप बाहर निकलना चाहते हैं?','तुम्हाला बाहेर पडायचे आहे का?'));box.id='exitConfirm235';
  choice(box,'रुकें · Stay',()=>{});
  choice(box,'बाहर निकलें · Exit',()=>{
-   leaving=true;visitorPulse(false);window.dispatchEvent(new Event("yc-stop"));
+   leaving=true;visitorPulse(false);window.dispatchEvent(new Event("yc-stop"));if(native238){nativeAction238('exit');return}
    if(window===top&&history.length>2)history.go(-2);
    else{window.close();setTimeout(()=>{document.body.replaceChildren();const end=sheetBox('YaroChat');end.oncancel=e=>e.preventDefault();choice(end,'फिर खोलें · Open',()=>location.reload())},90)}
  })
@@ -1591,7 +1603,9 @@ function label(en,hi,mr){return ({hi,mr})[language()]||en}
 const add=(id,fn)=>{let b=btn('',fn);b.id=id;b.className='menu-row';menu.append(b);return b}
 const more=add('ycMore',()=>page('more')),settings=add('ycSettings',()=>page('settings')),back=add('ycBack',()=>page('main'))
 add('myDevices236',()=>{menu.classList.remove('open');devices236()}).textContent='Devices · डिवाइस'
-const group=add('ycGroup',()=>{menu.classList.remove('open');groups236()})
+add('sites238',()=>{menu.classList.remove('open');sites238()}).textContent=label('Websites & videos','वेबसाइट और वीडियो','वेबसाइट आणि व्हिडिओ')
+add('contacts238',()=>{menu.classList.remove('open');contacts238()}).textContent=label('Contacts & share','संपर्क और शेयर','संपर्क आणि शेअर')
+const group=add('ycGroup',()=>{menu.classList.remove('open');people238()})
 const logout24=add('logout24',()=>{
  if(confirm(label('Sign out? Guest chats cannot be restored by phone alone.','क्या वाकई साइन आउट करना चाहते हैं? केवल नंबर से पुरानी चैट वापस नहीं मिलेगी।','साइन आउट करायचे? फक्त नंबरवरून जुने चॅट परत मिळणार नाही.')))leaveLive()
 })
@@ -1602,12 +1616,12 @@ const full235=add('full235',async()=>{
  catch{alert(label('Install from the browser menu for full screen','पूरी स्क्रीन के लिए ब्राउज़र मेन्यू से ऐप इंस्टॉल करें','पूर्ण स्क्रीनसाठी ब्राउझर मेनूमधून अ‍ॅप इन्स्टॉल करा'))}
 })
 menu.append(full235,logout24)
-const version='2.3.7',update=add('ycUpdate',()=>check(true))
-let apkVersion='2.3.7',lastTouch237=0,loading237=false
+const version='2.3.8',update=add('ycUpdate',()=>check(true))
+let apkVersion='2.3.8',lastTouch237=0,loading237=false
 const valid237=v=>typeof v==='string'&&/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(v)
 const apkBtn237=desk?null:add('apk237',()=>{
  const link=document.createElement('a')
- link.href='./YaroChat-Live-'+apkVersion+'.apk';link.download='YaroChat-Live-'+apkVersion+'.apk';link.click()
+ if(native238)return open238(base238+'YaroChat-Live-'+apkVersion+'.apk');link.href='./YaroChat-Live-'+apkVersion+'.apk';link.download='YaroChat-Live-'+apkVersion+'.apk';link.click()
 })
 function apkLabel237(){if(apkBtn237)apkBtn237.textContent='↓ Live APK · v'+apkVersion}
 apkLabel237()
@@ -1653,22 +1667,24 @@ update.textContent='YaroChat '+version+'  ↻'
 window.addEventListener('pageshow',()=>check(false,true))
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false,true)})
 setInterval(()=>{if(!document.hidden)check(false)},300000)
-const root='logout24 full235 requestQueue act-info act-select m-profile m-search requestAccess myDevices236 ycGroup ycSettings ycMore ycExit'.split(' ')
+const root='logout24 full235 requestQueue act-info act-select m-profile m-search requestAccess myDevices236 contacts238 ycGroup ycSettings ycMore ycExit'.split(' ')
+window.alertReady238=enabled=>{if(enabled)localStorage.setItem(alertKey24,'yes');else localStorage.removeItem(alertKey24);page('settings')}
 const alertBtn24=add('alerts24',async()=>{
+ if(native238){if(alerts24()){clearRing24();window.alertReady238(false)}else nativeAction238('enableAlerts');return}
  if(alerts24()){await push236(false).catch(()=>{});localStorage.removeItem(alertKey24);clearRing24()}
  else{
  try{
  if(!('Notification'in window)||!('serviceWorker'in navigator)||await Notification.requestPermission()!=='granted')throw Error()
  await navigator.serviceWorker.register('./notify-sw.js')
- await push236(true);localStorage.setItem(alertKey24,'yes')
+ await push236(true).catch(()=>alert('Connected alerts only · ऐप का कनेक्शन चालू रहने तक सूचना मिलेगी।'));localStorage.setItem(alertKey24,'yes')
  
  }catch{alert(label('Allow notifications in your browser','ब्राउज़र में नोटिफिकेशन की अनुमति दें','ब्राउझरमध्ये सूचना चालू करा'))}
  }
  page('settings')
 })
-const cfg='alerts24 logout24 loc24 ycSound chooseMenu act-rules act-lock act-logout ycUpdate apk237'.split(' ')
+const cfg='alerts24 logout24 loc24 ycSound chooseMenu act-rules act-lock act-logout sites238 ycUpdate apk237'.split(' ')
 menu.prepend(back);menu.append(group.isConnected?group:settings,settings,more,full235,logout24,$('ycExit'))
-function page(p){
+function page(p){ $('sites238').textContent=label('Websites & videos','वेबसाइट और वीडियो','वेबसाइट आणि व्हिडिओ');$('contacts238').textContent=label('Contacts & share','संपर्क और शेयर','संपर्क आणि शेअर');
  $('ycExit').textContent=label('Exit','बाहर निकलें','बाहेर पडा')
  if(!desk){
  $('share-live').textContent=label('Share on WhatsApp','WhatsApp पर भेजें','WhatsApp वर पाठवा')
@@ -1754,6 +1770,7 @@ async function downloadItems(list){
    a.href=URL.createObjectURL(blob)
    const ext=({jpeg:'jpg','x-m4a':'m4a'})[blob.type.split('/')[1]]||blob.type.split('/')[1]?.split(';')[0]||'bin'
    a.download=item.name?.replace(/[\\/]/g,'_')||'YaroChat-'+item.key+'.'+ext
+   if(native238){const data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob)});URL.revokeObjectURL(a.href);nativeAction238('save',{name:a.download,data:data.split(',')[1]});return}
    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
   }catch{alert(label('Download failed','डाउनलोड नहीं हुआ','डाउनलोड झाले नाही'));return}
  }
@@ -2080,7 +2097,7 @@ async function push236(on){
  const {key}=await api236('pushKey')
  if(!key)throw Error('Push service unavailable')
  if(!sub)sub=await sw.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
- await api236('subscribe',{subscription:sub,version:'2.3.7'})
+ await api236('subscribe',{subscription:sub,version:'2.3.8'})
 }
 let alertAt236=0
 document.addEventListener('visibilitychange',()=>{
@@ -2305,6 +2322,304 @@ async function devices236(){
  }
  }catch(e){note.textContent=e.message}
 }
+;
+var native238=navigator.userAgent.includes('YaroAndroid/')
+const base238='https://skpn633-tech.github.io/yarochat-live/v2.3.6/'
+function nativeAction238(op,fields={}){
+ if(!native238)return false
+ return prompt('YARO238',JSON.stringify({op,...fields}))==='ok'
+}
+function open238(url,inside=false){
+ if(!/^(https:\/\/|tel:\+?\d+$)/.test(url))return
+ if(native238)return nativeAction238(inside?'site':'open',{url})
+ if(url.startsWith('tel:'))location.href=url
+ else window.open(url,'_blank','noopener,noreferrer')
+}
+const el238=(p,t,text='')=>{const e=document.createElement(t);e.textContent=text;p.append(e);return e}
+function button238(p,title,fn){
+ const b=el238(p,'button',title);b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){if(e.name!=='AbortError')alert(e.message)}finally{b.disabled=false}};return b
+}
+function box238(title){const b=sheetBox(title);b.classList.add('panel238');return b}
+function field238(p,ph,value='',max=80){
+ const f=el238(p,'input');f.placeholder=ph;f.ariaLabel=ph;f.value=value;f.maxLength=max;return f
+}
+const default238=[
+ {name:'YESKPN · Shopping',url:'https://www.yeskpn.in/',info:'खरीदारी करें या अपना पुराना सामान बेचने के लिए उसकी जानकारी डालें।'},
+ {name:'Safar Chitr · सफ़र चित्र',url:'https://safarchitr.blogspot.com/',info:'यात्राओं, जगहों और अनुभवों के बारे में पढ़ें। नई पोस्ट और तस्वीरें देखें।'},
+ {name:'YouTube · Skpn Digital',url:'https://www.youtube.com/@SkpnDigital',info:'Skpn Digital के वीडियो देखें।'}
+]
+function siteList238(config){return config?.saved?Object.values(config.items||{}):default238}
+function safeSite238(url){try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password&&u.href.length<=500}catch{return false}}
+async function sites238(){
+ const box=box238(lang236('Websites & videos','वेबसाइट और वीडियो','वेबसाइट आणि व्हिडिओ'))
+ button238(box,'← Back · वापस',()=>box.close())
+ if(!isDesk236){
+ const host=el238(box,'section')
+ const draw=()=>{
+ host.replaceChildren()
+ for(const x of siteList238(liveMeta.sites238)){
+ if(x.hidden||!safeSite238(x.url))continue
+ const card=el238(host,'article');el238(card,'strong',x.name);el238(card,'p',x.info)
+ el238(card,'small',new URL(x.url).hostname)
+ button238(card,'खोलें · Open ↗',()=>open238(x.url,true))
+ button238(card,'Share · शेयर',()=>shareText238(x.name+'\n'+x.url))
+ }
+ if(!host.children.length)el238(host,'p','No links · कोई लिंक नहीं')
+ }
+ draw();return
+ }
+ if(!pinUnlocked)return box.close()
+ try{
+ const ref=db.ref('yaroSettings238/sites'),data=(await ref.once('value')).val()
+ if(!box.open||!pinUnlocked)return
+ const host=el238(box,'section')
+ function row(x={}){
+ const card=el238(host,'article')
+ field238(card,'नाम · Title',x.name||'');field238(card,'https://',x.url||'',500).type='url'
+ const t=el238(card,'textarea');t.placeholder='विवरण · Description';t.maxLength=300;t.value=x.info||''
+ const l=el238(card,'label','छिपाएँ · Hide '),c=el238(l,'input');c.type='checkbox';c.checked=!!x.hidden
+ button238(card,'हटाएँ · Remove',()=>card.remove())
+ }
+ siteList238(data).forEach(row)
+ button238(box,'+ नया लिंक · Add link',()=>{row();host.lastChild.scrollIntoView()})
+ button238(box,'Save · सेव करें',async()=>{
+ if(!pinUnlocked)return box.close()
+ const items=Array.from(host.children,c=>{
+ const [name,url,hide]=c.querySelectorAll('input')
+ if(!name.value.trim()||!safeSite238(url.value.trim()))throw Error('नाम और सही HTTPS लिंक डालें।')
+ return {name:name.value.trim(),url:url.value.trim(),info:c.querySelector('textarea').value.trim(),hidden:hide.checked}
+ })
+ await ref.set({saved:Date.now(),items});box.close()
+ })
+ }catch(e){el238(box,'p',e.message)}
+}
+function shareText238(text){
+ if(native238)return nativeAction238('share',{text})
+ if(navigator.share)return navigator.share({text})
+ return open238('https://wa.me/?text='+encodeURIComponent(text))
+}
+function normalize238(raw){
+ let n=raw.replace(/[\s()+.-]/g,'')
+ if(/^91[6-9]\d{9}$/.test(n))n=n.slice(2)
+ if(!/^[6-9]\d{9}$/.test(n))throw Error('सही 10 अंकों का मोबाइल नंबर डालें।')
+ return '91'+n
+}
+function contacts238(code='',prefill=''){
+ const b=box238('Contacts · संपर्क')
+ button238(b,'← Back · वापस',()=>b.close())
+ el238(b,'p','फ़ोन से नंबर चुनें या लिखें। WhatsApp में संदेश भेजने से पहले नंबर जाँचें।')
+ const f=field238(b,'Mobile · +91',prefill,24);f.type='tel';f.inputMode='tel'
+ window.picked238=n=>{if(b.open){f.value=n;f.focus()}}
+ if(native238){
+ button238(b,'संपर्क सूची · Phone contacts',()=>nativeAction238('contacts'))
+ button238(b,'एक नंबर चुनें · Pick one',()=>nativeAction238('pick'))
+ }else if(navigator.contacts?.select)button238(b,'संपर्क चुनें · Pick contact',async()=>{const [c]=await navigator.contacts.select(['tel'],{multiple:false});if(c?.tel?.length)f.value=c.tel[0]})
+ const url=base238+(code?'#join='+code:'')
+ const text=(code?'Join my YaroChat group · निमंत्रण कोड '+code:'YaroChat Live · ईमेल से जुड़ें')+'\n'+url+'\n\nAndroid APK ↓\n'+base238+'YaroChat-Live-2.3.8.apk'
+ button238(b,'WhatsApp पर भेजें',()=>open238('https://wa.me/'+(f.value.trim()?normalize238(f.value):'')+'?text='+encodeURIComponent(text)))
+ button238(b,'शेयर करें · Share / SMS',()=>shareText238(text))
+ button238(b,'लिंक कॉपी करें · Copy',async()=>{await navigator.clipboard.writeText(text);alert('Copied')})
+ button238(b,'☎ फ़ोन कॉल · Dial',()=>{
+ if(!isDesk236&&(!access.voice||blocked)){b.close();return requests(['voice'])}
+ open238('tel:+'+normalize238(f.value))
+ })
+ if(!isDesk236&&!code)button238(b,'ग्रुप और ऐप कॉल · Join / Invite',()=>{b.close();people238()})
+}
+function reserve238(pc,stream,answer){
+ if(!answer)pc.addTransceiver('video',{direction:'sendrecv',streams:[stream]})
+ else{
+ const video=pc.getTransceivers().find(t=>t.receiver.track.kind==='video')
+ if(video){video.direction='sendrecv';video.sender.setStreams?.(stream)}
+ }
+}
+function upgrade238(conn,stream,panel,allowed,show,hang){
+ const channel=conn.createDataChannel('video238',{negotiated:true,id:8})
+ let waiting=false,video=false,timeout
+ const button=button238(panel,'▣ Video',()=>{
+ if(!allowed())return alert('Admin की वीडियो अनुमति ज़रूरी है।')
+ if(!confirm('वीडियो कॉल का अनुरोध भेजें? / Request video?'))return
+ waiting=true;button.textContent='Waiting…';channel.send('request')
+ clearTimeout(timeout);timeout=setTimeout(reset,30000)
+ })
+ button.className='upgrade238';button.hidden=true
+ function reset(){waiting=false;button.textContent='▣ Video';clearTimeout(timeout)}
+ channel.onopen=()=>button.hidden=false
+ channel.onmessage=async e=>{
+ if(video)return
+ if(e.data==='decline'){reset();return}
+ if(!['request','accept'].includes(e.data))return
+ if(!allowed()||document.hidden){channel.send('decline');reset();return}
+ if(e.data==='request'){
+ if(!confirm('वीडियो कॉल स्वीकार करें? कैमरा चालू होगा। / Accept video?')){channel.send('decline');reset();return}
+ channel.send('accept')
+ }else if(!waiting)return
+ reset();video=true;button.hidden=true
+ let track
+ try{
+ const tx=conn.getTransceivers().find(x=>x.receiver.track.kind==='video')
+ if(!tx||!allowed())throw Error()
+ track=(await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})).getVideoTracks()[0]
+ if(!allowed()||conn.signalingState==='closed')throw Error()
+ await tx.sender.replaceTrack(track);stream.addTrack(track);show()
+ }catch{track?.stop();if(conn.signalingState!=='closed'){alert('Camera unavailable.');hang()}}
+ }
+ const timer=setInterval(()=>{
+ if(conn.signalingState==='closed'||!panel.isConnected){clearInterval(timer);clearTimeout(timeout);button.remove()}
+ else if(video&&!allowed()){stream.getVideoTracks().forEach(t=>t.stop());hang()}
+ },650)
+}
+function random238(){return Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join('')}
+const invite238=new URLSearchParams(location.hash.slice(1)).get('join')
+if(/^[a-f0-9]{16}$/.test(invite238||'')){sessionStorage.setItem('invite238',invite238);history.replaceState(history.state,'',location.pathname+location.search)}
+function membership238(g){return registered()&&!blocked&&access.group&&liveMeta.groups238?.[g]}
+function roster238(g){return JSON.parse(membership238(g)?.roster||'[]')}
+async function post238(message){
+ if(!registered()||blocked||access.text===false)throw Error('Chat permission required')
+ await db.ref(DB_ROOT+'/'+getRoomId()+'/messages').push({...message,visitorName:store.name,senderRole:'visitor',timed:true,createdAt:firebase.database.ServerValue.TIMESTAMP})
+}
+function people238(){
+ const b=box238('Contacts & groups · संपर्क')
+ button238(b,'← Back · वापस',()=>b.close())
+ button238(b,'☎ Contacts · फ़ोन / WhatsApp',()=>contacts238())
+ el238(b,'p','ग्रुप संदेश एडमिन पढ़ सकते हैं। सभी सदस्यों की मंज़ूरी और संदेश या कॉल पहुँचाने के लिए Admin पैनल खुला होना चाहिए। नंबर सत्यापित नहीं हैं।')
+ for(const [code,x] of Object.entries(liveMeta.groups238||{})){
+ const card=el238(b,'article')
+ button238(card,x.title+' · '+roster238(code).length,()=>{if(!access.group)return requests(['group']);b.close();chat238(code)})
+ if(x.owner&&!x.closed&&access.group)button238(card,'Invite · लिंक भेजें',()=>contacts238(code))
+ }
+ const f=field238(b,'ग्रुप का नाम / Group name','',45)
+ button238(b,'New group · मंज़ूरी माँगें',async()=>{
+ if(!f.value.trim())return f.focus()
+ if(!confirm('Admin can see group messages. Create group?'))return
+ await post238({type:'join238',create:true,title:f.value.trim(),code:random238(),text:'New group · '+f.value.trim()});b.close();alert('Admin approval requested')
+ })
+ const code=field238(b,'Invite code',sessionStorage.getItem('invite238')||'',16)
+ button238(b,'Join · जुड़ने का अनुरोध',async()=>{
+ const k=code.value.trim().toLowerCase()
+ if(!/^[a-f0-9]{16}$/.test(k))throw Error('Check invite code')
+ if(!confirm('Admin can read group messages. Join this group?'))return
+ await post238({type:'join238',create:false,code:k,text:'Join request · '+k});sessionStorage.removeItem('invite238');b.close();alert('Admin approval requested')
+ })
+ button238(b,'Previous groups · पुराने ग्रुप',()=>{b.close();groups236()})
+}
+let inboxRef238,opened238=false
+window.addEventListener('yc-room',()=>{
+ if(!registered())return
+ inboxRef238?.off()
+ inboxRef238=db.ref(DB_ROOT+'/'+getRoomId()+'/inbox238').limitToLast(150)
+ inboxRef238.on('child_added',s=>{
+ const m=s.val()
+ if(!m||!membership238(m.code))return
+ if(m.type==='signal238'&&Date.now()-m.at<55000){signal238(m);return}
+ if(m.type==='peer238'&&Date.now()-m.at<9000&&m.from!==membership238(m.code).member){setBanner('Group · '+m.name,'ok');yaro(m.at)}
+ })
+ if(!opened238&&sessionStorage.getItem('invite238')){opened238=true;setTimeout(people238,300)}
+})
+function chat238(g){
+ const x=membership238(g);if(!x)return
+ const box=box238(x.title);button238(box,'← Back',()=>{box.close();people238()})
+ el238(box,'p','Admin can read messages · 24 घंटे • Admin online required')
+ const log=el238(box,'section');log.className='peerlog'
+ const text=field238(box,'Message · संदेश','',1800)
+ button238(box,'Send · भेजें',async()=>{
+ const message=text.value.trim()
+ if(!membership238(g)||!message)return
+ if(/https?:|www\./i.test(message))throw Error('Links are disabled')
+ await post238({type:'peer238',code:g,text:message});text.value='';setBanner('Queued · भेजने की कतार में','ok')
+ })
+ for(const r of roster238(g))if(r.key!==x.member)button238(box,'☎ '+r.name+' · App call',()=>{
+ if(!access.voice)return requests(['voice'])
+ if(!r.voice)return alert('Voice permission required for both contacts')
+ if(confirm('Voice call · '+r.name+'?'))peerCall238(g,r)
+ })
+ const ref=db.ref(DB_ROOT+'/'+getRoomId()+'/inbox238').limitToLast(150)
+ const draw=ref.on('value',s=>{
+ log.replaceChildren()
+ for(const m of Object.values(s.val()||{}).sort((a,b)=>a.at-b.at))if(m.type==='peer238'&&m.code===g&&Date.now()-m.at<86400000)el238(log,'p',m.name+' · '+stamp236(m.at)+'\n'+m.text)
+ log.scrollTop=log.scrollHeight
+ })
+ const timer=setInterval(()=>{if(!membership238(g))box.close()},1000)
+ box.addEventListener('close',()=>{ref.off('value',draw);clearInterval(timer)})
+}
+let current238=null
+async function signal238(m){
+ const who=roster238(m.code).find(x=>x.key===m.from)
+ if(!who||!access.voice||!who.voice)return
+ if(m.kind==='offer'){
+ if(current238||window.inCall237)return
+ if(document.hidden){
+ notify24(true)
+ const dismiss=()=>{clearRing24();document.removeEventListener('visibilitychange',resume);clearTimeout(timer)}
+ const resume=()=>{if(!document.hidden){dismiss();if(Date.now()-m.at<50000)signal238(m)}}
+ const timer=setTimeout(dismiss,Math.max(0,50000-Date.now()+m.at))
+ document.addEventListener('visibilitychange',resume)
+ return
+ }
+ if(confirm('☎ '+who.name+' · Incoming voice call. Accept?'))peerCall238(m.code,who,m)
+ else post238({type:'signal238',target:m.from,code:m.code,kind:'reject',sdp:'',sid:m.sid})
+ }else if(current238?.sid===m.sid&&current238.target===m.from&&current238.g===m.code){
+ if(m.kind==='answer'&&current238.conn.signalingState==='have-local-offer')await current238.conn.setRemoteDescription({type:'answer',sdp:m.sdp}).catch(()=>current238?.end(false))
+ if(['end','reject'].includes(m.kind))current238.end(false)
+ }
+}
+async function peerCall238(g,who,incoming){
+ if(current238||window.inCall237||!access.voice||!membership238(g))return
+ const sid=incoming?.sid||random238(),conn=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]})
+ const send=(kind,sdp='')=>post238({type:'signal238',kind,sdp,sid,code:g,target:who.key})
+ const box=box238('☎ '+who.name);box.style.position='fixed'
+ const status=el238(box,'p','Connecting…'),video=el238(box,'video'),local=el238(box,'video')
+ for(const v of [video,local]){v.autoplay=true;v.playsInline=true;v.style.cssText='width:100%;max-height:34dvh;border-radius:12px;background:#102b31'}
+ local.muted=true;local.hidden=true;local.style.width='28%'
+ let stream,ended=false
+ function end(notify=true){
+ if(ended)return
+ ended=true;clearInterval(timer);conn.close();stream?.getTracks().forEach(t=>t.stop())
+ current238=null;window.inCall237=false;box.close();if(notify)send('end').catch(()=>{})
+ }
+ current238={sid,conn,target:who.key,g,end};window.inCall237=true
+ const start=Date.now()
+ const timer=setInterval(()=>{if(!membership238(g)||!access.voice||!roster238(g).some(x=>x.key===who.key&&x.voice)||Date.now()-start>65000&&conn.connectionState!=='connected')end()},1000)
+ box.addEventListener('close',()=>end())
+ button238(box,'Mic · माइक',()=>{const t=stream?.getAudioTracks()[0];if(t)t.enabled=!t.enabled})
+ button238(box,'☎ End · कॉल काटें',()=>end()).style.background='#c52337'
+ conn.ontrack=e=>{video.srcObject=e.streams[0]}
+ conn.onconnectionstatechange=()=>{status.textContent=conn.connectionState;if(conn.connectionState==='failed')end()}
+ try{
+ stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false})
+ if(ended){stream.getTracks().forEach(t=>t.stop());return}
+ local.srcObject=stream
+ for(const t of stream.getTracks())conn.addTrack(t,stream)
+ if(incoming)await conn.setRemoteDescription({type:'offer',sdp:incoming.sdp})
+ reserve238(conn,stream,!!incoming)
+ upgrade238(conn,stream,box,()=>access.video&&roster238(g).some(x=>x.key===who.key&&x.video),()=>{local.hidden=false},end)
+ await conn.setLocalDescription(incoming?await conn.createAnswer():await conn.createOffer())
+ if(conn.iceGatheringState!=='complete')await new Promise(done=>{conn.onicegatheringstatechange=()=>{if(conn.iceGatheringState==='complete')done()};setTimeout(done,4500)})
+ if(!ended)await send(conn.localDescription.type,conn.localDescription.sdp)
+ }catch(e){end();alert(e.message)}
+}
+window.addEventListener('yc-stop',()=>current238?.end())
+if(native238)document.getElementById('cam-input').addEventListener('click',async e=>{
+ e.preventDefault()
+ if(blocked||!access.photo)return
+ const b=box238('Camera · कैमरा'),v=el238(b,'video')
+ v.autoplay=v.playsInline=v.muted=true;v.style.width='100%'
+ button238(b,'← Back',()=>b.close())
+ let stream
+ const stop=()=>stream?.getTracks().forEach(t=>t.stop())
+ b.addEventListener('close',stop)
+ try{
+ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})
+ if(!b.open)return stop()
+ v.srcObject=stream
+ button238(b,'Capture · फ़ोटो लें',()=>{
+ if(!v.videoWidth||blocked||!access.photo)return
+ const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight
+ c.getContext('2d').drawImage(v,0,0);stop();b.close()
+ c.toBlob(blob=>{if(blob)e.target.onchange({target:{files:[new File([blob],'Camera.jpg',{type:'image/jpeg'})],value:''}})},'image/jpeg',.9)
+ })
+ }catch{stop();b.close();alert('Allow camera access in Android Settings')}
+})
+
 </script>
 </body>
 </html>
