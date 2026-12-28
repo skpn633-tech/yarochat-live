@@ -671,6 +671,12 @@ dialog.callOptions310{z-index:1000}
     const guestAuth=guestApp.auth(),db=guestApp.database();
     const readyAuth=new Promise((resolve)=>{const off=guestAuth.onAuthStateChanged(()=>{off();resolve()})});
 
+    const fromSafarChitr = new URLSearchParams(location.search).get("src") === "safarchitr.blogspot.com";
+    const chatSourceName = fromSafarChitr ? "safarchitr.blogspot.com" : "yeskpn.in";
+    if (fromSafarChitr) {
+      document.title = "YaroChat Live • SafarChitr";
+      document.querySelector(".reg-chip").textContent = "YaroChat • SafarChitr";
+    }
     const STORE_KEY = "yc_live_store_236";
     const store=(()=>{
       try{const saved=JSON.parse(localStorage.getItem(STORE_KEY));if(saved&&typeof saved==='object'&&!Array.isArray(saved))return saved}catch{}
@@ -1032,7 +1038,7 @@ dialog.callOptions310{z-index:1000}
           locationLabel: regLoc?.label || "",
           preferredLang: regLang,
           consentAccepted: true,
-          sourceName: "yeskpn.in",
+          sourceName: chatSourceName,
           sourceType: "website",
           registeredAt, updatedAt:Date.now()
         });
@@ -1179,7 +1185,7 @@ document.getElementById("m-site").onclick =()=>{vMenu.classList.remove('open');s
       }))return setBanner("Link blocked / लिंक की अनुमति नहीं है","err");
       if (!text && !img && !pendingFile && !audio && !extra.lat) return;
       const now = Date.now(), id = getRoomId();
-      posting310=true;try { await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", timed:true,senderRole:"visitor", createdAt:now }); db.ref(`${DB_ROOT}/${id}/meta`).update({lastMessage:text?"Message":(audio?"Audio":"Media"),updatedAt:now}).catch(()=>console.warn('Preview sync pending')); liveStats("chat_message_sent");helpDesk.sent(text);const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"]; const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : ""); if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.textContent=reply; document.getElementById("msg-stream").appendChild(b); } if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok");return true; } catch (e) { setBanner(/permission/i.test(e.message)?tr("Send blocked. Check chat permissions.","संदेश नहीं भेजा गया। चैट की अनुमति जाँचें।","संदेश गेला नाही. परवानगी तपासा."):"Send failed: "+e.message,"err"); } finally{posting310=false}
+      posting310=true;try { await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:chatSourceName, sourceType:"website", timed:true,senderRole:"visitor", createdAt:now }); db.ref(`${DB_ROOT}/${id}/meta`).update({lastMessage:text?"Message":(audio?"Audio":"Media"),updatedAt:now}).catch(()=>console.warn('Preview sync pending')); liveStats("chat_message_sent");helpDesk.sent(text);const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"]; const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : ""); if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.textContent=reply; document.getElementById("msg-stream").appendChild(b); } if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok");return true; } catch (e) { setBanner(/permission/i.test(e.message)?tr("Send blocked. Check chat permissions.","संदेश नहीं भेजा गया। चैट की अनुमति जाँचें।","संदेश गेला नाही. परवानगी तपासा."):"Send failed: "+e.message,"err"); } finally{posting310=false}
     }
     document.getElementById("chat-form").onsubmit = (e) => { e.preventDefault(); sendMsg(); };
 
@@ -1551,7 +1557,7 @@ const liveStats=(()=>{
 })();
 
 function createUttharaHelp(allowed,online){
- const dest='https://skpn633-tech.github.io/Utthara-Hub/utthara.html?src=web_yeskpn';
+ const dest='https://skpn633-tech.github.io/Utthara-Hub/utthara.html?src='+(fromSafarChitr?'web_2':'web_yeskpn');
  const note=document.createElement('aside');
  note.id='helpOffer';note.hidden=true;document.getElementById('chat-form').before(note);
  note.style.cssText='padding:12px;color:#124235;background:#e3f6ed;border-radius:16px;margin:4px 9px;font-size:14px;box-shadow:0 2px 14px #103a231a';
@@ -1579,6 +1585,7 @@ function createUttharaHelp(allowed,online){
 
 function isSupportSource(){
  const src=new URLSearchParams(location.search).get('src');
+ if(src==='safarchitr.blogspot.com')return true;
  if(src&&!['yeskpn.in','web_yeskpn','www.yeskpn.in'].includes(src))return false;
  if(!document.referrer)return true;
  try{return [location.origin,'https://yeskpn.in','https://www.yeskpn.in'].includes(new URL(document.referrer).origin)}catch{return false}

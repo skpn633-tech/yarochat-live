@@ -1,14 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>YaroChat</title>
   <style>
-    html, body, iframe { margin:0; padding:0; width:100%; height:100%; border:0; display:block; }
+    html,body,iframe{margin:0;padding:0;width:100%;height:100%;border:0;display:block}
+    [hidden]{display:none!important}
+    @font-face{font-family:Noto;src:url(./noto-sans-devanagari.woff2);font-display:swap}
+    @font-face{font-family:Inter;src:url(./inter.woff2);font-display:swap}
+    *{box-sizing:border-box}
+    main{min-height:100%;display:grid;place-items:center;padding:28px 16px;color:#132f32;background:linear-gradient(155deg,#e3f6ef,#f6f9fd 65%,#e8effd);font:16px/1.55 Inter,Noto,sans-serif}
+    section{width:min(100%,490px)}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid #1857ce;outline-offset:4px}
+    header{display:flex;align-items:center;gap:8px;color:#0f766e;font-weight:750;font-size:21px}
+    h1{margin:20px 0 24px;font:700 clamp(26px,6vw,34px)/1.4 Noto,sans-serif;letter-spacing:-.4px}
+    .choice{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:22px;margin:14px 0;border-radius:22px;background:#fff;border:1px solid #d6e8e3;box-shadow:0 8px 24px #1645370a;--accent:#087562}
+    .choice:hover,.choice:active{border-color:var(--accent);box-shadow:0 8px 24px #16453716}
+    .blue{--accent:#1d4ed8}
+    .choice:after{content:"";height:9px;width:9px;border:solid var(--accent);border-width:2px 2px 0 0;transform:rotate(45deg)}
+    img{width:56px;height:56px;border-radius:16px}
+    strong{font-size:19px;color:var(--accent)}
+    small{display:block;margin-top:3px;color:#475569;font:15px/1.5 Noto,sans-serif}
+    footer a{display:inline-block;color:#0f655f;padding:12px 0;font-weight:600}
+    footer a:hover{text-decoration:underline}
+    @media(max-width:410px){.choice{padding:18px 14px;gap:12px}img{width:44px;height:44px}strong{font-size:17px}}
   </style>
 </head>
 <body>
-  <iframe src="./index.html?src=yeskpn.in&type=hub" allowfullscreen></iframe>
+  <main hidden>
+    <section>
+      <header>
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><circle cx="21" cy="10" r="3" fill="#fbd379"/><path d="m5 23 8-12 6 9 3-4 5 7Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" fill="none"/></svg>
+        SafarChitr
+      </header>
+      <h1>आप किससे बात करना चाहेंगे?</h1>
+      <a class="choice" href="./v2.3.6/?src=safarchitr.blogspot.com">
+        <img src="./yarochat-192.png" alt="">
+        <span><strong>YaroChat Live</strong><small>यारो चैट पर सीधे टीम से बात करें।</small></span>
+      </a>
+      <a class="choice blue" href="https://skpn633-tech.github.io/Utthara-Hub/utthara.html?src=web_2">
+        <img src="./utthara.svg" alt="">
+        <span><strong>Utthara Chat</strong><small>उत्तर चैट से आम सवालों के जवाब तुरंत पाएँ।</small></span>
+      </a>
+      <footer><a href="https://safarchitr.blogspot.com/">← SafarChitr पर वापस जाएँ</a></footer>
+    </section>
+  </main>
+  <script>
+    const page = new URL(location.href);
+    const fromBlog = /^https:\/\/safarchitr\.blogspot\.(com|in)\//.test(document.referrer);
+    if (fromBlog || page.searchParams.get('src') === 'safarchitr') {
+      document.title = 'SafarChitr | YaroChat Live और उत्तर चैट';
+      document.querySelector('main').hidden = false;
+      if (fromBlog) {
+        page.searchParams.set('src', 'safarchitr');
+        history.replaceState(history.state, '', page);
+      }
+    } else {
+      const frame = document.createElement('iframe');
+      frame.src = './index.html?src=yeskpn.in&type=hub';
+      frame.title = 'YaroChat';
+      frame.allowFullscreen = true;
+      document.body.append(frame);
+    }
+  </script>
+  <noscript><a href="./index.html?src=yeskpn.in&amp;type=hub">YaroChat</a></noscript>
 </body>
 </html>
