@@ -297,7 +297,7 @@ body #att-scan.ycHide{display:none!important}
 #preview-name{min-width:0}
 
 #reg-gate.restoring .reg-shell{display:none}
-.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.8';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
+.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.9';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
 body .version23{font-size:12px;flex:none}
 body #v-menu{width:min(222px,66vw)!important;max-height:min(80dvh,calc(100dvh - 85px))!important;padding:5px!important;border-radius:15px!important}
 body #v-menu>button{font-size:16px!important;line-height:1.35!important;padding:9px 11px!important;min-height:43px;overflow-wrap:anywhere}
@@ -665,7 +665,7 @@ button.upgrade238[hidden]{display:none!important}
     let signingOut=false
     async function leaveLive(remote=false){
       if(signingOut)return
-      signingOut=true;stopPush236()
+      signingOut=true;unbind239();stopPush236()
       const path=DB_ROOT+'/'+getRoomId()
       approved=null
       document.querySelector('.wrap').inert=true
@@ -894,7 +894,7 @@ button.upgrade238[hidden]{display:none!important}
       }
       const loading=document.createElement('button')
       loading.className='reg-primary-btn'
-      loading.textContent='YaroChat · v2.3.8 …'
+      loading.textContent='YaroChat · v2.3.9 …'
       loading.onclick=()=>location.reload()
       gate.prepend(loading);gate.classList.add('restoring')
       const retry=()=>loading.textContent='फिर कोशिश करें · Retry ↻'
@@ -1167,7 +1167,7 @@ document.getElementById("m-site").onclick =()=>{vMenu.classList.remove('open');s
       const RTC = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
       let vcPc = null, vcStream = null, vcMode = "user", vcTorch = false, vcSec = 0, vcTimer = null, vcActive = false, vcRef = null, vcCtx = null, vcIv = null;
       const fmt = (n) => `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
-      function setRing(on) { if(!on)clearRing24();else notify24(true);if(on&&vcIv)return;clearInterval(vcIv);vcIv=null; if (!on) return; const tone = () => { try { vcCtx = vcCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = vcCtx.createOscillator(), g = vcCtx.createGain(); o.frequency.value = 587; g.gain.value = 0.06; o.connect(g); g.connect(vcCtx.destination); o.start(); setTimeout(() => { o.stop(); g.disconnect(); }, 950); } catch {} }; tone(); vcIv = setInterval(tone, 1400); }
+      function setRing(on,at=0) { if(!on)clearRing24();else notify24(true,at);if(on&&vcIv)return;clearInterval(vcIv);vcIv=null; if (!on) return; const tone = () => { try { vcCtx = vcCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = vcCtx.createOscillator(), g = vcCtx.createGain(); o.frequency.value = 587; g.gain.value = 0.06; o.connect(g); g.connect(vcCtx.destination); o.start(); setTimeout(() => { o.stop(); g.disconnect(); }, 950); } catch {} }; tone(); vcIv = setInterval(tone, 1400); }
       async function openCam(voiceOnly) { vcStream?.getTracks().forEach((t) => t.stop()); vcStream = await navigator.mediaDevices.getUserMedia({ video:voiceOnly?false:{ facingMode:vcMode }, audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true} }); document.getElementById("vc-local").srcObject = vcStream; return vcStream; }
       async function runCall(incomingOffer = null,voiceOnly=false) {
       for(const id of "vc-cam vc-flip vc-torch vc-local".split(" "))document.getElementById(id)?.classList.toggle("ycHide",voiceOnly); if(current238||vcActive||blocked||(!incomingOffer&&!access[voiceOnly?"voice":"video"]))return;
@@ -1197,7 +1197,7 @@ document.getElementById("m-site").onclick =()=>{vMenu.classList.remove('open');s
       function watchCalls(){
       if(!registered())return;
       callWatch?.off();callWatch=db.ref(`${CALL_ROOT}/${getRoomId()}`);
-      callWatch.on("value", async (s) => { const v = s.val(); if (!v||blocked){setRing(false);document.getElementById("vc-ring").style.display="none";return} if (v.status === "ringing" && Date.now()-Number(v.updatedAt)<90000 && v.from === "admin" && !vcActive) { ui("vc-ring-lbl").textContent=v.voiceOnly?"Incoming voice call":"Incoming video call";document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true); } else if (v.answer && vcPc && !vcPc.currentRemoteDescription) await vcPc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
+      callWatch.on("value", async (s) => { const v = s.val(); if (!v||blocked){setRing(false);document.getElementById("vc-ring").style.display="none";return} if (v.status === "ringing" && Date.now()-Number(v.updatedAt)<90000 && v.from === "admin" && !vcActive) { ui("vc-ring-lbl").textContent=v.voiceOnly?"Incoming voice call":"Incoming video call";document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true,Number(v.updatedAt)); } else if (v.answer && vcPc && !vcPc.currentRemoteDescription) await vcPc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
       } window.addEventListener("yc-room",watchCalls);
     })();
 (()=>{
@@ -1254,11 +1254,11 @@ document.addEventListener('pointerdown',()=>{try{bellCtx??=new AudioContext();if
 const alertKey24='yc.alerts.live236'
 let ringNotice24=false
 function alerts24(){if(native238)return localStorage.getItem(alertKey24)==='yes';return 'Notification'in window&&Notification.permission==='granted'&&localStorage.getItem(alertKey24)==='yes'}
-function notify24(call){
+function notify24(call,at=0){
  if(!document.hidden||!alerts24())return false
  if(call&&ringNotice24)return true
  if(call)ringNotice24=true
- if(native238)return nativeAction238('alert',{kind:call?'call':'message'})
+ if(native238)return nativeAction238('alert',{kind:call?'call':'message',at})
  navigator.serviceWorker.ready.then(reg=>reg.showNotification('YaroChat live',{
    body:call?'कॉल आ रही है · Incoming call':'यारो चैट',
    icon:'./yarochat-192.png',...(call?{tag:alertKey24,requireInteraction:true,vibrate:[500,300,500,300,500]}:{})
@@ -1274,7 +1274,7 @@ function clearRing24(){
 if('serviceWorker'in navigator&&'Notification'in window)navigator.serviceWorker.register('./notify-sw.js').catch(()=>{})
 
 function yaro(sent=Date.now()){
- const now=Date.now();if(document.hidden&&now>=alertAt236&&Math.abs(now-Number(sent))<=15000&&localStorage.getItem(soundKey)!=='off'&&notify24(false))alertAt236=now+2200;if(document.hidden||now<alertAt236||Math.abs(now-Number(sent))>15000||window.speechSynthesis?.speaking||window.speechSynthesis?.pending||localStorage.getItem(soundKey)==='off')return;alertAt236=now+2200;
+ const now=Date.now();if(document.hidden&&now>=alertAt236&&Math.abs(now-Number(sent))<=15000&&localStorage.getItem(soundKey)!=='off'&&notify24(false,Number(sent)))alertAt236=now+2200;if(document.hidden||now<alertAt236||Math.abs(now-Number(sent))>15000||window.speechSynthesis?.speaking||window.speechSynthesis?.pending||localStorage.getItem(soundKey)==='off')return;alertAt236=now+2200;
  function bell(){if(!bellCtx)return;const a=bellCtx.createOscillator(),g=bellCtx.createGain();a.frequency.value=710;g.gain.value=.08;g.gain.exponentialRampToValueAtTime(.001,bellCtx.currentTime+.45);a.connect(g);g.connect(bellCtx.destination);a.start();a.stop(bellCtx.currentTime+.46)}
  if(!window.speechSynthesis)return bell();
  const voice=new SpeechSynthesisUtterance("यारो चैट");voice.lang='hi-IN';voice.onerror=bell;speechSynthesis.speak(voice)
@@ -1616,8 +1616,8 @@ const full235=add('full235',async()=>{
  catch{alert(label('Install from the browser menu for full screen','पूरी स्क्रीन के लिए ब्राउज़र मेन्यू से ऐप इंस्टॉल करें','पूर्ण स्क्रीनसाठी ब्राउझर मेनूमधून अ‍ॅप इन्स्टॉल करा'))}
 })
 menu.append(full235,logout24)
-const version='2.3.8',update=add('ycUpdate',()=>check(true))
-let apkVersion='2.3.8',lastTouch237=0,loading237=false
+const version='2.3.9',update=add('ycUpdate',()=>check(true))
+let apkVersion='2.3.9',lastTouch237=0,loading237=false
 const valid237=v=>typeof v==='string'&&/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(v)
 const apkBtn237=desk?null:add('apk237',()=>{
  const link=document.createElement('a')
@@ -1668,7 +1668,7 @@ window.addEventListener('pageshow',()=>check(false,true))
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false,true)})
 setInterval(()=>{if(!document.hidden)check(false)},300000)
 const root='logout24 full235 requestQueue act-info act-select m-profile m-search requestAccess myDevices236 contacts238 ycGroup ycSettings ycMore ycExit'.split(' ')
-window.alertReady238=enabled=>{if(enabled)localStorage.setItem(alertKey24,'yes');else localStorage.removeItem(alertKey24);page('settings')}
+window.alertReady238=enabled=>{if(!enabled)unbind239();else setTimeout(bind239,100);if(enabled)localStorage.setItem(alertKey24,'yes');else localStorage.removeItem(alertKey24);page('settings')}
 const alertBtn24=add('alerts24',async()=>{
  if(native238){if(alerts24()){clearRing24();window.alertReady238(false)}else nativeAction238('enableAlerts');return}
  if(alerts24()){await push236(false).catch(()=>{});localStorage.removeItem(alertKey24);clearRing24()}
@@ -1712,7 +1712,7 @@ function page(p){ $('sites238').textContent=label('Websites & videos','वेब
  loc24.textContent=label('Share my location','स्थान साझा करें','स्थान शेअर करा')
  $('requestAccess').textContent=label('Request access','अनुमति माँगें','परवानगी मागा')
  $('m-profile').textContent=label('Edit profile','प्रोफ़ाइल बदलें','प्रोफाइल बदला')
- alertBtn24.textContent=label('Phone alerts','फ़ोन सूचनाएँ','फोन सूचना')+(alerts24()?' · ON':' · OFF')
+ alertBtn24.textContent=label('Phone alerts','फ़ोन सूचनाएँ','फोन सूचना')+(alerts24()?' · ON'+(window.state239||''):' · OFF')
  more.textContent=label('More','और विकल्प','आणखी')
  settings.textContent=label('Settings','सेटिंग्स','सेटिंग्ज')
  group.textContent=label('Contacts & groups','संपर्क और ग्रुप','संपर्क आणि गट')
@@ -2061,7 +2061,7 @@ async function api236(action,fields={}){
  const user=isDesk236?auth.currentUser:guestAuth.currentUser
  if(!user||(isDesk236&&!pinUnlocked))throw Error('Sign in required')
  const token=await user.getIdToken()
- if(['send','verify','session'].includes(action)){
+ if(['send','verify','session','pushBind','pushOff'].includes(action)){
  const url='https://script.google.com/macros/s/AKfycbxt7eInyBniD5mn5zndE7ybIJwo4_HvVdpsf7IOeMNSQxLk8XZxFsOgmH-Ni1OIWPZG/exec'
  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url))throw Error('Email service not configured.')
  const reply=await fetch(url,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...fields,action,token}),signal:AbortSignal.timeout(40000)})
@@ -2085,7 +2085,7 @@ function time236(node,ms){
 function stopPush236(){
  if(!alerts24())return
  localStorage.removeItem(alertKey24)
- navigator.serviceWorker.getRegistration('./').then(async r=>{if(r?.scope===new URL('./',location.href).href)await (await r.pushManager.getSubscription())?.unsubscribe()}).catch(()=>{})
+ navigator.serviceWorker?.getRegistration('./').then(async r=>{if(r?.scope===new URL('./',location.href).href)await (await r.pushManager.getSubscription())?.unsubscribe()}).catch(()=>{})
 }
 async function push236(on){
  const sw=await navigator.serviceWorker.register('./notify-sw.js');await navigator.serviceWorker.ready
@@ -2097,7 +2097,7 @@ async function push236(on){
  const {key}=await api236('pushKey')
  if(!key)throw Error('Push service unavailable')
  if(!sub)sub=await sw.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
- await api236('subscribe',{subscription:sub,version:'2.3.8'})
+ await api236('subscribe',{subscription:sub,version:'2.3.9'})
 }
 let alertAt236=0
 document.addEventListener('visibilitychange',()=>{
@@ -2415,7 +2415,7 @@ function contacts238(code='',prefill=''){
  button238(b,'एक नंबर चुनें · Pick one',()=>nativeAction238('pick'))
  }else if(navigator.contacts?.select)button238(b,'संपर्क चुनें · Pick contact',async()=>{const [c]=await navigator.contacts.select(['tel'],{multiple:false});if(c?.tel?.length)f.value=c.tel[0]})
  const url=base238+(code?'#join='+code:'')
- const text=(code?'Join my YaroChat group · निमंत्रण कोड '+code:'YaroChat Live · ईमेल से जुड़ें')+'\n'+url+'\n\nAndroid APK ↓\n'+base238+'YaroChat-Live-2.3.8.apk'
+ const text=(code?'Join my YaroChat group · निमंत्रण कोड '+code:'YaroChat Live · ईमेल से जुड़ें')+'\n'+url+'\n\nAndroid APK ↓\n'+base238+'YaroChat-Live-2.3.9.apk'
  button238(b,'WhatsApp पर भेजें',()=>open238('https://wa.me/'+(f.value.trim()?normalize238(f.value):'')+'?text='+encodeURIComponent(text)))
  button238(b,'शेयर करें · Share / SMS',()=>shareText238(text))
  button238(b,'लिंक कॉपी करें · Copy',async()=>{await navigator.clipboard.writeText(text);alert('Copied')})
@@ -2620,6 +2620,37 @@ if(native238)document.getElementById('cam-input').addEventListener('click',async
  }catch{stop();b.close();alert('Allow camera access in Android Settings')}
 })
 
+
+const android239=/YaroAndroid\/(?!2\.3\.8\b)/.test(navigator.userAgent)
+let last239=0,bound239='',busy239=false
+function unbind239(){
+ if(!android239)return
+ nativeAction238('unbind239');last239=0;bound239='';window.state239=''
+ if(alerts24()&&guestAuth.currentUser)api236('pushOff').catch(()=>{})
+}
+function bind239(){
+ if(!android239||busy239||!alerts24()||!registered()||signingOut||blocked)return
+ if(Date.now()-last239<30000)return
+ last239=Date.now()
+ window.state239=' · …'
+ if(!nativeAction238('bind239',{uid:guestAuth.currentUser.uid}))window.state239=' · Check Android'
+}
+window.token239=async(uid,device)=>{
+ if(!android239||busy239||!alerts24()||!registered()||uid!==guestAuth.currentUser?.uid)return
+ busy239=true
+ try{
+ if(!device)throw Error()
+ if(bound239!==uid+device||!liveMeta.push239){
+ const r=await api236('pushBind',{device})
+ if(!r.ok||!alerts24()||guestAuth.currentUser?.uid!==uid)throw Error()
+ bound239=uid+device
+ }
+ window.state239=' · Push ✓'
+ }catch{window.state239=' · Push pending'}finally{busy239=false}
+}
+addEventListener('yc-room',()=>setTimeout(bind239,1200))
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)bind239()})
+if(android239){setTimeout(bind239,3000);setInterval(()=>{if(!document.hidden)bind239()},90000)}
 </script>
 </body>
 </html>
