@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    // YesKPN's existing Blogger button opens the bare chat URL.
+    (() => {
+      if (window.top !== window || location.search || location.hash || !document.referrer) return;
+      let source;
+      try { source = new URL(document.referrer).origin; } catch { return; }
+      if (source === 'https://www.yeskpn.in' || source === 'https://yeskpn.in') {
+        location.replace('./v2.3.6/?src=yeskpn.in');
+      }
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <title>YaroChat Live • yeskpn.in</title>
