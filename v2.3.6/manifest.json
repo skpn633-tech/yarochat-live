@@ -1,6 +1,6 @@
 {
-  "name": "YaroChat Live",
-  "short_name": "YaroChat Live",
+  "name": "YaroChat Lite",
+  "short_name": "YaroChat Lite",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
