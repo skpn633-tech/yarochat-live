@@ -297,7 +297,7 @@ body #att-scan.ycHide{display:none!important}
 #preview-name{min-width:0}
 
 #reg-gate.restoring .reg-shell{display:none}
-.reg-shell:before,.auth-card:before{content:'YaroChat Lite   v2.3.16';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
+.reg-shell:before,.auth-card:before{content:'YaroChat Lite   v2.3.17';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
 body .version23{font-size:12px;flex:none}
 body #v-menu{width:min(222px,66vw)!important;max-height:min(80dvh,calc(100dvh - 85px))!important;padding:5px!important;border-radius:15px!important}
 body #v-menu>button{font-size:16px!important;line-height:1.35!important;padding:9px 11px!important;min-height:43px;overflow-wrap:anywhere}
@@ -558,6 +558,49 @@ body .panel238 p.hint316{font-size:14px;line-height:1.55;margin:10px 0}
 #calls312 .offline316{padding:5px;color:var(--muted313);font-size:13px}
 #calls312 .offline316:empty{display:none}
 @media(max-height:620px){#calls312 .quick313{display:none}}
+</style><style>
+#calls312 .missedGrid316{margin:16px 0 4px;gap:9px}
+#calls312 .missedGrid316 button{padding:12px 2px;gap:5px;font-size:14px;line-height:1.3;border-radius:16px;color:var(--accent313)}
+#calls312 .missedGrid316 button b{font-size:23px;display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+#calls312 .missedGrid316 svg{width:18px;height:18px}
+#calls312 .offline316{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#calls312 .row313 small{flex-wrap:wrap;font-size:13px;gap:4px}
+#calls312 .row313 .dial313{color:var(--accent313)}
+#calls312 .quick313{margin:13px 0}
+#calls312 .row313 .identity313{justify-content:flex-start}
+#calls312 .row313 em{font-size:12px;line-height:1.6}
+@media(max-height:510px){#calls312 .missedGrid316 button{padding:5px;min-height:36px;flex-direction:row;font-size:12px}#calls312 .missedGrid316 svg{display:none}#calls312 h3{margin:3px 0}}
+#contacts311{width:min(100vw,490px);height:min(100dvh,860px);max-height:100dvh;max-width:100vw;box-sizing:border-box;padding:12px 16px 24px;--green317:#006953;--grey317:#566765;--pale317:#f0f5f4}
+body:is(.dark,[data-theme=dark]) #contacts311{--green317:#79edc7;--grey317:#bfd5d0;--pale317:#213d3c}
+@media(max-width:490px){#contacts311{border-radius:0}}
+#contacts311 :is(.top317,.add317,.search317,.person317,.answer317){display:flex;align-items:center;gap:8px}
+#contacts311 :is(.top317,.add317,.person317) button{width:auto;border:0;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;background:none;color:var(--green317);font-size:14px!important;padding:4px 0;min-height:42px;font-weight:650}
+#contacts311 .top317 h3{flex:1;text-align:center;margin:0}
+#contacts311 .search317{background:var(--pale317);border-radius:26px;padding:0 14px;color:var(--grey317);margin:12px 0}
+#contacts311 .search317 input{background:none;color:inherit;outline:none;border:none;box-shadow:none;margin:0;padding:11px 0;min-width:0;font-size:16px!important}
+#contacts311 .search317:focus-within{outline:2px solid var(--green317)}
+#contacts311 .add317 button{flex:1;border:1px solid #72958955;border-radius:12px}
+#contacts311 svg{width:20px;height:20px;flex:none}
+#contacts311 h4{margin:22px 0 5px;font-size:15px;color:var(--grey317)}
+#contacts311 .person317{padding:11px 0;gap:6px;border-bottom:1px solid #72958930;flex-wrap:wrap}
+#contacts311 .person317 i{border-radius:50%;width:44px;height:44px;color:#27423f;display:grid;place-items:center;font:650 19px system-ui}
+#contacts311 .person317 .who317{display:block;flex:1;min-width:90px;text-align:left;color:inherit;margin-left:5px}
+#contacts311 .who317 :is(strong,small,em){display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#contacts311 .who317 strong{font-size:16px}
+#contacts311 .who317 small,#contacts311 .answer317 small{color:var(--grey317);font-weight:450}
+#contacts311 .who317 em{font:550 12px/1.6 system-ui;color:var(--green317);white-space:normal}
+#contacts311 .person317 .ic317{width:34px}
+#contacts311 .person317 .wa317{padding:5px 9px;min-height:36px;background:var(--pale317);border-radius:20px;font-size:12px!important}
+#contacts311 .person317 b{border-radius:22px;background:#007458;color:white;padding:2px 7px;font-size:12px}
+#contacts311 .answer317{width:100%;flex-wrap:wrap}
+#contacts311 .answer317 small{width:100%}
+#contacts311 .answer317 button{flex:1;color:white;background:#00735c}
+#contacts311 .answer317 button:last-child{color:#aa2037;background:#ffebee}
+</style>
+<style>
+.safety317{display:flex;align-items:center;width:100%;gap:8px}
+body .panel238 .safety317 button,#contacts311 .safety317 button{flex:1;color:#af2039;background:#ffedef;border-radius:12px;padding:9px 4px;font-weight:650}
+#contacts311 .answer317 button:last-child{background:var(--pale317);color:var(--grey317)}
 </style></head>
 <body>
   <!-- WhatsApp-style Registration Gate -->
@@ -1038,7 +1081,7 @@ body .panel238 p.hint316{font-size:14px;line-height:1.55;margin:10px 0}
       }
       const loading=document.createElement('button')
       loading.className='reg-primary-btn'
-      loading.textContent='YaroChat · v2.3.16 …'
+      loading.textContent='YaroChat · v2.3.17 …'
       loading.onclick=()=>location.reload()
       gate.prepend(loading);gate.classList.add('restoring')
       const retry=()=>loading.textContent='फिर कोशिश करें · Retry ↻'
@@ -1236,8 +1279,9 @@ document.getElementById("m-site").onclick =()=>{vMenu.classList.remove('open');s
     const openedAt=Date.now();let liveMeta={};const expiry=new Map();
     function applyAccess(meta){
       if(meta.revokedAt||meta.visitorUntil===-1){leaveLive(true);return}
+      for(const [g,x] of Object.entries(meta.links311||{}))if(liveMeta.links311?.[g]?.waiting317&&!x.waiting317)failed311.delete(g)
       const firstPresence=!liveMeta.registeredAt&&meta.registeredAt;liveMeta=meta;if(firstPresence&&!meta.banned)queueMicrotask(()=>visitorPulse());clockLabel(meta);showAgent();
-      access=meta.permissions||{};blocked=meta.banned===true;paint310();queueMicrotask(sync311);
+      access=meta.permissions||{};blocked=meta.banned===true;if(blocked){current238?.end(false);window.dispatchEvent(new Event('ban317'));setBanner('Account blocked · एडमिन ने खाता ब्लॉक किया है','err')}paint310();queueMicrotask(sync311);
       const allow={voice:['hdr-phone-btn'],photo:['att-cam'],video:['hdr-video-btn']};
       for(const [key,ids] of Object.entries(allow))for(const id of ids)
         document.getElementById(id).style.setProperty('display',access[key]&&!blocked?(id.startsWith('att')?'flex':'grid'):'none','important');
@@ -1297,7 +1341,7 @@ document.getElementById("m-site").onclick =()=>{vMenu.classList.remove('open');s
         d.addEventListener("touchstart",()=>{pressTimer=setTimeout(()=>{d.classList.add("held234");react()},500)});
         for(const ev of ["touchmove","touchend","touchcancel"])d.addEventListener(ev,()=>clearTimeout(pressTimer));
         d.oncontextmenu=e=>{e.preventDefault();clearTimeout(pressTimer);react()};window.paintReaction(d,m);
-        if(m.text&&d.firstElementChild)rich312(d.firstElementChild,d.firstElementChild.textContent);renderDecision(d,m);time236(d,m.createdAt);window.setup234(d,id,key,m);renderMedia313(d,id,key,m);msgNodes.set(key, d); stream.appendChild(d); document.getElementById("messages").scrollTop = 1e9;
+        if(m.text&&d.firstElementChild)rich312(d.firstElementChild,d.firstElementChild.textContent);renderDecision(d,m);time236(d,m.createdAt);window.setup234(d,id,key,m);if(['ask317','connected317','wait317'].includes(d.notice311?.scope))d.addEventListener('click',()=>{if(!d.classList.contains('held234'))window.requests317()});renderMedia313(d,id,key,m);msgNodes.set(key, d); stream.appendChild(d); document.getElementById("messages").scrollTop = 1e9;
       });
       msgsRef.on("child_changed",s=>{track310(s.key,s.val());const d=msgNodes.get(s.key);window.paintReaction(d,s.val());renderDecision(d,s.val())});
       msgsRef.on("child_removed", (s) => {track310(s.key,null); msgNodes.get(s.key)?.remove(); msgNodes.delete(s.key); });
@@ -1349,6 +1393,7 @@ document.getElementById("m-site").onclick =()=>{vMenu.classList.remove('open');s
 
 
       db.ref("chatsConfig/autoReplyEnabled").on("value", (s) => { if (s.val() !== null) autoReplyEnabled = Boolean(s.val()); });
+      addEventListener("ban317",()=>{if(vcActive)stopCall(false);setRing(false);ui('vc-ring').style.display='none'})
       addEventListener("yc-stop",()=>{if(vcActive)stopCall();setRing(false)});let callWatch;
       function watchCalls(){
       if(!registered())return;
@@ -1531,7 +1576,7 @@ function stop311(){
 window.addEventListener('change311',()=>{
  const tab=document.getElementById('contacts313');if(!tab)return
  const n=Array.from(active311).reduce((a,[g,s])=>a+Object.entries(s.events).filter(([k,m])=>m.type==='peer238'&&m.from!==getRoomId()&&!localStorage.getItem('seen311.'+g+'.'+k)).length,0)
- if(n)tab.dataset.n=n;else delete tab.dataset.n
+ const total=n+Object.values(liveMeta.links311||{}).filter(incoming317).length;if(total)tab.dataset.n=total;else delete tab.dataset.n
 })
 window.addEventListener('yc-stop',stop311);window.addEventListener('yc-stop',resetLog312);window.addEventListener('yc-room',historyStart312)
 window.addEventListener('yc-room',()=>{
@@ -1545,12 +1590,12 @@ window.addEventListener('yc-room',()=>{
 })
 function permitted311(g){
  const x=link311(g)
- return registered()&&!blocked&&access.text!==false&&x&&book311[x.phone]&&!book311[x.phone].blocked
+ return registered()&&!blocked&&access.text!==false&&x&&book311[x.phone]&&!book311[x.phone].blocked&&(!x.accept317||x.accept317===book311[x.phone].token)
 }
 function sync311(){
  for(const [g,s] of active311)if(!permitted311(g))s.stop()
  for(const [g,x] of Object.entries(liveMeta.links311||{})){
-  if(!permitted311(g)||active311.has(g)||Date.now()-(failed311.get(g)||0)<12000)continue
+  if(!permitted311(g)||active311.has(g)||Date.now()-(failed311.get(g)||0)<(x.waiting317&&!document.querySelector('#contacts311[open]')?55000:12000))continue
   const base=db.ref('dm311/'+g),events=base.child('events').limitToLast(100),marks=base.child('receipts').limitToLast(150)
   const s={base,events:{},marks:{},ready:false,stop(){
    events.off('value',draw);marks.off('value',read)
@@ -1608,6 +1653,8 @@ function watch311(b,fn){
 }
 function format311(n){
  const L=txt311,can=n.allow===true
+ const action={ask317:L('Chat request. Tap to accept or decline','चैट अनुरोध। स्वीकार करने या मना करने के लिए यहाँ दबाएँ','चॅट विनंती उघडा','చాట్ అభ్యర్థనను తెరవండి'),wait317:L('Admin approved. Waiting for acceptance','एडमिन ने मंज़ूर किया। सामने वाले की स्वीकृति बाकी है'),connected317:L('Connected. Tap to open contacts','जुड़ गए हैं। संपर्क खोलने के लिए दबाएँ'),declined317:L('Chat request declined','चैट अनुरोध अस्वीकार हुआ')}[n.scope]
+ if(action)return n.peer+' · '+action
  const subject={text:chats311(),direct:chats311(),call:L('Call access','कॉल अनुमति','कॉल परवानगी','కాల్ అనుమతి'),group:L('Group','ग्रुप','गट','గ్రూప్')}[n.scope]||(Object.hasOwn(permissions,n.scope)?requestLabel(n.scope):n.scope)
  const who=subject+(n.peer?' · '+n.peer:'')
  const status=can?L('Congratulations! The admin has granted permission. You can try it now.','बधाई हो! एडमिन ने आपको अनुमति दे दी है। अब आप इसका इस्तेमाल कर सकते हैं।','अभिनंदन! प्रशासकाने परवानगी दिली आहे. आता वापरून पाहा.','అభినందనలు! అడ్మిన్ అనుమతి ఇచ్చారు. ఇప్పుడు ప్రయత్నించండి.'):L('The admin has not granted permission. You can contact support for help.','एडमिन ने आपको अनुमति नहीं दी है। मदद के लिए सहायता टीम से संपर्क करें।','प्रशासकाने परवानगी दिलेली नाही. मदतीसाठी संपर्क करा.','అడ్మిన్ అనుమతి ఇవ్వలేదు. సహాయం కోసం సంప్రదించండి.')
@@ -1631,65 +1678,188 @@ function settings311(n){
  row('voice',txt311('Allow voice calls','वॉइस कॉल की अनुमति','व्हॉइस कॉल','వాయిస్ కాల్స్'))
  row('video',txt311('Allow video requests','वीडियो अनुरोध की अनुमति','व्हिडिओ विनंत्या','వీడియో అభ్యర్థనలు'))
  row('group',n?txt311('May add me to a group','मुझे ग्रुप में जोड़ सकते हैं','मला गटात जोडू शकतात','నన్ను గ్రూపులో చేర్చవచ్చు'):txt311('Allow group additions by selected contacts','सिर्फ़ चुने हुए संपर्क मुझे ग्रुप में जोड़ सकें','निवडक संपर्क गटात जोडू शकतात','ఎంచుకున్న వారే గ్రూపులో చేర్చవచ్చు'))
- if(n)row('blocked',txt311('Block this contact','इस संपर्क को ब्लॉक करें','हा संपर्क ब्लॉक करा','ఈ వ్యక్తిని బ్లాక్ చేయి'))
+ if(n){safety317(b,n,c.name,Object.keys(liveMeta.links311||{}).find(k=>link311(k).phone===n));if(c.blocked)row('blocked',txt311('Block this contact','इस संपर्क को ब्लॉक करें','हा संपर्क ब्लॉक करा','ఈ వ్యక్తిని బ్లాక్ చేయి'))}
  else for(const [phone,x] of Object.entries(book311))button238(b,x.name+' ›',()=>settings311(phone))
 }
-function saveContact311(b,f,alias312=''){
- const name=field238(b,txt311('Contact name','संपर्क का नाम','संपर्काचे नाव','పేరు'),alias312,50)
- el238(b,'p',txt311('Only this name and number go to the admin. Both people must save each other. Admin can review chats and call details.','सिर्फ़ यह नाम और नंबर एडमिन को भेजे जाएँगे। दोनों एक-दूसरे को सेव करें। एडमिन चैट और कॉल का विवरण देख सकते हैं।','दोघांनी संपर्क जतन करा. प्रशासक नाव, क्रमांक व गप्पा पाहू शकतात.','ఇద్దరూ ఒకరి నంబరు ఒకరు సేవ్ చేయాలి. అడ్మిన్ పేరు, నంబరు, చాట్ చూడగలరు.'))
- button238(b,txt311('Save & request chat','सेव करके चैट की अनुमति माँगें','जतन करा व परवानगी मागा','సేవ్ చేసి అనుమతి అడగండి'),async()=>{
-  const n=normalize238(f.value),alias=name.value.trim()
-  if(!alias)return name.focus()
-  if(n===normalize238(store.phone))throw Error(txt311('Choose another number','दूसरा नंबर चुनें','दुसरा क्रमांक निवडा','మరో నంబరు ఎంచుకోండి'))
-  const ref=me311().child('book311/'+n)
-  try{await ref.transaction(prev=>prev?{...prev,name:alias,token:liveMeta.denied311?.[n]===prev.token?random238():prev.token}:{name:alias,token:random238(),group:false})}
-  catch(e){if(/permission/i.test(String(e)))throw Error(txt311('Could not save. Ask the admin to check Firebase Rules and your account.','सेव नहीं हुआ। एडमिन से Firebase के नियम और खाते की अनुमति जाँचने को कहें।','नोंद झाली नाही. Firebase नियम आणि खाते तपासा.','సేవ్ కాలేదు. Firebase నియమాలు తనిఖీ చేయండి.'));throw e}
-  b.close();if(!document.querySelector('#contacts311[open]'))people238()
+function report317(n,label){
+ const t=txt311,b=box238(t('Report contact','रिपोर्ट करें','तक्रार करा','ఫిర్యాదు'));back311(b)
+ el238(b,'strong',label+' · +'+n)
+ el238(b,'p',t('Only the admin receives your report and account details.','यह रिपोर्ट और आपके खाते का विवरण सिर्फ़ एडमिन को जाएगा।'))
+ const options=el238(b,'select')
+ options.style.cssText='width:100%;padding:12px;font:inherit;border-radius:12px'
+ const reasons=[t('Choose a reason','कारण चुनें'),t('Repeated requests','बार-बार अनुरोध'),t('Harassment','परेशान करना'),t('Spam or fraud','स्पैम या धोखाधड़ी'),t('Abusive messages','आपत्तिजनक संदेश'),t('Other','अन्य')]
+ reasons.forEach((v,i)=>options.add(new Option(v,String(i))))
+ options.ariaLabel=reasons[0]
+ const details=field238(b,t('Details (optional)','विवरण (वैकल्पिक)'),'',300),hint=el238(b,'small')
+ button238(b,t('Send to admin','एडमिन को भेजें'),async()=>{
+  const i=options.selectedIndex,note=details.value.trim()
+  if(i<=0||i===5&&!note){hint.textContent=i<=0?reasons[0]:t('Enter the reason','कारण लिखें');return}
+  if(!connected24||blocked||access.text===false)throw Error(t('Check your connection and chat permission','कनेक्शन और चैट की अनुमति जाँचें'))
+  const reason=reasons[i]+(note?' · '+note:'')
+  await post238({type:'report317',number317:n,reason317:reason,text:'⚑ '+t('Report','रिपोर्ट')+' · +'+n+' · '+reason})
+  b.close();alert(t('Report sent to admin','रिपोर्ट एडमिन को भेज दी गई है।'))
  })
+}
+function safety317(parent,n,label,g){
+ const t=txt311,actions=el238(parent,'div');actions.className='safety317'
+ if(!book311[n]?.blocked)button238(actions,t('Block','ब्लॉक करें','ब्लॉक करा','బ్లాక్'),async()=>{
+  if(!confirm('+'+n+' · '+t('Block messages, calls and requests from this number?','इस नंबर की सीधी चैट, कॉल और अनुरोध बंद करें?')))return
+  if(g&&link311(g)&&incoming317(link311(g)))await decide317(g,false,true)
+  else{
+   const result=await me311().child('book311/'+n).transaction(c=>c?{...c,blocked:true}:undefined,undefined,false)
+   if(!result.committed)throw Error(t('Reopen contacts','संपर्क फिर खोलें'))
+  }
+  if(parent.tagName==='DIALOG')parent.close()
+ })
+ button238(actions,t('Report','रिपोर्ट करें','तक्रार','ఫిర్యాదు'),()=>report317(n,label))
+}
+
+function incoming317(x){
+ const c=book311[x.phone]
+ return x.accept317&&!c?.blocked&&c?.token!==x.accept317&&c?.token!==x.no317
+}
+function note317(text){
+ post238({type:'text',text}).catch(()=>setBanner(txt311('Saved. Admin message pending.','सेव हुआ। एडमिन को संदेश नहीं पहुँचा।'),'err'))
+}
+async function decide317(g,yes,block=false){
+ const x=link311(g)
+ if(!x||!incoming317(x)||!registered()||blocked||access.text===false||!connected24)throw Error(txt311('Check connection and permissions','कनेक्शन और अनुमति जाँचें'))
+ const n=x.phone
+ const res=await me311().child('book311/'+n).transaction(prev=>{
+  if(link311(g)?.accept317!==x.accept317||prev?.blocked||[x.accept317,x.no317].includes(prev?.token))return
+  return {...(prev||{name:x.peerName||'+'+n,group:false}),token:yes?x.accept317:x.no317,blocked:block}
+ },undefined,false)
+ if(res.committed)note317(txt311(yes?'Chat accepted':'Chat declined',yes?'चैट स्वीकार की':'चैट अस्वीकार की')+' · '+x.peerName+' · +'+n)
+}
+function saveContact311(b,f,alias312=''){
+ const t=txt311,name=field238(b,t('Name (optional)','नाम (ज़रूरी नहीं)','नाव (ऐच्छिक)','పేరు (ఐచ్ఛికం)'),alias312,50)
+ const hint=el238(b,'p');hint.className='hint316'
+ const normal=t('Admin reviews your request first. Chat opens after acceptance. Admin can see this contact, chat and call details.','पहले एडमिन मंज़ूरी देंगे, फिर सामने वाला स्वीकार करेगा। एडमिन संपर्क, चैट और कॉल का विवरण देख सकते हैं।','प्रशासक व समोरची व्यक्ती मंजुरी देतील. प्रशासक संपर्क, गप्पा व कॉल तपशील पाहू शकतात.','అడ్మిన్, అవతలి వ్యక్తి అంగీకరించాలి. అడ్మిన్ చాట్, కాల్ వివరాలు చూడగలరు.')
+ function show(n){
+  b.close()
+  if(!document.querySelector('#contacts311[open]'))people238()
+  const list=ui('contacts311'),q=list?.querySelector('input[type=search]')
+  if(q){q.value='';q.oninput()}
+  list?.querySelector('[data-number="'+n+'"]')?.scrollIntoView({block:'center'})
+ }
+ async function save(share){
+  const n=normalize238(f.value)
+  if(n===normalize238(store.phone))throw Error(t('Choose another number','दूसरा नंबर चुनें','दुसरा क्रमांक निवडा','మరో నంబరు ఎంచుకోండి'))
+  if(book311[n]||Object.values(liveMeta.links311||{}).some(l=>l.phone===n))return show(n)
+  if(!connected24||!registered()||blocked||access.text===false)throw Error(t('Check chat access and connection','चैट की अनुमति और कनेक्शन जाँचें'))
+  const alias=name.value.trim()||'+'+n
+  const result=await me311().child('book311/'+n).transaction(prev=>prev?undefined:{name:alias,token:random238(),group:false},undefined,false)
+  if(result.committed)note317(t('Chat request','चैट अनुरोध','गप्पांची विनंती','చాట్ అభ్యర్థన')+' · '+alias+' · +'+n)
+  show(n)
+  if(share&&result.committed)quickInvite316(n)
+ }
+ const submit=button238(b,'',()=>save(false)),wa=button238(b,t('Save & invite on WhatsApp','सेव करके WhatsApp पर बुलाएँ','WhatsApp वर आमंत्रण','WhatsApp ఆహ్వానం'),()=>save(true))
+ submit.className='send313'
+ f.oninput=()=>{
+  let n;try{n=normalize238(f.value)}catch{}
+  const prev=book311[n],link=Object.values(liveMeta.links311||{}).find(l=>l.phone===n)
+  const exists=prev||link
+  hint.textContent=exists?(prev?t('Already saved','पहले से सेव है','आधीच जतन केले','ఇప్పటికే ఉంది'):t('Request received','अनुरोध आया है'))+' · '+(prev?.name||link.peerName):normal
+  name.disabled=!!exists;wa.style.display=exists?'none':''
+  submit.textContent=exists?t('View contact','संपर्क देखें','संपर्क पहा','చూడండి'):t('Save & request chat','सेव करें और अनुरोध भेजें','जतन करा आणि विनंती पाठवा','సేవ్ చేసి అభ్యర్థించండి')
+ }
+ f.oninput()
+}
+async function pick317(done){
+ if(native238){window.picked238=done;nativeAction238('pick');return}
+ if(navigator.contacts?.select){
+  let item
+  try{[item]=await navigator.contacts.select(['name','tel'],{multiple:false})}
+  catch(e){if(e.name==='AbortError')return;return contacts238()}
+  if(!item)return
+  const options=[...new Set(item.tel||[])]
+  if(options.length>1){
+   const b=box238(item.name?.[0]||txt311('Choose number','नंबर चुनें'));back311(b)
+   for(const n of options)button238(b,n,()=>{b.close();done(n,item.name?.[0])})
+  }else done(options[0]||'',item.name?.[0])
+ }else contacts238()
 }
 function contactsList311(b){
  b.id='contacts311'
- const head=el238(b,'div');head.className='actions311'
- button238(head,txt311('+ Contact','+ संपर्क','+ संपर्क','+ పరిచయం'),()=>contacts238())
- button238(head,priv311(),()=>settings311())
+ const t=txt311
+ const top=el238(b,'div');top.className='top317'
+ top.append(b.querySelector('button'),b.querySelector('h3'))
+ button238(top,priv311(),()=>settings311())
+ const search=el238(b,'label');search.className='search317';search.append(svg313('search'))
+ const q=field238(search,t('Search name or number','नाम या नंबर खोजें','नाव किंवा क्रमांक शोधा','పేరు లేదా నంబర్'));q.type='search'
+ const add=el238(b,'div');add.className='add317'
+ if(native238||navigator.contacts?.select){
+  const pick=button238(add,t('Phone contacts','फ़ोन से चुनें','फोनमधून निवडा','ఫోన్ పరిచయాలు'),()=>pick317((n,label)=>{if(b.open)contacts238('',n||'',String(label||'').slice(0,50))}))
+  pick.prepend(svg313('contacts'))
+ }
+ button238(add,t('+ New number','+ नया नंबर','+ नवीन क्रमांक','+ కొత్త నంబర్'),()=>contacts238('',/^[\d +()-]+$/.test(q.value)?q.value:''))
  const list=el238(b,'div')
- watch311(b,()=>{
+ function paint(){
   list.replaceChildren()
   if(!registered())return
-  if(oldRules316||failed311.has('settings'))el238(list,'p',txt311('Check Firebase Rules with your admin if contacts or sharing fail.','संपर्क या शेयरिंग में दिक्कत हो तो एडमिन Firebase के नियम जाँचें।','Firebase नियम तपासा.','Firebase నియమాలు తనిఖీ చేయండి.'))
-  if(!Object.keys(book311).length)el238(list,'p',txt311('Save each other’s numbers. After admin approval, tap a name to chat. No group needed.','एक-दूसरे का नंबर सेव करें। एडमिन की मंज़ूरी के बाद नाम पर टैप करें। ग्रुप बनाना ज़रूरी नहीं है।','एकमेकांचे क्रमांक जतन करा. मंजुरीनंतर नाव निवडा.','ఇద్దరూ నంబర్లు సేవ్ చేయండి. అనుమతి తర్వాత పేరు నొక్కండి.'))
-  for(const [n,c] of Object.entries(book311)){
-   const g=Object.keys(liveMeta.links311||{}).find(k=>link311(k).phone===n),s=active311.get(g)
-   const card=el238(list,'article'),h=el238(card,'div');h.className='actions311'
+  if(blocked){el238(list,"p",t("Account blocked","एडमिन ने खाता ब्लॉक किया है"));return}
+  if(oldRules316||failed311.has('settings'))el238(list,'p',t('Contacts unavailable. Check Firebase Rules.','संपर्क लोड नहीं हुए। Firebase नियम जाँचें।'))
+  const all=new Map(Object.entries(book311).map(([n,c])=>[n,{n,c}]))
+  for(const [g,x] of Object.entries(liveMeta.links311||{}))all.set(x.phone,{n:x.phone,c:book311[x.phone],x,g})
+  const rows=[],term=q.value.trim().toLowerCase(),digits=term.replace(/[\s()+.-]/g,'')
+  for(const {n,c,x,g} of all.values()){
+   const s=active311.get(g),ready=s?.ready&&!c?.blocked,incoming=x&&incoming317(x),denied=c&&!x&&liveMeta.denied311?.[n]===c.token
+   const name=c?.name&&c.name!=='+'+n?c.name:x?.peerName||'+'+n
+   if(term&&![name,x?.peerName].some(v=>v?.toLowerCase().includes(term))&&!(digits&&n.includes(digits)))continue
    const unread=s&&Object.entries(s.events).filter(([k,m])=>m.type==='peer238'&&m.from!==getRoomId()&&!localStorage.getItem('seen311.'+g+'.'+k)).length
-   const ready=s?.ready&&!c.blocked,denied=!g&&liveMeta.denied311?.[n]===c.token
-   card.className='pair316'
-   const saved=String(link311(g)?.peerName||'')
-   if(ready){
-    el238(card,'strong','✓ '+txt311('Approved','मंज़ूर','मंजूर','ఆమోదం')+' · '+(saved||c.name)).className='ok316'
-    const who=directWho311(g)
-    el238(card,'p',[['voice',who?.voice],['video',who?.voice&&who?.video],['file',access.file&&policy313.video]].map(([k,on])=>(k==='file'?txt311('Send video','वीडियो भेजें','व्हिडिओ पाठवा','వీడియో పంపండి'):requestLabel(k))+(on?' ✓':' –')).join('   ·   ')).className='hint316'
-   }
-   button238(h,c.name+(unread?' · '+unread:''),()=>{b.close();chat311(g)}).disabled=!ready
-   button238(h,'⚙ '+priv311(),()=>settings311(n))
-   if(!c.blocked){
-    const row=el238(card,'div');row.className='actions311'
-    const start=video=>{
-     const who=ready&&directWho311(g)
-     if(who?.voice&&(!video||who.video))return peerCall238(g,who,null,video)
-     const ask=box238(c.name);back311(ask)
-     el238(ask,'p',ready?txt311('Check the call permissions for both contacts and the admin.','कॉल के लिए दोनों की और एडमिन की अनुमति जाँचें।','परवानग्या तपासा.','అనుమతులు చూడండి.'):txt311('No approved Lite connection yet. The number may not be registered, saved by both people or approved.','अभी Lite पर संपर्क नहीं जुड़ा है। नंबर पंजीकृत न होने, दोनों ओर सेव न होने या अनुमति लंबित होने की वजह हो सकती है।','Lite जोडणी नाही. नोंदणी व परवानगी तपासा.','Lite కనెక్షన్ లేదు. నమోదు, అనుమతి చూడండి.'))
-     if(!denied&&!g||ready)button238(ask,txt311('Open phone dialer','फ़ोन डायलर खोलें','फोन डायलर','ఫోన్ డయలర్'),()=>open238('tel:+'+n))
-    }
-    button238(row,'☎ '+txt311('Call','कॉल','कॉल','కాల్'),()=>start(false))
-    button238(row,'▣ '+txt311('Video','वीडियो','व्हिडिओ','వీడియో'),()=>start(true))
-   }
-   if(!ready&&!denied&&!c.blocked)button238(card,txt311('Invite on WhatsApp','WhatsApp पर बुलाएँ','WhatsApp वर बोलवा','WhatsApp ఆహ్వానం'),()=>quickInvite316(n))
-   if(denied)button238(card,txt311('Request again','फिर अनुरोध करें','पुन्हा विनंती करा','మళ్లీ అడగండి'),()=>me311().child('book311/'+n+'/token').set(random238()))
-   el238(card,'small','+'+n+' · '+(c.blocked?txt311('Blocked','ब्लॉक','ब्लॉक','బ్లాక్'):denied?txt311('Admin declined','एडमिन ने अनुमति नहीं दी','परवानगी नाकारली','అనుమతి ఇవ్వలేదు'):ready?chats311():g?txt311('Unavailable','उपलब्ध नहीं','उपलब्ध नाही','అందుబాటులో లేదు'):txt311('Waiting for both contacts and admin','दोनों के सेव करने और मंज़ूरी की प्रतीक्षा','दोन्ही संपर्क व मंजुरीची प्रतीक्षा','రెండు పరిచయాలు, అనుమతి కోసం వేచి ఉంది')))
+   const at=s?Math.max(0,...Object.values(s.events).map(m=>Number(m.at)||0)):0
+   rows.push({n,c,x,g,name,ready,incoming,denied,unread,at,rank:incoming?0:ready?1:2})
   }
- })
+  if(!rows.length)el238(list,'p',term?t('No matches','कोई संपर्क नहीं मिला'):t('Choose a contact once. After admin approval they can accept here.','एक बार संपर्क चुनें। एडमिन की मंज़ूरी के बाद दूसरा व्यक्ति यहीं स्वीकार कर सकेगा।','संपर्क निवडा. मंजुरीनंतर विनंती स्वीकारता येईल.','ఒక పరిచయాన్ని ఎంచుకోండి.')).className='hint316'
+  let last=-1
+  for(const {n,c,x,g,name,ready,incoming,denied,unread,rank} of rows.sort((a,b)=>a.rank-b.rank||b.at-a.at||a.name.localeCompare(b.name))){
+   if(last!==rank)el238(list,'h4',[t('Requests','अनुरोध','विनंत्या','అభ్యర్థనలు'),chats311(),t('Saved contacts','सेव किए संपर्क','जतन केलेले संपर्क','సేవ్ చేసిన పరిచయాలు')][last=rank])
+   const row=el238(list,'div');row.className='person317';row.dataset.number=n
+   const face=el238(row,'i',name.startsWith('+')?'#':(typeof Intl.Segmenter==='function'?[...new Intl.Segmenter().segment(name)][0]?.segment:Array.from(name)[0])?.toUpperCase())
+   face.style.background=['#e3e1ff','#d4f6ea','#ffead0','#fbe0ea','#dcedff'][Number(n.slice(-2))%5]
+   const body=button238(row,'',()=>{if(ready){b.close();chat311(g)}else if(incoming)row.querySelector('.answer317 button')?.focus();else if(c)settings311(n)})
+   body.className='who317'
+   el238(body,'strong',name);if(name!=='+'+n)el238(body,'small','+'+n)
+   const status=c?.blocked?t('Blocked','ब्लॉक किया'):incoming?t('Approved by admin','एडमिन ने मंज़ूर किया'):x?.no317===c?.token&&x?.no317?t('Declined','मना किया'):denied?t('Request declined','अनुरोध अस्वीकार'):ready?'':x?.waiting317?t('Waiting for acceptance','स्वीकृति बाकी'):x?t('Connecting or paused','कनेक्शन की जाँच करें'):t('Saved · Pending approval','सेव है · मंज़ूरी बाकी','जतन केले · मंजुरी बाकी','ఆమోదం పెండింగ్')
+   if(status)el238(body,'em',status)
+   if(unread)el238(row,'b',String(unread))
+   const icon=(role,label,fn)=>{const v=button238(row,'',fn);v.className='ic317';v.ariaLabel=label;v.append(svg313(role))}
+   if(incoming){
+    const actions=el238(row,'div');actions.className='answer317'
+    el238(actions,'small',t('Admin can review chats and call details.','एडमिन चैट और कॉल का विवरण देख सकते हैं।'))
+    button238(actions,t('Accept','स्वीकार करें','स्वीकारा','అంగీకరించు'),()=>decide317(g,true))
+    button238(actions,t('Decline','मना करें','नाकारा','తిరస్కరించు'),()=>decide317(g,false))
+    safety317(row,n,name,g)
+   }else{
+    if(ready){
+     for(const k of ['phone','video'])icon(k,k==='video'?t('Video','वीडियो'):t('Call','कॉल'),()=>{
+      const who=directWho311(g)
+      if(!who?.voice||k==='video'&&!who.video)return alert(t('Check call permissions in chat','चैट में कॉल की अनुमति जाँचें'))
+      return peerCall238(g,who,null,k==='video')
+     })
+    }else if(c&&!c.blocked&&(!x||x.waiting317)){
+     const action=button238(row,denied?t('Retry','फिर भेजें'):'WhatsApp',async()=>{
+      if(!denied)return quickInvite316(n)
+      const res=await me311().child('book311/'+n).transaction(v=>v&&!v.blocked&&v.token===c.token?{...v,token:random238()}:undefined)
+      if(res.committed)note317(t('Chat request','चैट अनुरोध')+' · '+name+' · +'+n)
+     });action.className='wa317'
+    }
+    if(c)icon('tools',priv311()+' · '+t('Block / Report','ब्लॉक / रिपोर्ट'),()=>settings311(n))
+   }
+  }
+ }
+ q.oninput=paint;watch311(b,paint)
+ for(const [g,x] of Object.entries(liveMeta.links311||{}))if(x.waiting317)failed311.delete(g)
+ sync311()
 }
+if(new URLSearchParams(location.search).get('requests')==='1')sessionStorage.setItem('requests317','1')
+window.requests317=()=>{
+ sessionStorage.setItem('requests317','1')
+ if(!registered())return
+ sessionStorage.removeItem('requests317')
+ if(!document.querySelector('#contacts311[open]'))people238()
+}
+window.addEventListener('yc-room',()=>setTimeout(()=>{if(sessionStorage.getItem('requests317'))window.requests317()},450))
 function chat311(g){
  const s=active311.get(g),x=link311(g),who=directWho311(g)
  if(!s?.ready||!who)return
@@ -2053,7 +2223,7 @@ const full235=add('full235',async()=>{
 })
 menu.append(full235,logout24)
 // The Android shell and hosted page can be released independently.
-const version='2.3.16',installed312=navigator.userAgent.match(/YaroAndroid\/([\d.]+)/)?.[1]
+const version='2.3.17',installed312=navigator.userAgent.match(/YaroAndroid\/([\d.]+)/)?.[1]
 const update=add('ycUpdate',details312)
 const valid237=v=>typeof v==='string'&&/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(v)
 const ahead312=(x,y)=>valid237(x)&&valid237(y)&&x.localeCompare(y,'en',{numeric:true})>0
@@ -2811,7 +2981,7 @@ async function push236(on){
  const {key}=await api236('pushKey')
  if(!key)throw Error('Push service unavailable')
  if(!sub)sub=await sw.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
- await api236('subscribe',{subscription:sub,version:'2.3.16'})
+ await api236('subscribe',{subscription:sub,version:'2.3.17'})
 }
 let alertAt236=0
 document.addEventListener('visibilitychange',()=>{
@@ -3116,6 +3286,7 @@ function shareText238(text){
 }
 function normalize238(raw){
  let n=raw.replace(/[\s()+.-]/g,'')
+ if(/^0[6-9]\d{9}$/.test(n))n=n.slice(1)
  if(/^91[6-9]\d{9}$/.test(n))n=n.slice(2)
  if(!/^[6-9]\d{9}$/.test(n))throw Error(txt311('Enter a valid 10-digit mobile number.','सही 10 अंकों का नंबर डालें।','१० अंकी क्रमांक द्या.','10 అంకెల నంబరు ఇవ్వండి.'))
  return '91'+n
@@ -3123,21 +3294,23 @@ function normalize238(raw){
 function quickInvite316(raw){
  if(!registered()||blocked||access.text===false)return
  const n=normalize238(raw)
+ if(book311[n]?.blocked)return
  if(n===normalize238(store.phone))throw Error('Choose another number · दूसरा नंबर चुनें')
  const t=txt311
- const text=t('Join me on YaroChat Lite. Save my number under Contacts and request chat.','YaroChat Lite में जुड़ें। संपर्क में मेरा नंबर सेव करके चैट की अनुमति माँगें।','YaroChat Lite मध्ये माझा क्रमांक जतन करा.','YaroChat Lite లో నా నంబర్ సేవ్ చేయండి.')+'\n'+base238+'\nAndroid ↓ '+base238+'YaroChat-Lite-2.3.16.apk'
+ const url=base238+'join.html'
+ const text=t('Join me on YaroChat Lite. Open Contacts to accept or decline after admin approval.','YaroChat Lite में जुड़ें। एडमिन की मंज़ूरी के बाद संपर्क में स्वीकार करें या मना करें।','YaroChat Lite मध्ये विनंती उघडा.','YaroChat Lite అభ్యర్థన చూడండి.')+'\n'+url
  const b=box238('WhatsApp · +'+n);back311(b)
  el238(b,'p',t('Check the number and tap Send in WhatsApp. This app link does not grant chat access.','नंबर जाँचें और WhatsApp में भेजें दबाएँ। इस लिंक से अपने आप अनुमति नहीं मिलती।','WhatsApp मध्ये पाठवा दाबा.','WhatsApp లో పంపండి నొక్కండి.'))
  const u='https://wa.me/'+n+'?text='+encodeURIComponent(text)
  button238(b,'WhatsApp ↗',()=>open238(u))
  button238(b,t('Share / SMS','शेयर करें','शेअर करा','పంచుకోండి'),()=>shareText238(text))
- const field=field238(b,'Link',base238,180);field.readOnly=true;field.onclick=()=>field.select()
- button238(b,t('Copy link','लिंक कॉपी करें','लिंक कॉपी करा','లింక్ కాపీ'),async()=>{field.select();if(navigator.clipboard)await navigator.clipboard.writeText(base238);else document.execCommand('copy')})
- open238(u)
+ const field=field238(b,'Link',url,180);field.readOnly=true;field.onclick=()=>field.select()
+ button238(b,t('Copy link','लिंक कॉपी करें','लिंक कॉपी करा','లింక్ కాపీ'),async()=>{field.select();if(navigator.clipboard)await navigator.clipboard.writeText(url);else document.execCommand('copy')})
+ if(native238)open238(u)
 }
 function shareInvite312(b,f,group){
  const t=txt311
- const hint=group?t('Only share with the person you want to invite. Joining needs approval.','जिसे बुलाना है सिर्फ़ उसे भेजें। जुड़ने के लिए अनुमति ज़रूरी है।','प्रवेशासाठी मंजुरी आवश्यक आहे.','చేరడానికి అనుమతి అవసరం.'):t('The recipient will see your name and phone number. Calls and chat still need mutual saving and admin approval.','लिंक खोलने वाले को आपका नाम और नंबर दिखेगा। चैट व कॉल के लिए दोनों को संपर्क सेव करना होगा और एडमिन की मंज़ूरी चाहिए।','नाव व क्रमांक दिसेल. दोघांनी संपर्क जतन करा. मंजुरी आवश्यक.','మీ పేరు, నంబరు కనిపిస్తాయి. ఇద్దరూ సేవ్ చేయాలి. అడ్మిన్ అనుమతి అవసరం.')
+ const hint=group?t('Only share with the person you want to invite. Joining needs approval.','जिसे बुलाना है सिर्फ़ उसे भेजें। जुड़ने के लिए अनुमति ज़रूरी है।','प्रवेशासाठी मंजुरी आवश्यक आहे.','చేరడానికి అనుమతి అవసరం.'):t('The recipient will see your name and phone number. Chat requires admin approval and recipient acceptance.','लिंक खोलने वाले को आपका नाम और नंबर दिखेगा। चैट के लिए एडमिन की मंज़ूरी और सामने वाले की सहमति चाहिए।','नाव व क्रमांक दिसेल. प्रशासक आणि समोरच्या व्यक्तीची मंजुरी आवश्यक.','మీ పేరు, నంబరు కనిపిస్తాయి. అడ్మిన్, అవతలి వ్యక్తి అంగీకరించాలి.')
  el238(b,'p',hint)
  const launch=button238(b,t('Create invite link','निमंत्रण लिंक बनाएँ','आमंत्रण लिंक तयार करा','ఆహ్వాన లింక్ సృష్టించండి'),async()=>{
   if(!confirm(hint))return
@@ -3156,7 +3329,7 @@ function shareInvite312(b,f,group){
   button238(sheet,t('Share / SMS','शेयर करें','शेअर करा','పంచుకోండి'),()=>shareText238(text))
   button238(sheet,t('Copy link','लिंक कॉपी करें','लिंक कॉपी करा','లింక్ కాపీ'),async()=>{field.select();if(navigator.clipboard)await navigator.clipboard.writeText(url);else if(!document.execCommand('copy'))return;alert('✓')})
  })
- button238(b,t('Share app only','सिर्फ़ ऐप भेजें','फक्त अ‍ॅप शेअर करा','యాప్ పంచుకోండి'),()=>shareText238('YaroChat Lite\n'+base238+'\nAndroid APK ↓\n'+base238+'YaroChat-Lite-2.3.16.apk'))
+ button238(b,t('Share app only','सिर्फ़ ऐप भेजें','फक्त अ‍ॅप शेअर करा','యాప్ పంచుకోండి'),()=>shareText238('YaroChat Lite\n'+base238+'\nAndroid APK ↓\n'+base238+'YaroChat-Lite-2.3.17.apk'))
 }
 const join312=new URLSearchParams(location.hash.slice(1)).get('invite')
 if(join312!==null){
@@ -3192,13 +3365,13 @@ function contacts238(code='',prefill='',alias312=''){
  button238(b,txt311('‹ Back','‹ वापस','‹ मागे','‹ వెనక్కి'),()=>b.close())
  el238(b,'p',txt311('Choose a number or type it below.','नंबर चुनें या लिखें।','क्रमांक निवडा किंवा लिहा.','నంబరు ఎంచుకోండి లేదా రాయండి.'))
  const f=field238(b,'Mobile · +91',prefill,24);f.type='tel';f.inputMode='tel'
- window.picked238=(n,label)=>{if(b.open){f.value=n;const field=b.querySelector('input:not([type=tel])');if(field&&label)field.value=label.slice(0,50);f.focus()}}
- if(native238){
- button238(b,txt311('Phone contacts','फ़ोन संपर्क','फोन संपर्क','ఫోన్ పరిచయాలు'),()=>nativeAction238('contacts'))
- button238(b,txt311('Choose a number','नंबर चुनें','क्रमांक निवडा','నంబరు ఎంచుకోండి'),()=>nativeAction238('pick'))
- }else if(navigator.contacts?.select)button238(b,'संपर्क चुनें · Pick contact',async()=>{const [c]=await navigator.contacts.select(['tel'],{multiple:false});if(c?.tel?.length)f.value=c.tel[0]})
- if(!code){saveContact311(b,f,alias312);button238(b,txt311('Invite on WhatsApp','WhatsApp पर बुलाएँ','WhatsApp वर बोलवा','WhatsApp ఆహ్వానం'),()=>quickInvite316(f.value))}
- shareInvite312(b,f,code)
+ const done=(n,label)=>{if(!b.open)return;f.value=n||'';const field=b.querySelector('input:not([type=tel])');if(field)field.value=String(label||'').slice(0,50);f.oninput?.()}
+ window.picked238=done
+ if(native238||navigator.contacts?.select)button238(b,txt311('Phone contacts','फ़ोन से चुनें','फोन संपर्क','ఫోన్ పరిచయాలు'),()=>pick317(done))
+ if(!code)saveContact311(b,f,alias312)
+ const extra=code?b:el238(b,'details')
+ if(!code)el238(extra,'summary',txt311('Other sharing options','शेयर करने के और विकल्प','इतर पर्याय','ఇతర ఎంపికలు'))
+ shareInvite312(extra,f,code)
  button238(b,txt311('Dial number','नंबर मिलाएँ','फोन करा','ఫోన్ చేయండి'),()=>{
  if(!isDesk236&&(!access.voice||blocked)){b.close();return requests(['voice'])}
  open238('tel:+'+normalize238(f.value))
@@ -3262,7 +3435,7 @@ async function post238(message){
  await db.ref(DB_ROOT+'/'+getRoomId()+'/messages').push({...message,visitorName:store.name,senderRole:'visitor',timed:true,createdAt:firebase.database.ServerValue.TIMESTAMP})
 }
 function people238(){
- const b=box238(chats311());back311(b);contactsList311(b);const old=el238(b,'details');el238(old,'summary',txt311('Groups','ग्रुप','गट','గ్రూపులు'));groupPanel311(old,b)
+ if(document.querySelector('#contacts311[open]'))return;const b=box238(txt311('Contacts','संपर्क','संपर्क','పరిచయాలు'));back311(b);contactsList311(b);const old=el238(b,'details');el238(old,'summary',txt311('Groups','ग्रुप','गट','గ్రూపులు'));groupPanel311(old,b)
 }
 function groupPanel311(b,parent){
  b.close=()=>parent.close()
@@ -3644,7 +3817,7 @@ function ice310(conn,c){
 }
 
 ;
-// 2.3.16 — persistent tabs inside the existing chat shell.
+// 2.3.17 — persistent tabs inside the existing chat shell.
 const home313=document.querySelector(isDesk236?'#app':'.wrap')
 const l313=(en,hi,mr,te)=>!isDesk236&&store.lang==='te-IN'&&te?te:lang236(en,hi,mr||hi)
 const glyphs313={
@@ -3710,6 +3883,7 @@ function dial313(r){
 }
 function details313(list){
  const r=list[0],{title,id}=display313(r)
+ list=rows312().filter(v=>display313(v).id===id&&(isDesk236&&r.from!=='admin'&&r.to!=='admin'?v.context===r.context:true))
  const b=box238(title)
  button238(b,l313('Back','वापस','मागे','వెనుకకు'),()=>b.close())
  const key=star313(id),liked=localStorage.getItem(key)
@@ -3717,9 +3891,10 @@ function details313(list){
   if(liked)localStorage.removeItem(key);else localStorage.setItem(key,'1')
   b.close();drawHistory312()
  })
+ const total=el238(b,'p',l313('Total calls','कुल कॉल')+' '+list.length+' · '+word312('missed')+' '+list.filter(v=>v.to===account312()&&stateOf312(v)==='missed').length)
  for(const v of list){
   const card=el238(b,'article');card.className='event313'
-  el238(card,'strong',word312(stateOf312(v))+' · '+(v.video?l313('Video','वीडियो'):l313('Voice','वॉइस')))
+  el238(card,'strong',(v.from===account312()&&stateOf312(v)==='missed'?l313('No answer','उत्तर नहीं मिला'):word312(stateOf312(v)))+' · '+(v.video?l313('Video','वीडियो'):l313('Voice','वॉइस')))
   el238(card,'p',identify312(v.from,v)+'\n→ '+identify312(v.to,v))
   el238(card,'small',new Date(v.start).toLocaleString()+' · '+readable312(v.connected?Math.max(0,Math.floor(((v.end||Date.now())-v.connected)/1000)):0))
  }
@@ -3760,10 +3935,10 @@ function openHistory312(){
  f.onchange=drawHistory312;f.ariaLabel=historyTitle312()
  const q=field238(b,l313('Search name or number','नाम या नंबर खोजें'));q.hidden=true;q.oninput=drawHistory312
  const grid=el238(b,'div');grid.className='missedGrid316'
- for(const [filter,t] of [['missed',word312('missed')],['missAudio',l313('Voice','वॉइस','आवाज','ఆడియో')],['missVideo',l313('Video','वीडियो','व्हिडिओ','వీడియో')]]){
-  if(filter!=='missed')f.add(new Option(word312('missed')+' · '+t,filter))
+ for(const [filter,t] of [['missed',word312('missed')],['audio',l313('Voice','वॉइस','आवाज','ఆడియో')],['video',l313('Video','वीडियो','व्हिडिओ','వీడియో')]]){
+  if(filter!=='missed')f.add(new Option(word312('missed')+' · '+t,filter==='video'?'missVideo':'missAudio'))
   const chip=button238(grid,'',()=>{f.value=f.value===filter?'':filter;q.value='';drawHistory312()})
-  chip.dataset.filter=filter;el238(chip,'b','–');el238(chip,'span',t)
+  chip.dataset.filter=filter;const metric=el238(chip,'b');metric.append(svg313(filter==='audio'?'phone':filter));el238(metric,'span','–');el238(chip,'span',t)
  }
  el238(b,'div').className='offline316'
  const tools=el238(b,'div');tools.className='quick313'
@@ -3786,11 +3961,14 @@ function drawHistory312(){
  const f=b.querySelector('select').value,q=b.querySelector('input').value.trim().toLowerCase(),grouped=[]
  const missed=records.filter(r=>r.to===me&&stateOf312(r)==='missed')
  for(const chip of b.querySelectorAll('.missedGrid316 button')){
-  const k=chip.dataset.filter,n=missed.filter(r=>k==='missed'||(k==='missVideo')===!!r.video).length
-  chip.dataset.has=n?'yes':'no';chip.setAttribute('aria-pressed',f===k)
-  chip.querySelector('b').textContent=logError316?'–':String(n)
+  const k=chip.dataset.filter,n=k==='missed'?missed.length:records.filter(r=>!!r.video===(k==='video')).length
+  chip.dataset.has=k==='missed'&&n?'yes':'no';chip.setAttribute('aria-pressed',f===k)
+  chip.querySelector('b span').textContent=logError316?'–':String(n)
  }
- b.querySelector('.offline316').textContent=logError316?l313('History unavailable. Check Firebase Rules.','हिस्ट्री लोड नहीं हुई। Firebase नियम जाँचें।'):l313('Missed incoming calls in saved history','सेव हिस्ट्री में छूटी हुई इनकमिंग कॉल','नोंदीतील सुटलेले कॉल','మిస్ అయిన ఇన్‌కమింగ్ కాల్‌లు')
+ const totals=b.querySelector('.offline316')
+ totals.replaceChildren()
+ if(logError316)totals.textContent=l313('History unavailable. Check Firebase Rules.','हिस्ट्री लोड नहीं हुई। Firebase नियम जाँचें।')
+ else for(const [label,n] of [[l313('Total','कुल','एकूण','మొత్తం'),records.length],[l313('Outgoing','की गई','केलेले','చేసినవి'),records.filter(r=>r.from===me).length],[l313('Incoming','आईं','आलेले','వచ్చినవి'),records.filter(r=>r.to===me).length]])el238(totals,'span',label+'  '+n)
  for(const r of records){
   const {id,title}=display313(r),state=stateOf312(r),direction=r.from===me?'out':r.to===me?'in':'peer'
   if(['missed','missAudio','missVideo'].includes(f)){
@@ -3817,7 +3995,9 @@ function drawHistory312(){
   const lang=isDesk236?prefs.lang:store.lang
   const day=date.toDateString()===today.toDateString()?l313('Today','आज','आज','ఈ రోజు'):date.toDateString()===yesterday.toDateString()?l313('Yesterday','कल','काल','నిన్న'):date.toLocaleDateString(lang,{month:'short',day:'numeric'})
   meta.append(day+', '+date.toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit'}))
-  if(state!=='received')el238(info,'em',direction==='out'&&state==='missed'?l313('No answer','उत्तर नहीं मिला','उत्तर नाही','స్పందన లేదు'):word312(state))
+  const duration=r.connected&&r.end>r.connected?' · '+readable312(Math.floor((r.end-r.connected)/1000)):''
+  const way=direction==='peer'?l313('Between contacts','संपर्कों के बीच'):direction==='in'?l313('Incoming','इनकमिंग','आलेला','ఇన్‌కమింగ్'):l313('Outgoing','आउटगोइंग','केलेला','అవుట్‌గోయింగ్')
+  el238(info,'em',state==='received'?way+duration:direction==='out'&&state==='missed'?l313('No answer','उत्तर नहीं मिला','उत्तर नाही','స్పందన లేదు'):word312(state))
   const right=button238(row,'',()=>dial313(r));right.className='dial313';right.append(svg313(r.video?'video':'phone'))
   right.ariaLabel=(direction==='peer'?historyTitle312():r.video?'Video':'Call')+' · '+title
  }
